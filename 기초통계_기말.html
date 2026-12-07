@@ -1,0 +1,3555 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="haven">
+  <title>기초통계 기말고사 100제 문제은행 &amp; 실전 모의고사</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Outfit:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Haven base + User-requested cool-grey & blue-500/semantic palette */
+      --background: #f9fafb;               /* grey-50 canvas */
+      --surface-container-low: #ffffff;    /* pure white card surface */
+      --surface-container: #f2f4f6;        /* grey-100 subtle panel */
+      --surface-container-high: #e5e8eb;   /* grey-200 hover / track */
+
+      /* Ink (WCAG AA+ contrast on white & grey-50) */
+      --on-surface: #191f28;               /* grey-900 primary text */
+      --on-surface-variant: #4e5968;       /* grey-700 secondary text */
+      --on-surface-muted: #6b7684;         /* grey-600 muted caption */
+
+      /* Rules & Borders */
+      --outline: #d1d6db;                  /* grey-300 control borders */
+      --outline-variant: #e5e8eb;          /* grey-200 1px card border */
+
+      /* Primary Blue (blue-500 accent + AA-compliant text/button shade) */
+      --primary: #1d6ce0;                  /* AA-passing blue for button fills & text */
+      --primary-bright: #3182f6;           /* blue-500 for non-text accents & progress fill */
+      --on-primary: #ffffff;
+      --primary-container: #e8f3ff;        /* blue-50 soft selection surface */
+      --on-primary-container: #1b64da;
+
+      /* Semantic Feedback Colors */
+      --positive: #047857;                 /* AA-passing green text & badges */
+      --positive-bright: #10b981;          /* green-500 indicator & border */
+      --positive-container: #ecfdf5;       /* soft green tint */
+      --error: #c81e1e;                    /* AA-passing red text & badges */
+      --error-bright: #ef4444;             /* red-500 indicator & border */
+      --error-container: #fef2f2;          /* soft red tint */
+      --on-error: #ffffff;
+      --warning: #b54708;                  /* AA-passing orange text */
+      --warning-bright: #f97316;           /* orange-500 unattempted indicator */
+      --warning-container: #fff7ed;        /* soft orange tint */
+
+      --secondary: #4e5968;
+      --tertiary: #047857;
+
+      /* Focus */
+      --focus: #1d6ce0;
+
+      /* Fonts */
+      --font-headline: 'Noto Sans KR', 'Outfit', sans-serif;
+      --font-body: 'Noto Sans KR', 'Outfit', sans-serif;
+      --font-label: 'Noto Sans KR', 'IBM Plex Mono', monospace;
+      --font-mono: 'IBM Plex Mono', 'Noto Sans KR', monospace;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.5rem, 1.25rem + 0.9vw, 1.875rem);
+      --headline-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem);
+      --subhead-size: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+      --body-size: clamp(0.9375rem, 0.91rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Radii */
+      --rounded: 0.5rem;
+      --rounded-lg: 0.75rem;
+      --rounded-xl: 1rem;
+      --rounded-full: 9999px;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-control: 1px solid var(--outline);
+      --elevation: none;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .tabular { font-variant-numeric: tabular-nums; font-family: var(--font-mono); }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Hairline Panel */
+    .panel {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-xl);
+      box-shadow: var(--elevation);
+      padding: var(--space-lg);
+    }
+
+    /* Header & Scoreboard */
+    .app-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+    .title-block h1 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--on-surface);
+    }
+    .title-block p {
+      margin: var(--space-xs) 0 0;
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .kpi-tile {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .kpi-label {
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-muted);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .kpi-value {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 1.375rem;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--on-surface);
+    }
+    .kpi-value.is-positive { color: var(--positive); }
+    .kpi-value.is-error { color: var(--error); }
+    .kpi-value.is-warning { color: var(--warning); }
+    .kpi-value.is-primary { color: var(--primary); }
+
+    /* Progress Bar */
+    .progress-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary-bright);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Navigation Tabs */
+    .mode-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-md);
+    }
+    .tab-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      background: var(--surface-container);
+      padding: var(--space-xs);
+      border-radius: var(--rounded-lg);
+    }
+    .tab-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn:hover {
+      color: var(--on-surface);
+      background: var(--surface-container-high);
+    }
+    .tab-btn.is-active {
+      background: var(--surface-container-low);
+      color: var(--primary);
+      font-weight: 600;
+      box-shadow: 0 0 0 1px var(--outline-variant);
+    }
+    .badge-count {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      color: var(--on-surface-variant);
+    }
+    .tab-btn.is-active .badge-count {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .badge-count.has-wrong {
+      background: var(--error-container);
+      color: var(--error);
+    }
+
+    /* Filter Toolbar */
+    .filter-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .filter-pill {
+      appearance: none;
+      border: var(--hairline);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding: 6px 12px;
+      min-height: 36px;
+      border-radius: var(--rounded-full);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .filter-pill:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .filter-pill.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary-bright);
+      font-weight: 600;
+    }
+
+    .sub-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+    .select-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: flex-end;
+    }
+    .field-col {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+    .control-select {
+      height: 44px;
+      padding: 0 32px 0 12px;
+      border: var(--hairline-control);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      border: 0;
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      padding: 0 var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--hairline-control);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--on-surface-variant);
+      border: var(--hairline);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-danger-outline {
+      background: var(--surface-container-low);
+      color: var(--error);
+      border: 1px solid var(--error-bright);
+    }
+    .btn-danger-outline:hover:not(:disabled) {
+      background: var(--error-container);
+    }
+
+    /* Main Workspace Grid */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Question Card */
+    .question-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+    .q-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .q-number {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--primary);
+      background: var(--primary-container);
+      padding: 4px 10px;
+      border-radius: var(--rounded);
+    }
+    .tag {
+      font-size: var(--label-size);
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+    .status-badge {
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: var(--rounded-full);
+    }
+    .status-unattempted {
+      background: var(--warning-container);
+      color: var(--warning);
+    }
+    .status-correct {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+    .status-wrong {
+      background: var(--error-container);
+      color: var(--error);
+    }
+
+    .q-prompt {
+      font-size: 1.125rem;
+      font-weight: 600;
+      line-height: 1.55;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .q-context-box {
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      font-family: var(--font-mono);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      line-height: 1.5;
+    }
+
+    /* Options List */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-container-low);
+      border: var(--hairline-control);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      min-height: 52px;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      cursor: pointer;
+      color: var(--on-surface);
+      font-size: 1rem;
+      line-height: 1.5;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .option-num {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+    .option-text {
+      flex: 1;
+    }
+    .option-btn.is-selected {
+      background: var(--primary-container);
+      border-color: var(--primary-bright);
+      box-shadow: 0 0 0 1px var(--primary-bright);
+    }
+    .option-btn.is-selected .option-num {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .option-btn.is-correct {
+      background: var(--positive-container);
+      border-color: var(--positive-bright);
+      box-shadow: 0 0 0 1px var(--positive-bright);
+    }
+    .option-btn.is-correct .option-num {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+    .option-btn.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error-bright);
+      box-shadow: 0 0 0 1px var(--error-bright);
+    }
+    .option-btn.is-wrong .option-num {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Calculation Input Area */
+    .calc-box {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .calc-input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: flex-end;
+    }
+    .calc-field {
+      flex: 1;
+      min-width: 180px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .text-input {
+      width: 100%;
+      height: 44px;
+      padding: 0 var(--space-md);
+      border: var(--hairline-control);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      font-weight: 500;
+    }
+    .text-input.is-correct {
+      border-color: var(--positive-bright);
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+    .text-input.is-wrong {
+      border-color: var(--error-bright);
+      background: var(--error-container);
+      color: var(--error);
+    }
+
+    /* Feedback Banner */
+    .feedback-banner {
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      font-size: 0.9375rem;
+      font-weight: 500;
+    }
+    .feedback-banner.is-correct {
+      background: var(--positive-container);
+      border: 1px solid var(--positive-bright);
+      color: var(--positive);
+    }
+    .feedback-banner.is-wrong {
+      background: var(--error-container);
+      border: 1px solid var(--error-bright);
+      color: var(--error);
+    }
+
+    /* Explanation Box */
+    .explanation-box {
+      background: var(--surface-container);
+      border-left: 4px solid var(--primary-bright);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .explanation-title {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .explanation-body {
+      margin: 0;
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      line-height: 1.65;
+      white-space: pre-line;
+    }
+
+    /* Card Footer */
+    .q-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+    .q-footer-left, .q-footer-right {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Sidebar */
+    .sidebar-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .sidebar-title {
+      margin: 0 0 var(--space-sm);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
+      gap: 6px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding: 2px;
+    }
+    .nav-dot {
+      appearance: none;
+      border: var(--hairline);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.75rem;
+      font-weight: 600;
+      height: 34px;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-dot:hover {
+      background: var(--surface-container-high);
+    }
+    .nav-dot.is-current {
+      box-shadow: 0 0 0 2px var(--primary-bright);
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .nav-dot.is-correct {
+      background: var(--positive-container);
+      border-color: var(--positive-bright);
+      color: var(--positive);
+    }
+    .nav-dot.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error-bright);
+      color: var(--error);
+    }
+    .nav-dot.is-answered {
+      background: var(--primary-container);
+      border-color: var(--primary-bright);
+      color: var(--on-primary-container);
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+      font-size: var(--label-size);
+      color: var(--on-surface-muted);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .legend-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+      border: var(--hairline-control);
+    }
+    .swatch-green { background: var(--positive-container); border-color: var(--positive-bright); }
+    .swatch-red { background: var(--error-container); border-color: var(--error-bright); }
+    .swatch-orange { background: var(--warning-container); border-color: var(--warning-bright); }
+
+    /* Formula Reference Card */
+    .formula-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .formula-item {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .formula-name {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+    .formula-math {
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    /* Wrong Notebook & Mock Exam Summary Views */
+    .summary-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .unit-breakdown {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .unit-stat-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .empty-state {
+      text-align: center;
+      padding: var(--space-2xl) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .empty-state h2 {
+      margin: 0;
+      font-size: var(--headline-size);
+      color: var(--on-surface);
+    }
+    .empty-state p {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 46ch;
+    }
+
+    .wrong-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .wrong-item {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .wrong-item-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .mock-banner {
+      background: var(--primary-container);
+      border: 1px solid var(--primary-bright);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .mock-timer {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 860px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .panel {
+        padding: var(--space-md);
+      }
+      .q-footer {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .q-footer-left, .q-footer-right {
+        justify-content: space-between;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- Top Header & Live Scoreboard -->
+    <header class="panel app-header">
+      <div class="header-top">
+        <div class="title-block">
+          <h1>기초통계 기말 대비 100제 문제은행</h1>
+          <p>8주차 피벗테이블부터 14주차 생성형 AI까지 — 답을 선택하면 바로 채점해요.</p>
+        </div>
+        <div class="action-row">
+          <button type="button" class="btn btn-secondary" id="btn-shuffle" onclick="toggleShuffleOrder()">문제 순서 섞기</button>
+          <button type="button" class="btn btn-danger-outline" id="btn-reset" onclick="handleResetClick(this)">전체 기록 초기화</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-tile">
+          <span class="kpi-label">전체 풀이 진행</span>
+          <span class="kpi-value is-primary" id="kpi-solved">0 / 100</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-label">현재 정답률</span>
+          <span class="kpi-value" id="kpi-accuracy">0%</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-label">맞힌 문제</span>
+          <span class="kpi-value is-positive" id="kpi-correct">0</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-label">틀린 문제 (오답노트)</span>
+          <span class="kpi-value is-error" id="kpi-wrong">0</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-label">남은 문제</span>
+          <span class="kpi-value is-warning" id="kpi-remaining">100</span>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="progress-caption">학습 시작 전이에요. 원하는 주차나 모드를 선택해 보세요.</span>
+          <span class="tabular" id="progress-percent">0%</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-aria">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mode Tabs & Unit Filters -->
+    <section class="panel filter-section" aria-label="학습 모드 및 단원 필터">
+      <div class="mode-bar">
+        <div class="tab-group" role="tablist" aria-label="학습 모드">
+          <button type="button" role="tab" class="tab-btn is-active" id="tab-bank" aria-selected="true" onclick="switchMode('bank')">
+            전체 문제은행 <span class="badge-count" id="badge-bank">100</span>
+          </button>
+          <button type="button" role="tab" class="tab-btn" id="tab-mock" aria-selected="false" onclick="switchMode('mock')">
+            실전 모의고사 <span class="badge-count" id="badge-mock">25</span>
+          </button>
+          <button type="button" role="tab" class="tab-btn" id="tab-wrong" aria-selected="false" onclick="switchMode('wrong')">
+            오답노트 <span class="badge-count" id="badge-wrong">0</span>
+          </button>
+        </div>
+
+        <div id="mock-controls-top" class="action-row hidden">
+          <div class="field-col">
+            <label class="field-label" for="mock-size-select">모의고사 문항 수</label>
+            <select id="mock-size-select" class="control-select" onchange="changeMockSize(this.value)">
+              <option value="25">25문항 (핵심 실전)</option>
+              <option value="50">50문항 (하프 모의고사)</option>
+              <option value="100">100문항 (전체 모의고사)</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="startNewMockExam()">새 모의고사 시작</button>
+        </div>
+      </div>
+
+      <div id="bank-filters">
+        <div class="pill-row" role="group" aria-label="주차별 단원 필터">
+          <button type="button" class="filter-pill is-active" data-week="all" onclick="setWeekFilter('all')">전체 (100)</button>
+          <button type="button" class="filter-pill" data-week="8" onclick="setWeekFilter('8')">8주차 · 피벗테이블 (14)</button>
+          <button type="button" class="filter-pill" data-week="9" onclick="setWeekFilter('9')">9주차 · 기술통계 (18)</button>
+          <button type="button" class="filter-pill" data-week="10" onclick="setWeekFilter('10')">10주차 · 정규분포·Z점수 (22)</button>
+          <button type="button" class="filter-pill" data-week="11" onclick="setWeekFilter('11')">11·13주차 · 빅데이터·크롤링 (12)</button>
+          <button type="button" class="filter-pill" data-week="12" onclick="setWeekFilter('12')">12주차 · 상관·회귀분석 (22)</button>
+          <button type="button" class="filter-pill" data-week="14" onclick="setWeekFilter('14')">14주차 · 생성형 AI (12)</button>
+        </div>
+
+        <div class="sub-controls" style="margin-top: var(--space-sm);">
+          <div class="select-group">
+            <div class="field-col">
+              <label class="field-label" for="filter-type">문항 유형</label>
+              <select id="filter-type" class="control-select" onchange="setTypeFilter(this.value)">
+                <option value="all">전체 유형 (객관식 + 계산형)</option>
+                <option value="mcq">객관식 4지선다 (80)</option>
+                <option value="calc">단답·계산형 (20)</option>
+              </select>
+            </div>
+            <div class="field-col">
+              <label class="field-label" for="filter-status">풀이 상태</label>
+              <select id="filter-status" class="control-select" onchange="setStatusFilter(this.value)">
+                <option value="all">모든 문제</option>
+                <option value="unattempted">미풀이 문제만</option>
+                <option value="wrong">틀린 문제만</option>
+                <option value="correct">맞힌 문제만</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-label" id="filter-summary-text">현재 100문항이 선택되었어요.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mock Exam Status Banner (only visible in Mock Mode) -->
+    <section id="mock-banner" class="mock-banner hidden" aria-live="polite">
+      <div>
+        <strong id="mock-status-title">실전 모의고사 진행 중</strong>
+        <div class="field-label" id="mock-status-sub">모든 문항을 푼 뒤 '모의고사 채점하기'를 누르면 성적표를 확인할 수 있어요.</div>
+      </div>
+      <div class="action-row">
+        <span class="mock-timer" id="mock-timer">00:00</span>
+        <button type="button" class="btn btn-primary" id="btn-grade-mock" onclick="gradeMockExam()">모의고사 채점하기</button>
+      </div>
+    </section>
+
+    <!-- Mock Exam Result Report (shown after grading mock exam) -->
+    <section id="mock-report" class="panel summary-card hidden" aria-live="polite">
+      <div class="header-top">
+        <div>
+          <h2 style="margin: 0; font-size: var(--headline-size);">모의고사 채점 결과</h2>
+          <p id="mock-report-comment" style="margin: var(--space-xs) 0 0; color: var(--on-surface-variant);"></p>
+        </div>
+        <div class="action-row">
+          <button type="button" class="btn btn-primary" onclick="reviewMockWrong()">오답 복습하기</button>
+          <button type="button" class="btn btn-secondary" onclick="startNewMockExam()">다시 응시하기</button>
+        </div>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi-tile">
+          <span class="kpi-label">모의고사 점수</span>
+          <span class="kpi-value is-primary" id="mock-score-pct">0점</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-label">맞힌 개수</span>
+          <span class="kpi-value is-positive" id="mock-score-correct">0 / 25</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-label">틀린 개수</span>
+          <span class="kpi-value is-error" id="mock-score-wrong">0</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-label">소요 시간</span>
+          <span class="kpi-value" id="mock-score-time">00:00</span>
+        </div>
+      </div>
+      <div>
+        <h3 style="margin: 0 0 var(--space-sm); font-size: 1rem;">단원별 성취도</h3>
+        <div class="unit-breakdown" id="mock-unit-breakdown"></div>
+      </div>
+    </section>
+
+    <!-- Main Interactive Workspace (Question Card + Sidebar) -->
+    <section id="quiz-workspace" class="workspace-grid">
+      <!-- Question Card -->
+      <article class="panel question-card" id="question-panel">
+        <div class="q-header">
+          <div class="q-badges">
+            <span class="q-number" id="q-index-badge">Q1 / 100</span>
+            <span class="tag" id="q-week-badge">8주차 · 피벗테이블</span>
+            <span class="tag" id="q-type-badge">객관식 4지선다</span>
+          </div>
+          <span class="status-badge status-unattempted" id="q-status-badge">미풀이</span>
+        </div>
+
+        <h2 class="q-prompt" id="q-prompt-text">문제를 불러오는 중이에요...</h2>
+        <div class="q-context-box hidden" id="q-context-box"></div>
+
+        <!-- MCQ Options -->
+        <div class="options-list" id="mcq-container" role="radiogroup" aria-label="선택지"></div>
+
+        <!-- Calculation Input -->
+        <div class="calc-box hidden" id="calc-container">
+          <div class="calc-input-row">
+            <div class="calc-field">
+              <label class="field-label" for="calc-answer-input" id="calc-input-label">정답을 숫자로 입력해 주세요</label>
+              <input type="text" id="calc-answer-input" class="text-input" autocomplete="off" inputmode="decimal" onkeydown="handleCalcKeydown(event)">
+            </div>
+            <button type="button" class="btn btn-primary" id="btn-submit-calc" onclick="submitCalcAnswer()">제출하기</button>
+          </div>
+          <span class="field-label" id="calc-hint-text">소수점이나 음수(-) 부호가 필요한 경우 그대로 입력해 주세요.</span>
+        </div>
+
+        <!-- Feedback Banner -->
+        <div class="feedback-banner hidden" id="feedback-banner" role="status" aria-live="polite">
+          <span id="feedback-icon" aria-hidden="true"></span>
+          <span id="feedback-text"></span>
+        </div>
+
+        <!-- Explanation Toggle & Box -->
+        <div class="explanation-box hidden" id="explanation-box">
+          <span class="explanation-title">풀이 및 핵심 해설</span>
+          <p class="explanation-body" id="explanation-text"></p>
+        </div>
+
+        <!-- Card Footer -->
+        <div class="q-footer">
+          <div class="q-footer-left">
+            <button type="button" class="btn btn-ghost" id="btn-toggle-exp" onclick="toggleExplanation()">해설 보기</button>
+            <button type="button" class="btn btn-ghost" id="btn-retry-q" onclick="retryCurrentQuestion()">이 문제 다시 풀기</button>
+          </div>
+          <div class="q-footer-right">
+            <button type="button" class="btn btn-secondary" id="btn-prev" onclick="navigateQuestion(-1)">이전 문제</button>
+            <button type="button" class="btn btn-primary" id="btn-next" onclick="navigateQuestion(1)">다음 문제</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Empty Filter State (when no questions match filter) -->
+      <article class="panel empty-state hidden" id="empty-filter-panel">
+        <h2>조건에 맞는 문제가 없어요</h2>
+        <p>선택하신 단원이나 풀이 상태 조건에 해당하는 문항이 없습니다. 전체 필터로 돌아가서 학습을 이어갈까요?</p>
+        <button type="button" class="btn btn-primary" onclick="resetFiltersToAll()">전체 문제 보기</button>
+      </article>
+
+      <!-- Right Sidebar: Navigator & Formula Reference -->
+      <aside class="sidebar-stack">
+        <section class="panel">
+          <h3 class="sidebar-title">
+            <span>문항 네비게이터</span>
+            <span class="tabular" style="font-size: var(--label-size); color: var(--on-surface-muted);" id="nav-count-label">100문항</span>
+          </h3>
+          <div class="nav-grid" id="nav-grid" aria-label="문항 번호 이동"></div>
+          <div class="legend-row">
+            <span class="legend-item"><span class="legend-swatch swatch-green"></span>정답</span>
+            <span class="legend-item"><span class="legend-swatch swatch-red"></span>오답</span>
+            <span class="legend-item"><span class="legend-swatch swatch-orange"></span>미풀이</span>
+          </div>
+        </section>
+
+        <section class="panel" id="formula-cheatsheet">
+          <h3 class="sidebar-title">기말 핵심 공식 요약</h3>
+          <ul class="formula-list">
+            <li class="formula-item">
+              <span class="formula-name">표준화 점수 (Z-score)</span>
+              <span class="formula-math">Z = (X - μ) / σ</span>
+            </li>
+            <li class="formula-item">
+              <span class="formula-name">경험적 법칙 (정규분포)</span>
+              <span class="formula-math">±1σ: 68% · ±2σ: 95% · ±3σ: 99.7%</span>
+            </li>
+            <li class="formula-item">
+              <span class="formula-name">사분위수 범위 (박스플롯)</span>
+              <span class="formula-math">IQR = Q3 - Q1</span>
+            </li>
+            <li class="formula-item">
+              <span class="formula-name">결정계수 (설명력)</span>
+              <span class="formula-math">R² = r² (0 ≤ R² ≤ 1)</span>
+            </li>
+            <li class="formula-item">
+              <span class="formula-name">단순선형 회귀식 &amp; 잔차</span>
+              <span class="formula-math">Ŷ = a + bX,  e = Y - Ŷ</span>
+            </li>
+          </ul>
+        </section>
+      </aside>
+    </section>
+
+    <!-- Incorrect Answer Notebook View -->
+    <section id="wrong-notebook-view" class="panel summary-card hidden" aria-label="오답노트">
+      <div class="header-top">
+        <div>
+          <h2 style="margin: 0; font-size: var(--headline-size);">나만의 오답노트</h2>
+          <p style="margin: var(--space-xs) 0 0; color: var(--on-surface-variant);">틀렸던 문제들을 한눈에 복습해요. 다시 맞히면 오답노트에서 바로 정리할 수 있어요.</p>
+        </div>
+        <div class="action-row" id="wrong-notebook-actions">
+          <button type="button" class="btn btn-primary" onclick="practiceWrongFromStart()">오답 복습 모드로 풀기</button>
+        </div>
+      </div>
+
+      <div id="wrong-empty-state" class="empty-state hidden">
+        <h2>아직 오답노트가 비어 있어요</h2>
+        <p>문제를 풀다가 틀리면 이곳에 자동으로 기록돼요. 전체 문제은행이나 실전 모의고사에서 문제를 풀어보세요!</p>
+        <button type="button" class="btn btn-primary" onclick="switchMode('bank')">문제 풀러 가기</button>
+      </div>
+
+      <div id="wrong-list-container" class="wrong-list"></div>
+    </section>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // 100-QUESTION BANK (Weeks 8-14: Basic Statistics Final Exam)
+    // 80 Multiple Choice (balanced 20 each across 0, 1, 2, 3) + 20 Calculation
+    // =========================================================================
+    const QUESTIONS = [
+      // -------------------- 8주차: 피벗 테이블 (14문항, 모두 객관식) --------------------
+      {
+        id: 1, week: `8`, topic: `피벗테이블`, type: `mcq`,
+        question: `엑셀에서 피벗 테이블(Pivot Table)의 가장 핵심적인 기능으로 옳은 것은 무엇인가요?`,
+        options: [
+          `대량의 데이터를 조건에 맞게 빠르게 요약하고 재구성하는 표`,
+          `두 변수 간의 선형 상관계수를 자동으로 계산해 주는 통계 검정 도구`,
+          `HTML 웹 페이지에서 비정형 텍스트 데이터를 수집하는 크롤러 기능`,
+          `원본 데이터의 오탈자를 인공지능으로 자동 교정하는 기능`
+        ],
+        answerIndex: 0,
+        explanation: `피벗 테이블은 방대한 원본 데이터를 사용자가 원하는 행·열·값 기준에 따라 간단하게 요약·집계하는 표입니다.`
+      },
+      {
+        id: 2, week: `8`, topic: `피벗테이블`, type: `mcq`,
+        question: `엑셀에서 데이터 전체를 선택(Ctrl + A)한 뒤 피벗 테이블을 생성하는 올바른 메뉴 경로는 무엇인가요?`,
+        options: [
+          `[데이터] - [데이터 유효성 검사]`,
+          `[삽입] - [피벗 테이블] 또는 [추천 피벗 테이블]`,
+          `[보기] - [틀 고정] - [피벗 보기]`,
+          `[수식] - [이름 관리자] - [피벗 생성]`
+        ],
+        answerIndex: 1,
+        explanation: `Ctrl + A로 범위를 잡은 후 [삽입] 탭의 [피벗 테이블]이나 [추천 피벗 테이블]을 선택해 원하는 형태로 만들 수 있습니다.`
+      },
+      {
+        id: 3, week: `8`, topic: `피벗테이블`, type: `mcq`,
+        question: `피벗 테이블의 행/열/값 영역을 구성하는 '피벗 테이블 필드' 창이 닫혔을 때 다시 여는 메뉴는 어디에 있나요?`,
+        options: [
+          `[홈] - [조건부 서식]`,
+          `[데이터] - [중복된 항목 제거]`,
+          `[피벗 테이블 분석] - [필드 목록]`,
+          `[검토] - [시트 보호]`
+        ],
+        answerIndex: 2,
+        explanation: `피벗 테이블 내부를 클릭한 상태에서 상단 [피벗 테이블 분석] 탭의 [필드 목록] 버튼을 누르면 필드 창을 열고 닫을 수 있습니다.`
+      },
+      {
+        id: 4, week: `8`, topic: `피벗테이블`, type: `mcq`,
+        question: `피벗 테이블에서 값 영역의 기본 집계 방식(예: 합계)을 '평균', '개수', '최댓값' 등으로 변경하려면 어떻게 해야 하나요?`,
+        options: [
+          `값 셀을 더블클릭하여 수식을 직접 수정한다.`,
+          `[파일] - [옵션] - [추가 기능]에서 분석 도구 팩을 활성화한다.`,
+          `[삽입] - [슬라이서]를 눌러 요약 기준을 선택한다.`,
+          `피벗 테이블 값 영역에서 마우스 오른쪽 버튼을 클릭해 [값 요약 기준]을 선택한다.`
+        ],
+        answerIndex: 3,
+        explanation: `피벗 테이블의 값 셀에서 마우스 오른쪽 버튼을 클릭한 뒤 [값 요약 기준] 메뉴에서 합계, 개수, 평균 등으로 변경할 수 있습니다.`
+      },
+      {
+        id: 5, week: `8`, topic: `피벗테이블`, type: `mcq`,
+        question: `피벗 테이블의 원본 데이터가 수정되었을 때, 피벗 테이블의 동작 특성으로 옳은 것은?`,
+        options: [
+          `원본 데이터가 변경되어도 피벗 테이블에는 즉시 자동 반영되지 않으므로 [새로 고침]을 해야 한다.`,
+          `원본 데이터를 수정하는 순간 모든 피벗 테이블 수치가 실시간으로 자동 업데이트된다.`,
+          `원본 데이터를 수정하면 기존 피벗 테이블은 자동으로 삭제되어 다시 만들어야 한다.`,
+          `원본 데이터가 삭제되더라도 [새로 고침]을 누르면 원본 데이터가 자동 복구된다.`
+        ],
+        answerIndex: 0,
+        explanation: `피벗 테이블은 생성 시점의 데이터 캐시를 참조하므로 원본 변경이 즉시 반영되지 않습니다. 우클릭 후 [새로 고침]을 눌러야 업데이트됩니다.`
+      },
+      {
+        id: 6, week: `8`, topic: `피벗테이블`, type: `mcq`,
+        question: `피벗 테이블을 외부에 공유할 때 특히 보안에 유의해야 하는 이유로 가장 적절한 것은 무엇인가요?`,
+        options: [
+          `피벗 테이블을 열면 사용자의 엑셀 라이선스 키가 노출되기 때문이다.`,
+          `피벗 테이블의 값 셀을 더블클릭하면 원본 데이터가 없어도 하위 원본 목록을 조회할 수 있기 때문이다.`,
+          `슬라이서를 클릭할 때마다 외부 웹 서버로 데이터가 자동 전송되기 때문이다.`,
+          `부분합 설정이 자동으로 암호를 해제하기 때문이다.`
+        ],
+        answerIndex: 1,
+        explanation: `피벗 테이블의 요약 값을 더블클릭하면(드라이브/원본 시트가 없어도) 캐시에 저장된 상세 하위 원본 데이터가 새 시트로 펼쳐지므로 보안에 주의해야 합니다.`
+      },
+      {
+        id: 7, week: `8`, topic: `피벗테이블`, type: `mcq`,
+        question: `피벗 테이블에서 날짜 데이터를 '월', '분기', '연' 단위로 묶어서 요약하고 싶을 때 사용하는 기능은 무엇인가요?`,
+        options: [
+          `[디자인] - [보고서 레이아웃]`,
+          `[피벗 테이블 분석] - [필터 연결]`,
+          `날짜 항목에서 마우스 오른쪽 버튼 클릭 - [그룹]`,
+          `[데이터] - [텍스트 나누기]`
+        ],
+        answerIndex: 2,
+        explanation: `날짜 또는 숫자 필드에서 마우스 우클릭 후 [그룹]을 선택하면 시작, 끝, 단위(일, 월, 분기, 연 등)를 지정해 그룹화할 수 있습니다.`
+      },
+      {
+        id: 8, week: `8`, topic: `피벗테이블`, type: `mcq`,
+        question: `피벗 테이블에서 부분합(Subtotal)과 총합계(Grand Total) 표시 여부를 설정하거나 보고서 레이아웃 형태를 바꾸는 탭은 어디인가요?`,
+        options: [
+          `[삽입] 탭`,
+          `[수식] 탭`,
+          `[페이지 레이아웃] 탭`,
+          `[디자인] 탭`
+        ],
+        answerIndex: 3,
+        explanation: `[디자인] 탭의 [부분합], [총합계], [보고서 레이아웃] 메뉴에서 피벗 테이블의 합계 표시 방식과 표 형태 및 스타일을 변경할 수 있습니다.`
+      },
+      {
+        id: 9, week: `8`, topic: `피벗테이블`, type: `mcq`,
+        question: `시각적인 버튼 형태로 클릭해 원하는 데이터만 빠르게 필터링할 수 있는 피벗 테이블 도구는 무엇인가요?`,
+        options: [
+          `슬라이서 (Slicer)`,
+          `피벗 팩 (Pivot Pack)`,
+          `값 요약 기준`,
+          `산점도 필터`
+        ],
+        answerIndex: 0,
+        explanation: `[피벗 테이블 분석] - [슬라이서]를 삽입하면 버튼 클릭만으로 원하는 조건의 데이터를 직관적으로 필터링할 수 있습니다.`
+      },
+      {
+        id: 10, week: `8`, topic: `피벗테이블`, type: `mcq`,
+        question: `하나의 슬라이서를 클릭했을 때 여러 개의 피벗 테이블이 동시에 필터링되도록 연결하려면 어떤 기능을 사용해야 하나요?`,
+        options: [
+          `[디자인] - [총합계 연결]`,
+          `[피벗 테이블 분석] - [필터 연결]`,
+          `[데이터] - [가상 분석]`,
+          `[삽입] - [하이퍼링크]`
+        ],
+        answerIndex: 1,
+        explanation: `연결하려는 피벗 테이블을 선택하고 [피벗 테이블 분석] - [필터 연결]에서 해당 슬라이서를 체크하면 여러 피벗 테이블이 동시에 연동됩니다.`
+      },
+      {
+        id: 11, week: `8`, topic: `피벗테이블`, type: `mcq`,
+        question: `피벗 테이블에서 특정 기간(연도, 분기, 월 등)의 데이터만 직관적인 타임라인 막대를 드래그해 필터링하는 기능은 무엇인가요?`,
+        options: [
+          `[디자인] - [줄무늬 행]`,
+          `[데이터] - [부분합]`,
+          `[피벗 테이블 분석] - [시간 표시 막대 삽입]`,
+          `[피벗 테이블 분석] - [필드 항목]`
+        ],
+        answerIndex: 2,
+        explanation: `날짜 필드가 포함된 피벗 테이블에서는 [피벗 테이블 분석] - [시간 표시 막대 삽입]으로 원하는 기간만 손쉽게 필터링할 수 있습니다.`
+      },
+      {
+        id: 12, week: `8`, topic: `피벗테이블`, type: `mcq`,
+        question: `피벗 테이블 요약 데이터를 기반으로 막대그래프나 꺾은선그래프 등을 연동해 생성할 때 사용하는 기능은 무엇인가요?`,
+        options: [
+          `[검토] - [메모 삽입]`,
+          `[수식] - [함수 마법사]`,
+          `[데이터] - [목표값 찾기]`,
+          `[피벗 테이블 분석] - [피벗 차트]`
+        ],
+        answerIndex: 3,
+        explanation: `[피벗 테이블 분석] - [피벗 차트]를 선택하면 피벗 테이블과 실시간으로 연동되는 그래프를 만들 수 있습니다.`
+      },
+      {
+        id: 13, week: `8`, topic: `피벗테이블`, type: `mcq`,
+        question: `숫자 데이터를 피벗 테이블에서 [그룹화]할 때 직접 지정할 수 있는 세 가지 요소로 옳은 것은?`,
+        options: [
+          `시작, 끝, 단위`,
+          `평균, 분산, 표준편차`,
+          `행, 열, 슬라이서`,
+          `절편, 기울기, 결정계수`
+        ],
+        answerIndex: 0,
+        explanation: `숫자 필드를 그룹화할 때는 [그룹화] 대화상자에서 구간이 시작되는 값(시작), 끝나는 값(끝), 그리고 구간의 간격(단위)을 지정합니다.`
+      },
+      {
+        id: 14, week: `8`, topic: `피벗테이블`, type: `mcq`,
+        question: `피벗 테이블의 4가지 구성 영역 중 '집계하고자 하는 수치(매출액 합계, 인원 수 등)'를 배치하는 영역은 어디인가요?`,
+        options: [
+          `행 영역`,
+          `값 영역`,
+          `열 영역`,
+          `슬라이서 영역`
+        ],
+        answerIndex: 1,
+        explanation: `피벗 테이블 필드 목록에서 합계·평균·개수 등 요약 수치를 계산할 필드는 '값' 영역에 배치합니다.`
+      },
+
+      // -------------------- 9주차: 기술통계 (18문항: 객관식 14 + 계산형 4) --------------------
+      {
+        id: 15, week: `9`, topic: `기술통계`, type: `mcq`,
+        question: `수집한 자료를 요약, 조직, 단순화하여 표본의 기본적인 정보와 특성을 규명하는 통계 방법을 무엇이라 하나요?`,
+        options: [
+          `추론통계 (inferential statistics)`,
+          `베이즈 통계 (Bayesian statistics)`,
+          `기술통계 (descriptive statistics)`,
+          `비모수 검정 (non-parametric test)`
+        ],
+        answerIndex: 2,
+        explanation: `기술통계는 수집한 자료의 평균, 표준편차, 도수분포표, 시각화 등을 통해 표본 자체의 특성을 요약·파악하는 방법입니다.`
+      },
+      {
+        id: 16, week: `9`, topic: `기술통계`, type: `mcq`,
+        question: `표본에서 얻은 기술통계량(평균, 표준편차 등)을 바탕으로 '모집단 전체의 특성'을 파악하려는 통계 과정을 무엇이라 하나요?`,
+        options: [
+          `자료 단순화`,
+          `데이터 크롤링`,
+          `그룹화`,
+          `통계적 추론 (statistical inference)`
+        ],
+        answerIndex: 3,
+        explanation: `표본 정보를 이용해 모집단의 특성을 추정하고 가설을 검정하는 과정이 바로 통계적 추론입니다.`
+      },
+      {
+        id: 17, week: `9`, topic: `기술통계`, type: `mcq`,
+        question: `기술통계량의 두 큰 축인 '집중경향치(central tendency)'와 '분산도(variance)'의 의미가 바르게 짝지어진 것은?`,
+        options: [
+          `집중경향치: 자료가 몰려 있는 정도 / 분산도: 자료가 퍼져 있는 정도`,
+          `집중경향치: 자료가 뾰족한 정도 / 분산도: 자료가 좌우로 치우친 정도`,
+          `집중경향치: 이상치의 개수 / 분산도: 표본의 전체 크기`,
+          `집중경향치: 두 변수의 인과성 / 분산도: 회귀직선의 기울기`
+        ],
+        answerIndex: 0,
+        explanation: `집중경향치(평균, 중앙값, 최빈값 등)는 자료의 중심 경향을, 분산도(범위, 분산, 표준편차 등)는 흩어진 정도를 나타냅니다.`
+      },
+      {
+        id: 18, week: `9`, topic: `기술통계`, type: `mcq`,
+        question: `다음 중 자료의 중심 위치를 측정하는 '집중경향치'에 해당하지 않는 것은 무엇인가요?`,
+        options: [
+          `산술평균 (Mean)`,
+          `표준편차 (Standard Deviation)`,
+          `중앙값 (Median)`,
+          `최빈값 (Mode)`
+        ],
+        answerIndex: 1,
+        explanation: `표준편차는 자료가 평균으로부터 얼마나 퍼져 있는지를 나타내는 산포도(변동성 척도)입니다.`
+      },
+      {
+        id: 19, week: `9`, topic: `기술통계`, type: `mcq`,
+        question: `극단적인 이상치(Outlier)가 포함된 소득 분포와 같은 자료에서, 이상치의 영향을 가장 덜 받아 중심을 잘 대표하는 지표는 무엇인가요?`,
+        options: [
+          `범위 (Range)`,
+          `산술평균 (Mean)`,
+          `중앙값 (Median)`,
+          `분산 (Variance)`
+        ],
+        answerIndex: 2,
+        explanation: `평균은 극단값(이상치)에 크게 끌려가지만, 자료를 크기순으로 나열해 한가운데 값을 취하는 중앙값은 이상치에 강건합니다.`
+      },
+      {
+        id: 20, week: `9`, topic: `기술통계`, type: `mcq`,
+        question: `자료의 모든 변량에 대해 평균으로부터의 편차(관측값 - 평균)를 구해 전부 더하면 그 합은 항상 얼마가 되나요?`,
+        options: [
+          `표본 크기 n`,
+          `분산과 같은 값`,
+          `1`,
+          `0`
+        ],
+        answerIndex: 3,
+        explanation: `양의 편차와 음의 편차가 서로 상쇄되므로 모든 변량에 대한 편차의 합은 항상 0입니다. 그래서 분산은 편차를 제곱해 계산합니다.`
+      },
+      {
+        id: 21, week: `9`, topic: `기술통계`, type: `mcq`,
+        question: `분산(Variance) 대신 '표준편차(Standard Deviation)'를 실무 해석에 더 자주 사용하는 가장 주된 이유는 무엇인가요?`,
+        options: [
+          `분산에 양의 제곱근을 취해 원래 관측값의 측정단위와 일치시키기 위해서`,
+          `분산은 음수가 나올 수 있어 부호를 없애기 위해서`,
+          `표준편차는 항상 0과 1 사이의 값만 갖기 때문에 비교하기 쉬워서`,
+          `표준편차는 데이터 정렬 없이 최댓값과 최솟값만으로 구할 수 있어서`
+        ],
+        answerIndex: 0,
+        explanation: `분산은 편차를 제곱해 단위도 제곱(예: cm²)이 되므로, 양의 제곱근을 취한 표준편차(예: cm)로 원래 측정단위와 일치시킵니다.`
+      },
+      {
+        id: 22, week: `9`, topic: `기술통계`, type: `mcq`,
+        question: `연속형 자료의 분포 모양이 좌우 대칭에서 벗어나 한쪽으로 치우친 정도를 나타내는 통계량은 무엇인가요?`,
+        options: [
+          `첨도 (Kurtosis)`,
+          `왜도 (Skewness)`,
+          `범위 (Range)`,
+          `변동계수 (CV)`
+        ],
+        answerIndex: 1,
+        explanation: `왜도(Skewness)는 분포가 좌우 대칭이 되지 않고 한쪽으로 치우친 정도를 측정합니다.`
+      },
+      {
+        id: 23, week: `9`, topic: `기술통계`, type: `mcq`,
+        question: `분포가 정규분포에 비해 얼마나 뾰족한지, 혹은 편평한지를 나타내는 통계량은 무엇인가요?`,
+        options: [
+          `왜도 (Skewness)`,
+          `사분위수 범위 (IQR)`,
+          `첨도 (Kurtosis)`,
+          `중앙값 (Median)`
+        ],
+        answerIndex: 2,
+        explanation: `첨도(Kurtosis)는 분포의 중심이 얼마나 뾰족하거나 편평한지(꼬리의 두꺼움 정도)를 보여줍니다.`
+      },
+      {
+        id: 24, week: `9`, topic: `기술통계`, type: `mcq`,
+        question: `엑셀에서 기본적으로 비활성화되어 있는 '데이터 분석(Data Analysis)' 도구를 활성화하는 올바른 절차는 무엇인가요?`,
+        options: [
+          `[삽입] - [피벗 테이블] - [데이터 분석 활성화]`,
+          `[수식] - [통계 함수] - [분석 도구 추가]`,
+          `[검토] - [통합 문서 보호] - [분석 도구 체크]`,
+          `[파일] - [옵션] - [추가 기능] - [분석 도구 팩] 선택 후 [이동] 및 체크`
+        ],
+        answerIndex: 3,
+        explanation: `[파일] - [옵션] - [추가 기능]에서 [분석 도구 팩]을 선택해 [이동]을 누르고 체크한 뒤 확인하면 [데이터] 탭에 [데이터 분석]이 나타납니다.`
+      },
+      {
+        id: 25, week: `9`, topic: `기술통계`, type: `mcq`,
+        question: `엑셀 [데이터 분석] - [기술 통계법] 대화상자에서 첫 번째 행에 변수 이름(예: 2019년 남자 키)이 들어 있을 때 반드시 체크해야 하는 항목은 무엇인가요?`,
+        options: [
+          `첫째 행 이름표 사용`,
+          `누적 백분율`,
+          `신뢰수준 99% 자동`,
+          `부분합 포함`
+        ],
+        answerIndex: 0,
+        explanation: `입력 범위 첫 행에 변수명이 포함되어 있다면 [첫째 행 이름표 사용]을 체크해야 텍스트를 데이터로 오인해 오류가 나지 않습니다.`
+      },
+      {
+        id: 26, week: `9`, topic: `기술통계`, type: `mcq`,
+        question: `엑셀 [데이터 분석]의 '기술 통계법' 실행 시 평균, 표준편차, 왜도, 첨도, 최솟값, 최댓값 등을 한 번에 출력하려면 어떤 옵션을 체크해야 하나요?`,
+        options: [
+          `차트 출력`,
+          `요약 통계량`,
+          `슬라이서 연결`,
+          `필터 적용`
+        ],
+        answerIndex: 1,
+        explanation: `기술 통계법 대화상자에서 [요약 통계량]을 체크하면 중심경향치, 산포도, 비대칭도 등 핵심 기술통계 표가 한 번에 생성됩니다.`
+      },
+      {
+        id: 27, week: `9`, topic: `기술통계`, type: `mcq`,
+        question: `엑셀 [데이터 분석] - [히스토그램] 대화상자에서 도수분포표와 함께 막대 그래프까지 생성하려면 어떤 옵션을 체크해야 하나요?`,
+        options: [
+          `요약 통계량`,
+          `첫째 행 이름표 사용만 체크`,
+          `차트 출력`,
+          `잔차 출력`
+        ],
+        answerIndex: 2,
+        explanation: `히스토그램 대화상자 하단의 [차트 출력]을 체크해야 도수분포표와 함께 히스토그램 그래프가 생성되며, [누적 백분율]도 선택할 수 있습니다.`
+      },
+      {
+        id: 28, week: `9`, topic: `기술통계`, type: `mcq`,
+        question: `서로 다른 단위나 평균 크기를 가진 두 집단(예: 초등학생 키 vs 성인 몸무게)의 상대적 변동성을 비교할 때 활용하는 산포도 척도는 무엇인가요?`,
+        options: [
+          `최빈값`,
+          `누적 도수`,
+          `첨도`,
+          `변동계수 (Coefficient of Variation)`
+        ],
+        answerIndex: 3,
+        explanation: `변동계수(CV = 표준편차 / 평균)는 단위를 없애고 평균 크기 대비 흩어진 정도를 비교할 수 있는 상대적 산포도 척도입니다.`
+      },
+      {
+        id: 29, week: `9`, topic: `기술통계 · 계산`, type: `calc`,
+        question: `다음 5개 관측값의 산술평균(Mean)은 얼마인가요?`,
+        context: `자료: 10, 12, 15, 18, 25`,
+        inputLabel: `평균값 (숫자만 입력)`,
+        answer: 16,
+        tolerance: 0.01,
+        explanation: `1) 모든 관측값의 합: 10 + 12 + 15 + 18 + 25 = 80\n2) 자료 개수(n) = 5\n3) 평균 = 80 ÷ 5 = 16`
+      },
+      {
+        id: 30, week: `9`, topic: `기술통계 · 계산`, type: `calc`,
+        question: `다음 6개 자료의 중앙값(Median)은 얼마인가요?`,
+        context: `자료: 4, 7, 9, 12, 15, 19`,
+        inputLabel: `중앙값 (소수 입력 가능)`,
+        answer: 10.5,
+        tolerance: 0.01,
+        explanation: `1) 자료가 이미 크기순으로 정렬되어 있고 개수가 짝수(6개)입니다.\n2) 가운데 두 값인 3번째(9)와 4번째(12)의 평균을 구합니다.\n3) 중앙값 = (9 + 12) ÷ 2 = 10.5`
+      },
+      {
+        id: 31, week: `9`, topic: `기술통계 · 계산`, type: `calc`,
+        question: `자료 [1, 2, 3, 4, 5]의 표본분산(Sample Variance, 편차 제곱합을 n-1로 나누는 기준)은 얼마인가요?`,
+        context: `자료: 1, 2, 3, 4, 5  (n = 5)`,
+        inputLabel: `표본분산 (소수로 입력)`,
+        answer: 2.5,
+        tolerance: 0.01,
+        explanation: `1) 평균 = (1+2+3+4+5) ÷ 5 = 3\n2) 편차 = -2, -1, 0, +1, +2\n3) 편차 제곱합 = (-2)² + (-1)² + 0² + 1² + 2² = 4 + 1 + 0 + 1 + 4 = 10\n4) 표본분산 = 10 ÷ (5 - 1) = 10 ÷ 4 = 2.5`
+      },
+      {
+        id: 32, week: `9`, topic: `기술통계 · 계산`, type: `calc`,
+        question: `다음 자료의 범위(Range)는 얼마인가요?`,
+        context: `자료: 12, 18, 25, 31, 40`,
+        inputLabel: `범위 (숫자만 입력)`,
+        answer: 28,
+        tolerance: 0.01,
+        explanation: `범위(Range) = 최댓값 - 최솟값 = 40 - 12 = 28`
+      },
+
+      // -------------------- 10주차: 정규분포, 표준화, 박스플롯, CLT (22문항: 객관식 15 + 계산형 7) --------------------
+      {
+        id: 33, week: `10`, topic: `정규분포`, type: `mcq`,
+        question: `히스토그램의 막대 위를 부드러운 곡선으로 연결해 연속형 확률변수의 분포를 나타내는 곡선을 무엇이라 하나요?`,
+        options: [
+          `확률 밀도함수 (Probability Density Function)`,
+          `잔차 산점도 (Residual Plot)`,
+          `슬라이서 곡선 (Slicer Curve)`,
+          `누적 도수 직선 (Cumulative Line)`
+        ],
+        answerIndex: 0,
+        explanation: `히스토그램 위를 매끄러운 곡선으로 연결한 것이 확률 밀도함수(PDF)이며, x축의 특정 구간 아래 넓이가 곧 사건이 발생할 확률이 됩니다.`
+      },
+      {
+        id: 34, week: `10`, topic: `정규분포`, type: `mcq`,
+        question: `표준정규분포(Standard Normal Distribution)의 평균과 표준편차는 각각 얼마인가요?`,
+        options: [
+          `평균 1, 표준편차 0`,
+          `평균 0, 표준편차 1`,
+          `평균 0, 표준편차 3`,
+          `평균 100, 표준편차 15`
+        ],
+        answerIndex: 1,
+        explanation: `표준정규분포는 평균이 0이고 표준편차가 1인 좌우 대칭의 종 모양 분포입니다.`
+      },
+      {
+        id: 35, week: `10`, topic: `정규분포`, type: `mcq`,
+        question: `표준정규분포 곡선에서 x값이 -3과 +3 범위를 벗어날 때 밀도(높이)의 특징으로 옳은 것은?`,
+        options: [
+          `x = ±3 바깥에서 밀도가 급격히 커져 무한대로 발산한다.`,
+          `x = ±3에서 전체 확률의 50%가 집중되어 있다.`,
+          `-3과 3 범위를 벗어나면 밀도가 거의 0에 가깝다 (±3에서 밀도는 약 0.0044).`,
+          `표준정규분포는 -1과 +1 범위 밖에서는 아예 정의되지 않는다.`
+        ],
+        answerIndex: 2,
+        explanation: `표준정규분포는 ±3 구간 안에 약 99.7%의 자료가 포함되며, -3과 +3을 벗어나면 높이(밀도)가 0에 매우 가까워집니다.`
+      },
+      {
+        id: 36, week: `10`, topic: `정규분포`, type: `mcq`,
+        question: `정규분포의 68-95-99.7 경험적 법칙에 따르면, 표준정규분포에서 x값이 -2와 +2 사이에 속할 확률은 약 얼마인가요?`,
+        options: [
+          `약 0.682 (68.2%)`,
+          `약 0.800 (80.0%)`,
+          `약 0.997 (99.7%)`,
+          `약 0.954 (95.4%)`
+        ],
+        answerIndex: 3,
+        explanation: `표준정규분포에서 [-1, 1] 구간은 약 0.682, [-2, 2] 구간은 약 0.954, [-3, 3] 구간은 약 0.997의 확률을 가집니다.`
+      },
+      {
+        id: 37, week: `10`, topic: `정규분포`, type: `mcq`,
+        question: `임의의 평균과 표준편차를 갖는 정규분포의 관측값을 평균 0, 표준편차 1인 표준정규분포로 변환하는 과정과 그 결과값을 무엇이라 하나요?`,
+        options: [
+          `표준화 (Standardization) / 표준점수 (Standard Score, Z-score)`,
+          `그룹화 (Grouping) / 부분합 (Subtotal)`,
+          `최소제곱법 (OLS) / 결정계수 (R²)`,
+          `로그 변환 (Log Transform) / 첨도 (Kurtosis)`
+        ],
+        answerIndex: 0,
+        explanation: `관측값을 표준정규분포에 대응시키는 과정을 표준화라고 하며, 변환된 값 (관측값 - 평균) / 표준편차를 표준점수(Z-점수)라 합니다.`
+      },
+      {
+        id: 38, week: `10`, topic: `정규분포`, type: `mcq`,
+        question: `남자 대학생의 키가 평균 170cm, 표준편차 5cm인 정규분포를 따를 때, 68-95-99.7 법칙에 따라 전체의 약 99.7%가 속하는 키 구간은 어디인가요?`,
+        options: [
+          `165cm ~ 175cm`,
+          `155cm ~ 185cm`,
+          `160cm ~ 180cm`,
+          `150cm ~ 190cm`
+        ],
+        answerIndex: 1,
+        explanation: `99.7%는 평균 ± 3×표준편차 구간입니다. 170 - 3×5 = 155cm, 170 + 3×5 = 185cm이므로 (155, 185)cm 사이에 99.7%가 속합니다.`
+      },
+      {
+        id: 39, week: `10`, topic: `정규분포`, type: `mcq`,
+        question: `어느 대학 학생들의 TOEIC 점수가 평균 700점, 표준편차 100점인 정규분포를 따를 때, 표준점수(Z-점수)가 -2 이하라는 것은 몇 점 이하를 의미하나요?`,
+        options: [
+          `600점 이하`,
+          `550점 이하`,
+          `500점 이하`,
+          `400점 이하`
+        ],
+        answerIndex: 2,
+        explanation: `Z = -2는 평균에서 표준편차의 2배만큼 아래에 있다는 뜻이므로 700 - 2×100 = 500점 이하를 의미합니다.`
+      },
+      {
+        id: 40, week: `10`, topic: `박스플롯`, type: `mcq`,
+        question: `박스플롯(Boxplot)을 그리기 위해 사용하는 '5가통계량(Five-number summary)'의 구성 요소로 올바르게 짝지어진 것은?`,
+        options: [
+          `평균, 분산, 표준편차, 왜도, 첨도`,
+          `최솟값, 평균, 최빈값, 상관계수, 최댓값`,
+          `Q1, Q2, Q3, R², RMSE`,
+          `최솟값, 제1사분위수(Q1), 중앙값(Q2), 제3사분위수(Q3), 최댓값`
+        ],
+        answerIndex: 3,
+        explanation: `5가통계량은 자료의 분포를 요약하는 최솟값, 제1사분위수(Q1), 중앙값(Q2), 제3사분위수(Q3), 최댓값으로 구성되며 박스플롯은 이를 시각화합니다.`
+      },
+      {
+        id: 41, week: `10`, topic: `박스플롯`, type: `mcq`,
+        question: `박스플롯에서 상자(Box)의 전체 높이나 길이, 즉 가운데 50% 자료가 퍼진 범위를 나타내는 통계량은 무엇인가요?`,
+        options: [
+          `사분위수 범위 (IQR = Q3 - Q1)`,
+          `전체 범위 (Range = Max - Min)`,
+          `모분산 (σ²)`,
+          `표준점수 (Z)`
+        ],
+        answerIndex: 0,
+        explanation: `박스플롯의 상자는 제1사분위수(Q1, 하위 25%)부터 제3사분위수(Q3, 상위 25%)까지를 감싸며, 이 길이 Q3 - Q1을 사분위수 범위(IQR)라 합니다.`
+      },
+      {
+        id: 42, week: `10`, topic: `정규분포`, type: `mcq`,
+        question: `원래 자료가 한쪽(예: 오른쪽 꼬리)으로 심하게 치우쳐 정규분포를 따르지 않을 때, 대칭적인 분포로 변환하여 정규분포 분석을 가능하게 하는 대표적 방법은 무엇인가요?`,
+        options: [
+          `원본 데이터에 0을 모두 곱한다.`,
+          `로그(log) 변환이나 제곱근 변환을 적용한다.`,
+          `가장 큰 값과 가장 작은 값을 서로 바꾼다.`,
+          `피벗 테이블의 부분합을 제거한다.`
+        ],
+        answerIndex: 1,
+        explanation: `한쪽으로 치우친 양의 왜도 자료는 많은 경우 log 변환이나 제곱근 변환을 적용하면 대칭에 가까운 분포가 되어 정규분포 기반 분석을 적용할 수 있습니다.`
+      },
+      {
+        id: 43, week: `10`, topic: `중심극한정리`, type: `mcq`,
+        question: `정규분포가 통계학에서 매우 중요한 이유 중 '중심극한정리(Central Limit Theorem)'의 핵심 내용으로 옳은 것은 무엇인가요?`,
+        options: [
+          `모집단이 정규분포일 때만 표본평균이 정규분포를 따른다.`,
+          `표본의 크기가 1개일 때도 자료의 원래 분포는 항상 정규분포로 변한다.`,
+          `원래 자료가 어떤 분포에서 나오든 간에, 이 자료의 표본평균은 (표본 크기가 커지면) 정규분포를 따른다.`,
+          `모든 변수의 상관계수는 표본 크기가 커지면 항상 1에 수렴한다.`
+        ],
+        answerIndex: 2,
+        explanation: `중심극한정리는 모집단이 어떤 분포를 갖더라도 표본평균의 분포는 표본 크기가 충분히 커지면 정규분포를 따른다는 정리입니다.`
+      },
+      {
+        id: 44, week: `10`, topic: `중심극한정리`, type: `mcq`,
+        question: `강의안(10주차)에서 설명하는 기준에 따르면, 자료의 크기가 대략 몇 개 정도 이상만 되어도 중심극한정리에 의해 정규분포를 적용하는 데 큰 무리가 없다고 보나요?`,
+        options: [
+          `최소 1,000개`,
+          `최소 500개`,
+          `최소 2개`,
+          `대부분의 경우 10개 정도`
+        ],
+        answerIndex: 3,
+        explanation: `강의안에서는 중심극한정리가 적용되는 자료 크기에 대해 '대부분의 경우 10개 정도만 되어도 정규분포를 적용하는 데 큰 무리가 없다'고 설명하고 있습니다.`
+      },
+      {
+        id: 45, week: `10`, topic: `정규분포`, type: `mcq`,
+        question: `어떤 집단의 키 자료가 정규분포를 따를 때, 우리가 반드시 알고 있기만 하면 원자료가 없어도 분포 전체의 확률과 특성을 완벽히 알 수 있는 두 모수는 무엇인가요?`,
+        options: [
+          `평균과 표준편차`,
+          `최빈값과 범위`,
+          `왜도와 첨도`,
+          `절편과 잔차`
+        ],
+        answerIndex: 0,
+        explanation: `모든 정규분포는 평균(μ)과 표준편차(σ) 두 개의 값에 의해 완전히 결정되므로, 이 두 값만 알면 특정 구간 확률 등을 모두 계산할 수 있습니다.`
+      },
+      {
+        id: 46, week: `10`, topic: `정규분포`, type: `mcq`,
+        question: `남학생 키가 평균 170cm, 표준편차 5cm인 정규분포를 따를 때, 키가 180cm 이상이거나 160cm 이하인 학생은 전체의 약 몇 %인가요?`,
+        options: [
+          `약 32% (각각 16%)`,
+          `약 5% (각각 2.5%)`,
+          `약 0.3% (각각 0.15%)`,
+          `약 68% (각각 34%)`
+        ],
+        answerIndex: 1,
+        explanation: `160cm~180cm는 평균±2σ(95%) 구간입니다. 따라서 이 범위를 벗어나는 180cm 이상 또는 160cm 이하 학생은 전체의 약 5%(양쪽 각 2.5%)입니다.`
+      },
+      {
+        id: 47, week: `10`, topic: `박스플롯`, type: `mcq`,
+        question: `박스플롯(Boxplot)에서 이상치(Outlier)를 판별할 때 주로 사용하는 상한선과 하한선 기준은 무엇인가요?`,
+        options: [
+          `평균 ± 1 × 표준편차`,
+          `중앙값 ± 0.5 × 범위`,
+          `Q1 - 1.5 × IQR 미만 또는 Q3 + 1.5 × IQR 초과`,
+          `최솟값과 최댓값의 단순 평균`
+        ],
+        answerIndex: 2,
+        explanation: `박스플롯에서는 Q1 - 1.5×IQR보다 작거나 Q3 + 1.5×IQR보다 큰 관측치를 이상치(Outlier)로 간주해 점으로 별도 표시합니다.`
+      },
+      {
+        id: 48, week: `10`, topic: `정규분포 · 계산`, type: `calc`,
+        question: `남자 대학생의 키가 평균 170cm, 표준편차 5cm인 정규분포를 따를 때, 키가 180cm인 학생의 표준점수(Z-점수)는 얼마인가요?`,
+        context: `μ = 170cm,  σ = 5cm,  X = 180cm`,
+        inputLabel: `Z-점수 (숫자만 입력)`,
+        answer: 2,
+        tolerance: 0.01,
+        explanation: `표준점수 공식 Z = (X - μ) / σ 에 대입합니다.\nZ = (180 - 170) / 5 = 10 / 5 = 2`
+      },
+      {
+        id: 49, week: `10`, topic: `정규분포 · 계산`, type: `calc`,
+        question: `TOEIC 점수가 평균 700점, 표준편차 100점인 정규분포에서 550점을 받은 학생의 표준점수(Z-점수)는 얼마인가요?`,
+        context: `μ = 700점,  σ = 100점,  X = 550점`,
+        inputLabel: `Z-점수 (음수 부호 포함 입력)`,
+        answer: -1.5,
+        tolerance: 0.01,
+        explanation: `Z = (550 - 700) / 100 = -150 / 100 = -1.5`
+      },
+      {
+        id: 50, week: `10`, topic: `정규분포 · 계산`, type: `calc`,
+        question: `평균이 75점, 표준편차가 8점인 통계학 시험에서 표준점수(Z-점수)가 +1.5인 학생의 원점수는 몇 점인가요?`,
+        context: `μ = 75점,  σ = 8점,  Z = +1.5`,
+        inputLabel: `원점수 X (숫자만 입력)`,
+        answer: 87,
+        tolerance: 0.01,
+        explanation: `Z = (X - μ) / σ 이므로 X = μ + Z × σ 입니다.\nX = 75 + (1.5 × 8) = 75 + 12 = 87점`
+      },
+      {
+        id: 51, week: `10`, topic: `박스플롯 · 계산`, type: `calc`,
+        question: `어떤 시험 성적의 5가통계량이 다음과 같을 때, 사분위수 범위(IQR)는 얼마인가요?`,
+        context: `최솟값 = 15,  Q1 = 32,  중앙값 = 48,  Q3 = 61,  최댓값 = 89`,
+        inputLabel: `IQR (숫자만 입력)`,
+        answer: 29,
+        tolerance: 0.01,
+        explanation: `사분위수 범위(IQR) = Q3 - Q1 = 61 - 32 = 29`
+      },
+      {
+        id: 52, week: `10`, topic: `박스플롯 · 계산`, type: `calc`,
+        question: `어떤 자료의 제1사분위수 Q1 = 20, 제3사분위수 Q3 = 40일 때, 박스플롯에서 이상치를 판별하는 상한선(Q3 + 1.5 × IQR)은 얼마인가요?`,
+        context: `Q1 = 20,  Q3 = 40`,
+        inputLabel: `상한선 값 (숫자만 입력)`,
+        answer: 70,
+        tolerance: 0.01,
+        explanation: `1) IQR = Q3 - Q1 = 40 - 20 = 20\n2) 상한선 = Q3 + 1.5 × IQR = 40 + (1.5 × 20) = 40 + 30 = 70`
+      },
+      {
+        id: 53, week: `10`, topic: `정규분포 · 계산`, type: `calc`,
+        question: `평균 170cm, 표준편차 5cm인 정규분포에서 키가 165cm 이상 175cm 이하인 학생은 68-95-99.7 법칙(정수 기준)에 따라 약 몇 %인가요?`,
+        context: `165cm = 170 - 1×5,   175cm = 170 + 1×5`,
+        inputLabel: `비율 % (숫자만 입력)`,
+        answer: 68,
+        tolerance: 0.5,
+        explanation: `165cm~175cm는 평균 ± 1×표준편차(±1σ) 구간에 해당하므로, 68-95-99.7 법칙에 따라 약 68%입니다.`
+      },
+      {
+        id: 54, week: `10`, topic: `정규분포 · 계산`, type: `calc`,
+        question: `TOEIC 점수가 평균 700점, 표준편차 100점인 정규분포에서 800점 이상인 학생은 68-95-99.7 법칙(±1σ 내 68% 기준)을 적용할 때 약 몇 %인가요?`,
+        context: `800점 = 700 + 1×100 (상위 1σ 바깥 꼬리 영역)`,
+        inputLabel: `비율 % (숫자만 입력)`,
+        answer: 16,
+        tolerance: 0.5,
+        explanation: `1) 평균±1σ(600점~800점) 구간에 약 68%가 위치합니다.\n2) 이 구간 바깥쪽(600점 이하 + 800점 이상)은 100% - 68% = 32%입니다.\n3) 정규분포는 좌우 대칭이므로 800점 이상인 오른쪽 꼬리 확률은 32% ÷ 2 = 16%입니다.`
+      },
+
+      // -------------------- 11·13주차: 빅데이터 & 웹 크롤링 (12문항, 객관식) --------------------
+      {
+        id: 55, week: `11`, topic: `빅데이터 4V`, type: `mcq`,
+        question: `기존 3V(Volume, Velocity, Variety)에 더해 데이터의 신뢰성과 정확성을 강조하여 확장된 빅데이터의 '4V'에 해당하는 항목으로 옳은 것은?`,
+        options: [
+          `Volume(규모), Velocity(속도), Variety(다양성), Veracity(정확성)`,
+          `Vector(벡터), Variable(변수), Variance(분산), Visual(시각화)`,
+          `Version(버전), Virtual(가상), Valid(유효), View(조회)`,
+          `Value(값), Vertex(꼭짓점), Void(빈값), Verify(검증)`
+        ],
+        answerIndex: 0,
+        explanation: `빅데이터 4V는 데이터의 크기(Volume), 생성·처리 속도(Velocity), 형태의 다양성(Variety), 그리고 데이터 품질과 신뢰성을 뜻하는 정확성(Veracity) 또는 가치(Value)를 말합니다.`
+      },
+      {
+        id: 56, week: `11`, topic: `빅데이터 4V`, type: `mcq`,
+        question: `빅데이터의 특성 중 SNS 게시글, 동영상, 이미지, 센서 로그처럼 정형화되지 않은 다양한 형태의 데이터가 공존함을 뜻하는 요소는 무엇인가요?`,
+        options: [
+          `Volume (규모)`,
+          `Variety (다양성)`,
+          `Velocity (속도)`,
+          `Veracity (정확성)`
+        ],
+        answerIndex: 1,
+        explanation: `Variety(다양성)는 정형 데이터(DB 테이블)뿐만 아니라 반정형(JSON, XML), 비정형(텍스트, 영상, 음성) 등 다양한 데이터 유형을 포괄하는 특성입니다.`
+      },
+      {
+        id: 57, week: `11`, topic: `분산처리 기술`, type: `mcq`,
+        question: `구글이 발표한 대용량 분산 파일 시스템 논문으로, 저렴한 범용 서버 여러 대에 거대한 파일을 블록 단위로 나누어 안전하게 저장하는 기술은 무엇인가요?`,
+        options: [
+          `SPSS (Statistical Package)`,
+          `JSON (Object Notation)`,
+          `GFS (Google File System)`,
+          `RLHF (Reinforcement Learning)`
+        ],
+        answerIndex: 2,
+        explanation: `GFS(Google File System)는 대용량 데이터를 여러 서버에 분산 저장하고 복제본을 유지해 장애에 견디도록 설계된 분산 파일 시스템입니다.`
+      },
+      {
+        id: 58, week: `11`, topic: `분산처리 기술`, type: `mcq`,
+        question: `대용량 데이터를 여러 노드에 나누어 처리하는 프로그래밍 모델인 '맵리듀스(MapReduce)'의 두 단계 역할로 옳은 것은 무엇인가요?`,
+        options: [
+          `Map: 데이터 암호화 / Reduce: 데이터 영구 삭제`,
+          `Map: 그래프 시각화 / Reduce: 피벗 테이블 새로 고침`,
+          `Map: 웹페이지 다운로드 / Reduce: HTML 태그 생성`,
+          `Map: 데이터를 분할해 키-값 쌍으로 변환·처리 / Reduce: 중간 결과를 키별로 집계·병합`
+        ],
+        answerIndex: 3,
+        explanation: `Map 단계는 입력 데이터를 분할하여 (Key, Value) 형태로 매핑 처리하고, Reduce 단계는 같은 Key를 가진 결과들을 모아 합산·요약(집계)합니다.`
+      },
+      {
+        id: 59, week: `11`, topic: `분산처리 기술`, type: `mcq`,
+        question: `구글의 GFS와 MapReduce 논문을 기반으로 개발된 오픈소스 빅데이터 분산 저장 및 처리 프레임워크는 무엇인가요?`,
+        options: [
+          `아파치 하둡 (Apache Hadoop)`,
+          `마이크로소프트 엑셀 (Excel)`,
+          `구글 폼 (Google Forms)`,
+          `파워포인트 (PowerPoint)`
+        ],
+        answerIndex: 0,
+        explanation: `아파치 하둡(Hadoop)은 GFS를 본뜬 분산 파일 시스템(HDFS)과 MapReduce 연산 엔진을 오픈소스로 구현한 대표적인 빅데이터 플랫폼입니다.`
+      },
+      {
+        id: 60, week: `11`, topic: `웹 크롤링`, type: `mcq`,
+        question: `인터넷상의 웹 페이지를 자동으로 탐색하고 HTML 구조 등에서 원하는 데이터를 추출·수집하는 기술을 무엇이라 하나요?`,
+        options: [
+          `표준화 (Standardization)`,
+          `웹 크롤링 / 웹 스크래핑 (Web Crawling / Scraping)`,
+          `회귀분석 (Regression Analysis)`,
+          `슬라이싱 (Slicing)`
+        ],
+        answerIndex: 1,
+        explanation: `웹 크롤링(스크래핑)은 자동화된 프로그램이 웹 페이지에 접근해 HTML 문서에서 필요한 텍스트, 표, 이미지 등의 데이터를 수집하는 기술입니다.`
+      },
+      {
+        id: 61, week: `11`, topic: `웹 크롤링`, type: `mcq`,
+        question: `웹 크롤링을 수행할 때 웹사이트 서버의 루트 경로에서 크롤러의 접근 허용·차단 범위를 확인하기 위해 반드시 점검해야 하는 표준 규약 파일은 무엇인가요?`,
+        options: [
+          `index.xlsx`,
+          `config.sql`,
+          `robots.txt`,
+          `style.css`
+        ],
+        answerIndex: 2,
+        explanation: `robots.txt는 검색엔진이나 크롤러에게 웹사이트의 어느 경로를 수집해도 되고 어느 경로는 접근하지 말아야 하는지 알려주는 로봇 배제 표준 파일입니다.`
+      },
+      {
+        id: 62, week: `11`, topic: `데이터 유형`, type: `mcq`,
+        question: `다음 중 열과 행 구조(스키마)가 명확한 '정형 데이터'와 거리가 가장 먼 비정형 데이터 예시는 무엇인가요?`,
+        options: [
+          `엑셀 피벗 테이블 매출 요약표`,
+          `은행 고객의 입출금 계좌 원장 테이블`,
+          `학생별 중간·기말고사 점수 스프레드시트`,
+          `유튜브 댓글 리뷰 텍스트와 CCTV 영상 파일`
+        ],
+        answerIndex: 3,
+        explanation: `댓글 텍스트, 이미지, 영상 파일 등은 고정된 열과 행 스키마가 없는 대표적인 비정형 데이터입니다.`
+      },
+      {
+        id: 63, week: `11`, topic: `웹 크롤링`, type: `mcq`,
+        question: `파이썬 등을 이용한 웹 크롤링 과정에서 HTML 문서의 태그(tag)와 CSS 선택자를 분석해 원하는 텍스트를 골라내는 작업을 무엇이라 하나요?`,
+        options: [
+          `파싱 (Parsing)`,
+          `표준화 (Standardization)`,
+          `그룹화 (Grouping)`,
+          `부분합 (Subtotal)`
+        ],
+        answerIndex: 0,
+        explanation: `수집한 HTML 문자열을 트리 구조로 해석해 특정 태그나 클래스 내부의 원하는 정보만 추출하는 과정을 파싱(Parsing)이라고 합니다.`
+      },
+      {
+        id: 64, week: `11`, topic: `데이터 유형`, type: `mcq`,
+        question: `JSON이나 XML, HTML처럼 고정된 데이터베이스 테이블은 아니지만 태그(Tag)나 키-값(Key-Value) 구조로 메타데이터를 포함하는 데이터 유형은 무엇인가요?`,
+        options: [
+          `완전 정형 데이터`,
+          `반정형 데이터 (Semi-structured Data)`,
+          `이진 영상 데이터`,
+          `산점도 데이터`
+        ],
+        answerIndex: 1,
+        explanation: `JSON, XML, HTML 등은 스키마가 엄격한 테이블 형태는 아니지만 구조적 구분자(태그·키)를 갖고 있어 반정형 데이터로 분류합니다.`
+      },
+      {
+        id: 65, week: `11`, topic: `빅데이터 분석`, type: `mcq`,
+        question: `빅데이터 환경에서 실시간 스트리밍 데이터(예: 신용카드 이상거래 탐지, 실시간 교통량)가 초단위로 쏟아져 들어오고 즉각 처리되어야 함을 의미하는 V는 무엇인가요?`,
+        options: [
+          `Volume`,
+          `Variety`,
+          `Velocity`,
+          `Veracity`
+        ],
+        answerIndex: 2,
+        explanation: `Velocity(속도)는 데이터가 생성되고 수집·저장·분석되어 의사결정에 반영되는 빠른 처리 속도를 의미합니다.`
+      },
+      {
+        id: 66, week: `11`, topic: `웹 크롤링`, type: `mcq`,
+        question: `웹 크롤링 시 짧은 시간에 수천 번의 요청을 보내 대상 웹사이트 서버를 마비시키지 않기 위해 실무에서 취해야 할 윤리적·기술적 조치로 옳은 것은?`,
+        options: [
+          `개인정보가 담긴 로그인 페이지를 무차별 대입으로 우회한다.`,
+          `모든 이미지를 무제한 동시 스레드로 다운로드한다.`,
+          `robots.txt의 Disallow 규칙을 무시하고 수집한다.`,
+          `요청 간 적절한 지연 시간(Sleep/Delay)을 두고 저작권 및 약관을 준수한다.`
+        ],
+        answerIndex: 3,
+        explanation: `과도한 트래픽 유발을 막기 위해 요청 간 지연 시간을 두고, robots.txt·저작권·개인정보보호법을 준수하며 수집해야 합니다.`
+      },
+
+      // -------------------- 12주차(10주차 상관분석 포함): 상관·회귀분석 (22문항: 객관식 13 + 계산형 9) --------------------
+      {
+        id: 67, week: `12`, topic: `산점도·상관분석`, type: `mcq`,
+        question: `두 변수 사이의 상호관계를 시각적으로 파악하기 위해 가로축(x)에 설명변수, 세로축(y)에 피설명변수를 배치해 점을 찍어 나타낸 그래프는 무엇인가요?`,
+        options: [
+          `산점도 (Scatter Plot)`,
+          `히스토그램 (Histogram)`,
+          `박스플롯 (Boxplot)`,
+          `원형 차트 (Pie Chart)`
+        ],
+        answerIndex: 0,
+        explanation: `두 변수 간의 결합분포와 선형·비선형 관계 형태를 직관적으로 살펴볼 때 산점도(산포도)를 이용합니다.`
+      },
+      {
+        id: 68, week: `12`, topic: `상관계수`, type: `mcq`,
+        question: `피어슨 상관계수(r)가 가질 수 있는 값의 범위로 옳은 것은 무엇인가요?`,
+        options: [
+          `0 ≤ r ≤ 1`,
+          `-1 ≤ r ≤ 1`,
+          `-∞ < r < +∞`,
+          `-100 ≤ r ≤ 100`
+        ],
+        answerIndex: 1,
+        explanation: `상관계수 r은 항상 -1 이상 +1 이하의 값을 가집니다. +1에 가까울수록 강한 양의 선형관계, -1에 가까울수록 강한 음의 선형관계입니다.`
+      },
+      {
+        id: 69, week: `12`, topic: `상관계수`, type: `mcq`,
+        question: `상관계수 r의 값이 정확히 +1 또는 -1인 상태를 무엇이라 하며, 산점도상에서 점들은 어떤 모습을 보이나요?`,
+        options: [
+          `무상관 — 점들이 원형 구름처럼 무작위로 흩어져 있다.`,
+          `부분상관 — 점들이 U자형 곡선을 그리며 분포한다.`,
+          `완전상관 — 모든 점들이 정확히 하나의 직선 위에 위치한다.`,
+          `회귀오류 — 점들이 모두 x축 위에만 놓인다.`
+        ],
+        answerIndex: 2,
+        explanation: `r = +1 또는 r = -1이면 완전상관(perfect correlation)이며, 모든 관측점들이 오차 없이 정확히 하나의 직선 위에 놓입니다.`
+      },
+      {
+        id: 70, week: `12`, topic: `상관계수`, type: `mcq`,
+        question: `상관계수의 성질에 대한 설명으로 옳지 않은 것은 무엇인가요?`,
+        options: [
+          `x와 y의 상관계수는 y와 x의 상관계수와 같다(방향성이 없다).`,
+          `양의 상관관계이면 산점도의 점 분포가 우상향, 음의 상관관계이면 우하향한다.`,
+          `두 변수 중 어느 한 변수만의 표준편차가 0이면 상관계수는 0이다.`,
+          `변수의 단위를 바꾸는 선형 변환(예: cm를 m로 변경)을 하면 상관계수 값도 100배 달라진다.`
+        ],
+        answerIndex: 3,
+        explanation: `상관계수는 각 편차를 표준편차로 나누어 단위를 제거하므로, 변수에 일정한 수를 더하거나 양수를 곱하는 선형 변환을 해도 값이 변하지 않습니다.`
+      },
+      {
+        id: 71, week: `12`, topic: `상관계수`, type: `mcq`,
+        question: `두 변수의 상관계수가 r = 0으로 계산되었을 때, 이에 대한 해석으로 가장 올바른 것은 무엇인가요?`,
+        options: [
+          `두 변수 사이에 '직선(선형) 관계'가 없다는 뜻이지, U자형 같은 비선형 관계까지 반드시 없는 것은 아니다.`,
+          `두 변수는 어떤 함수 관계도 전혀 존재하지 않는 완전 독립이다.`,
+          `x가 증가할수록 y가 반드시 감소하는 관계이다.`,
+          `두 변수의 평균이 모두 0이라는 의미이다.`
+        ],
+        answerIndex: 0,
+        explanation: `상관계수 r은 '직선적인(선형) 연관성'의 강도만 측정합니다. 포물선(U자형)처럼 뚜렷한 비선형 관계가 있어도 대칭이면 r = 0이 나올 수 있습니다.`
+      },
+      {
+        id: 72, week: `12`, topic: `상관과 인과`, type: `mcq`,
+        question: `'아이스크림 판매량이 늘어날수록 익사 사고 건수도 늘어난다'는 높은 양의 상관관계를 인과관계로 오해할 때, 숨어 있는 진짜 원인 변수(기온/여름)를 무엇이라 하나요?`,
+        options: [
+          `종속변수 (Dependent Variable)`,
+          `제3의 변수 / 교란변수 (Confounding Variable)`,
+          `잔차 변수 (Residual Variable)`,
+          `절편 상수 (Intercept)`
+        ],
+        answerIndex: 1,
+        explanation: `상관관계가 높다고 해서 반드시 인과관계가 성립하는 것은 아닙니다. 기온 상승이라는 제3의 변수(교란변수)가 두 현상을 동시에 증가시킬 수 있습니다.`
+      },
+      {
+        id: 73, week: `12`, topic: `회귀분석`, type: `mcq`,
+        question: `산점도를 가장 잘 대표하는 회귀직선(Y = a + bX)의 절편 a와 기울기 b를 구할 때, 실제 자료와 추정된 직선 값 차이의 제곱합을 최소화하는 방법은 무엇인가요?`,
+        options: [
+          `최댓값-최솟값법 (Range Method)`,
+          `단순평균법 (Simple Mean)`,
+          `최소제곱법 (Least Squares Regression)`,
+          `슬라이서 연결법 (Slicer Method)`
+        ],
+        answerIndex: 2,
+        explanation: `최소제곱법(OLS)은 실제 관측값(Y)과 회귀직선이 예측한 값(Ŷ)의 차이(잔차)를 제곱하여 모두 더한 값이 가장 작아지도록 a와 b를 구합니다.`
+      },
+      {
+        id: 74, week: `12`, topic: `회귀분석`, type: `mcq`,
+        question: `회귀모형 Y = a + bX에 대한 각 기호의 설명으로 옳은 것은 무엇인가요?`,
+        options: [
+          `Y는 독립변수, X는 종속변수이다.`,
+          `a는 기울기(베타계수), b는 절편 값이다.`,
+          `a는 상관계수, b는 결정계수이다.`,
+          `Y는 종속변수, X는 독립변수, a는 절편, b는 기울기(베타계수)이다.`
+        ],
+        answerIndex: 3,
+        explanation: `단순선형회귀식 Y = a + bX에서 Y는 종속(반응)변수, X는 독립(설명)변수, a는 y절편, b는 X가 1단위 증가할 때 Y의 평균 변화량인 기울기(베타계수)입니다.`
+      },
+      {
+        id: 75, week: `12`, topic: `회귀분석`, type: `mcq`,
+        question: `키와 몸무게의 회귀식 '키 = 128 + 0.67 × 몸무게'를 단순 이항해 '몸무게 = -191 + 1.49 × 키'로 바꾸어 예측하면 틀리는 이유로 옳은 것은?`,
+        options: [
+          `종속변수는 오차를 갖는 확률변수로, 독립변수는 오차가 없는 상수로 가정하므로 독립변수를 바꾸면 회귀식을 새로 계산해야 한다.`,
+          `회귀분석에서는 항상 몸무게만 종속변수가 될 수 있고 키는 독립변수가 될 수 없기 때문이다.`,
+          `단순 이항을 하면 결정계수 R²가 음수가 되기 때문이다.`,
+          `몸무게와 키 사이에는 상관계수가 0이기 때문이다.`
+        ],
+        answerIndex: 0,
+        explanation: `회귀분석은 종속변수의 수직 방향 오차(잔차) 제곱합을 최소화하므로, 설명변수(X)와 종속변수(Y)의 역할을 바꾸면 최소제곱 회귀식도 새로 계산해야 합니다.`
+      },
+      {
+        id: 76, week: `12`, topic: `결정계수`, type: `mcq`,
+        question: `회귀식의 적합도와 설명력을 평가하는 지표인 결정계수(R²)의 의미로 가장 옳은 것은 무엇인가요?`,
+        options: [
+          `독립변수 X의 평균이 전체 데이터에서 차지하는 비중`,
+          `종속변수의 전체 분산 중 몇 %가 독립변수(회귀식)에 의해 설명되는가`,
+          `실제 관측값에서 예측값을 뺀 오차의 총합`,
+          `표본의 크기 n을 표준편차로 나눈 값`
+        ],
+        answerIndex: 1,
+        explanation: `결정계수 R²은 0과 1 사이의 값을 가지며, 종속변수 변동(분산) 중 회귀식에 의해 설명되는 비율을 나타냅니다.`
+      },
+      {
+        id: 77, week: `12`, topic: `회귀분석`, type: `mcq`,
+        question: `회귀분석에서 '실제 관측된 종속변수 값(Y) - 회귀식으로 예측된 값(Ŷ)'을 무엇이라 부르나요?`,
+        options: [
+          `기울기 (Slope)`,
+          `절편 (Intercept)`,
+          `잔차 (Residual)`,
+          `표준점수 (Z-score)`
+        ],
+        answerIndex: 2,
+        explanation: `실제 관측값과 회귀 모형의 예측값 사이의 오차(e = Y - Ŷ)를 잔차(residual)라고 합니다.`
+      },
+      {
+        id: 78, week: `12`, topic: `회귀의 오류`, type: `mcq`,
+        question: `첫 시험에서 극단적으로 높은(또는 낮은) 점수를 받은 사람이 두 번째 시험에서 전체 평균에 가까운 점수를 받는 자연스러운 현상을 칭찬이나 처벌의 효과로 착각하는 오류를 무엇이라 하나요?`,
+        options: [
+          `중심극한정리의 오류`,
+          `집중경향의 오류`,
+          `표본편향의 오류`,
+          `회귀의 오류 (Regression Fallacy / 평균으로의 회귀)`
+        ],
+        answerIndex: 3,
+        explanation: `극단적 결과가 나온 뒤 다음 관측값이 평균에 가까워지는 '평균으로의 회귀(regression toward the mean)' 현상을 인과적 처치의 효과로 오인하는 것을 회귀의 오류라 합니다.`
+      },
+      {
+        id: 79, week: `12`, topic: `회귀분석`, type: `mcq`,
+        question: `엑셀 [데이터] - [데이터 분석] - [회귀 분석]을 실행할 때 'Y축 입력 범위'와 'X축 입력 범위'에 각각 넣어야 할 변수는 무엇인가요?`,
+        options: [
+          `Y축 입력 범위: 종속변수 / X축 입력 범위: 독립변수`,
+          `Y축 입력 범위: 독립변수 / X축 입력 범위: 종속변수`,
+          `Y축 입력 범위: 잔차 / X축 입력 범위: 상관계수`,
+          `Y축 입력 범위: 슬라이서 / X축 입력 범위: 피벗 필터`
+        ],
+        answerIndex: 0,
+        explanation: `엑셀 회귀 분석 대화상자에서는 종속(결과)변수를 'Y축 입력 범위'에, 독립(원인/설명)변수를 'X축 입력 범위'에 지정합니다.`
+      },
+      {
+        id: 80, week: `12`, topic: `결정계수 · 계산`, type: `calc`,
+        question: `두 변수 간의 피어슨 상관계수가 r = 0.8일 때, 단순선형회귀 모형의 결정계수 R²은 소수로 얼마인가요?`,
+        context: `r = 0.8`,
+        inputLabel: `결정계수 R² (소수로 입력)`,
+        answer: 0.64,
+        tolerance: 0.005,
+        explanation: `단순선형회귀에서 결정계수 R²은 상관계수 r의 제곱입니다.\nR² = r² = (0.8)² = 0.64`
+      },
+      {
+        id: 81, week: `12`, topic: `결정계수 · 계산`, type: `calc`,
+        question: `두 변수의 상관계수가 r = -0.7일 때, 독립변수가 종속변수의 분산을 설명하는 설명력(%)은 몇 %인가요?`,
+        context: `r = -0.7`,
+        inputLabel: `설명력 % (숫자만 입력)`,
+        answer: 49,
+        tolerance: 0.1,
+        explanation: `1) 결정계수 R² = r² = (-0.7)² = 0.49\n2) 백분율(%) 설명력 = 0.49 × 100 = 49%`
+      },
+      {
+        id: 82, week: `12`, topic: `상관계수 · 계산`, type: `calc`,
+        question: `두 변수가 음(-)의 상관관계를 가지며, 회귀분석 결과 결정계수가 R² = 0.81일 때 상관계수 r은 얼마인가요?`,
+        context: `R² = 0.81,  두 변수는 음(-)의 관계`,
+        inputLabel: `상관계수 r (음수 부호 포함)`,
+        answer: -0.9,
+        tolerance: 0.005,
+        explanation: `1) r² = 0.81 이므로 |r| = √0.81 = 0.9\n2) 음(-)의 상관관계이므로 r = -0.9`
+      },
+      {
+        id: 83, week: `12`, topic: `회귀예측 · 계산`, type: `calc`,
+        question: `광고비(x, 단위: 억원)와 매출액(y, 단위: 억원)의 회귀식이 y = 46.49 + 52.568x 일 때, 광고비 1억 원을 지출하면 예상 매출액은 몇 억원인가요? (소수점 둘째 자리까지 반올림)`,
+        context: `회귀식: y = 46.49 + 52.568x,   x = 1`,
+        inputLabel: `예상 매출액 (소수 둘째 자리까지)`,
+        answer: 99.06,
+        tolerance: 0.02,
+        explanation: `1) x = 1을 회귀식에 대입합니다.\n2) y = 46.49 + 52.568 × 1 = 99.058\n3) 소수점 둘째 자리까지 반올림하면 99.06억 원입니다.`
+      },
+      {
+        id: 84, week: `12`, topic: `회귀예측 · 계산`, type: `calc`,
+        question: `회귀식이 Ŷ = 10 + 2.5X 일 때, 독립변수 X = 12인 경우의 예측값 Ŷ은 얼마인가요?`,
+        context: `Ŷ = 10 + 2.5X,   X = 12`,
+        inputLabel: `예측값 Ŷ (숫자만 입력)`,
+        answer: 40,
+        tolerance: 0.01,
+        explanation: `Ŷ = 10 + (2.5 × 12) = 10 + 30 = 40`
+      },
+      {
+        id: 85, week: `12`, topic: `잔차 · 계산`, type: `calc`,
+        question: `회귀식 Ŷ = 20 + 4X에서 X = 5인 관측치의 실제 값 Y가 46일 때, 잔차(e = Y - Ŷ)는 얼마인가요?`,
+        context: `Ŷ = 20 + 4X,   X = 5,   실제값 Y = 46`,
+        inputLabel: `잔차 e (숫자만 입력)`,
+        answer: 6,
+        tolerance: 0.01,
+        explanation: `1) 먼저 예측값 Ŷ을 구합니다: Ŷ = 20 + 4 × 5 = 40\n2) 잔차 e = 실제값(Y) - 예측값(Ŷ) = 46 - 40 = 6`
+      },
+      {
+        id: 86, week: `12`, topic: `잔차 · 계산`, type: `calc`,
+        question: `회귀식 Ŷ = 50 + 3X에서 X = 10인 관측치의 실제 값 Y가 74일 때, 잔차(e = Y - Ŷ)는 얼마인가요?`,
+        context: `Ŷ = 50 + 3X,   X = 10,   실제값 Y = 74`,
+        inputLabel: `잔차 e (음수 부호 포함 입력)`,
+        answer: -6,
+        tolerance: 0.01,
+        explanation: `1) 예측값 Ŷ = 50 + 3 × 10 = 80\n2) 잔차 e = 실제값(Y) - 예측값(Ŷ) = 74 - 80 = -6`
+      },
+      {
+        id: 87, week: `12`, topic: `회귀예측 · 계산`, type: `calc`,
+        question: `남편의 키(X)로 부인의 키(Y)를 예측하는 회귀식이 Ŷ = 102 + 0.35X일 때, 남편의 키가 180cm라면 부인의 예측 키(cm)는 얼마인가요?`,
+        context: `Ŷ = 102 + 0.35X,   X = 180`,
+        inputLabel: `예측 키 cm (숫자만 입력)`,
+        answer: 165,
+        tolerance: 0.01,
+        explanation: `Ŷ = 102 + (0.35 × 180) = 102 + 63 = 165cm`
+      },
+      {
+        id: 88, week: `12`, topic: `결정계수 · 계산`, type: `calc`,
+        question: `회귀분석 결과 결정계수가 R² = 0.74일 때, 전체 종속변수 변동 중 회귀식으로 '설명되지 않는' 오차(잔차) 비율은 몇 %인가요?`,
+        context: `결정계수 R² = 0.74 (설명력 74%)`,
+        inputLabel: `미설명 비율 % (숫자만 입력)`,
+        answer: 26,
+        tolerance: 0.1,
+        explanation: `전체 변동 100% 중 회귀식이 설명하는 비율이 74%이므로, 설명되지 않는 잔차 비율 = 100% - 74% = 26%입니다.`
+      },
+
+      // -------------------- 14주차: 생성형 AI & 데이터 시각화·스토리텔링 (12문항, 객관식) --------------------
+      {
+        id: 89, week: `14`, topic: `생성형 AI`, type: `mcq`,
+        question: `GPT(Generative Pre-trained Transformer)와 같은 대규모 언어 모델(LLM)이 텍스트를 생성하는 기본 원리로 가장 옳은 것은 무엇인가요?`,
+        options: [
+          `사전에 저장된 고정 답변 데이터베이스에서 완전히 동일한 문장만 검색해 복사한다.`,
+          `앞선 문맥(토큰 시퀀스)을 바탕으로 다음에 올 가장 확률이 높은 토큰(단어 조각)을 순차적으로 예측한다.`,
+          `모든 문장을 5가통계량으로 압축해 박스플롯으로 변환한 뒤 출력한다.`,
+          `사용자의 질문에서 숫자를 제거하고 최빈값 단어 하나만 반복 출력한다.`
+        ],
+        answerIndex: 1,
+        explanation: `GPT 계열 모델은 트랜스포머(Transformer)의 자기주의(Self-Attention) 메커니즘을 바탕으로 문맥을 파악한 뒤 다음 토큰을 확률적으로 예측해 문장을 생성합니다.`
+      },
+      {
+        id: 90, week: `14`, topic: `생성형 AI`, type: `mcq`,
+        question: `대규모 언어 모델(LLM)을 사전학습(Pre-training)한 뒤, 인간의 선호와 가치 판단에 맞게 안전하고 유용한 답변을 하도록 정렬하는 학습 기법은 무엇인가요?`,
+        options: [
+          `MapReduce (맵리듀스)`,
+          `OLS (최소제곱법)`,
+          `RLHF (인간 피드백 기반 강화학습)`,
+          `Pivot Grouping (피벗 그룹화)`
+        ],
+        answerIndex: 2,
+        explanation: `RLHF(Reinforcement Learning from Human Feedback)는 모델이 생성한 여러 답변에 대해 사람이 매긴 선호 순위로 보상 모델을 학습시켜 AI의 응답 품질을 정렬하는 기법입니다.`
+      },
+      {
+        id: 91, week: `14`, topic: `생성형 AI`, type: `mcq`,
+        question: `생성형 AI가 실제 사실이나 근거가 없는 내용을 마치 사실인 것처럼 매우 그럴듯하게 지어내어 출력하는 현상을 무엇이라 하나요?`,
+        options: [
+          `과적합 (Overfitting)`,
+          `표준화 (Standardization)`,
+          `피벗 캐시 (Pivot Cache)`,
+          `환각 현상 (Hallucination)`
+        ],
+        answerIndex: 3,
+        explanation: `환각(Hallucination)은 생성형 AI가 확률적으로 가장 자연스러운 단어를 연결하다가 사실과 다르거나 존재하지 않는 출처·수치를 지어내는 현상입니다.`
+      },
+      {
+        id: 92, week: `14`, topic: `생성형 AI`, type: `mcq`,
+        question: `생성형 AI의 환각(Hallucination) 현상을 줄이기 위해 외부 신뢰 데이터베이스나 문서를 먼저 검색해 프롬프트에 함께 넣어 답변하게 하는 기술은 무엇인가요?`,
+        options: [
+          `RAG (검색 증강 생성, Retrieval-Augmented Generation)`,
+          `IQR (사분위수 범위)`,
+          `CLT (중심극한정리)`,
+          `RMSE (평균제곱근오차)`
+        ],
+        answerIndex: 0,
+        explanation: `RAG는 질문과 관련된 최신·검증 문서를 외부 저장소에서 검색(Retrieval)해 모델 컨텍스트에 제공함으로써 근거 기반의 정확한 답변을 생성하도록 돕습니다.`
+      },
+      {
+        id: 93, week: `14`, topic: `프롬프트 엔지니어링`, type: `mcq`,
+        question: `프롬프트 엔지니어링 기법 중, AI에게 별도의 예시 없이 지시사항만 바로 주어 작업을 수행하게 하는 방식은 무엇인가요?`,
+        options: [
+          `Few-shot 프롬프팅`,
+          `Zero-shot 프롬프팅`,
+          `Chain-of-Thought 프롬프팅`,
+          `Fine-tuning`
+        ],
+        answerIndex: 1,
+        explanation: `예시를 제공하지 않고 바로 질문·지시하는 방식을 Zero-shot, 몇 개의 입출력 예시를 함께 보여주는 방식을 Few-shot 프롬프팅이라고 합니다.`
+      },
+      {
+        id: 94, week: `14`, topic: `프롬프트 엔지니어링`, type: `mcq`,
+        question: `복잡한 통계 계산이나 논리 추론 문제에서 AI에게 "단계별로 차근차근 생각해서 답을 도출하라"고 유도하여 정확도를 높이는 프롬프트 기법은 무엇인가요?`,
+        options: [
+          `One-hot Encoding`,
+          `Random Sampling`,
+          `Chain-of-Thought (CoT, 생각의 사슬)`,
+          `Drop-out`
+        ],
+        answerIndex: 2,
+        explanation: `Chain-of-Thought(CoT) 프롬프팅은 최종 답만 바로 출력하지 않고 중간 추론 과정을 단계별로 생성하도록 유도해 수학·논리 문제 정답률을 크게 높입니다.`
+      },
+      {
+        id: 95, week: `14`, topic: `프롬프트 엔지니어링`, type: `mcq`,
+        question: `통계 보고서 초안을 AI에게 요청할 때 가장 좋은 결과를 얻기 위한 프롬프트 작성 전략으로 적절하지 않은 것은 무엇인가요?`,
+        options: [
+          `AI에게 역할(페르소나, 예: 데이터 분석가)과 청중 수준을 구체적으로 부여한다.`,
+          `원하는 출력 형식(표, 글머리 기호, 길이 제한 등)과 판단 기준을 명시한다.`,
+          `참고할 표본 통계치나 맥락 데이터를 프롬프트에 함께 제공한다.`,
+          `가능한 한 모호하고 짧은 한 단어로만 입력해 AI가 임의로 추측하게 둔다.`
+        ],
+        answerIndex: 3,
+        explanation: `모호하고 불명확한 프롬프트는 엉뚱한 해석과 환각을 유발합니다. 역할, 맥락, 예시, 출력 형식을 명확히 지정할수록 품질이 높아집니다.`
+      },
+      {
+        id: 96, week: `14`, topic: `생성형 AI`, type: `mcq`,
+        question: `생성형 AI가 다음 토큰을 선택할 때 답변의 '창의성·무작위성'과 '일관성·결정론성'을 조절하는 하이퍼파라미터는 무엇인가요?`,
+        options: [
+          `Temperature (온도)`,
+          `Kurtosis (첨도)`,
+          `Skewness (왜도)`,
+          `Beta (베타계수)`
+        ],
+        answerIndex: 0,
+        explanation: `Temperature가 낮을수록(0에 가까울수록) 가장 확률 높은 토큰을 선택해 일관되고 사실적인 답을 내며, 높을수록 다양하고 창의적인 표현이 증가합니다.`
+      },
+      {
+        id: 97, week: `14`, topic: `데이터 스토리텔링`, type: `mcq`,
+        question: `14주차 핵심 주제인 '데이터를 활용한 시각화 & 스토리텔링'에서 청중에게 분석 결과를 설득력 있게 전달하기 위한 원칙으로 가장 옳은 것은?`,
+        options: [
+          `청중이 스스로 해석하도록 아무런 제목이나 주석 없이 숫자표만 나열한다.`,
+          `핵심 메시지(인사이트)를 먼저 제시하고, 시각 자료와 맥락을 결합해 흐름을 구성한다.`,
+          `화려해 보이도록 하나의 차트에 10가지 이상의 서로 다른 지표를 3D 입체 그래프로 겹쳐 그린다.`,
+          `결론을 뒷받침하지 않는 불리한 데이터는 임의로 삭제해 완벽한 직선으로 만든다.`
+        ],
+        answerIndex: 1,
+        explanation: `좋은 데이터 스토리텔링은 핵심 인사이트와 맥락을 분명히 전달하고, 메시지에 맞는 단순·명확한 시각화(차트·주석)로 청중의 이해를 이끕니다.`
+      },
+      {
+        id: 98, week: `14`, topic: `생성형 AI`, type: `mcq`,
+        question: `트랜스포머(Transformer) 아키텍처가 기존의 순환신경망(RNN)에 비해 장문 맥락 파악과 병렬 학습에서 뛰어난 성능을 내는 핵심 메커니즘은 무엇인가요?`,
+        options: [
+          `피벗 드릴다운 (Pivot Drill-down)`,
+          `산술평균 필터링 (Mean Filtering)`,
+          `셀프 어텐션 (Self-Attention)`,
+          `단순 선형 보간 (Linear Interpolation)`
+        ],
+        answerIndex: 2,
+        explanation: `Self-Attention은 문장 내 모든 토큰 간의 연관성을 동시에 계산하여 먼 거리에 있는 단어 간의 문맥 관계도 효과적으로 포착합니다.`
+      },
+      {
+        id: 99, week: `14`, topic: `생성형 AI`, type: `mcq`,
+        question: `기업이나 학생이 기초통계 데이터 분석에 생성형 AI를 활용할 때 반드시 지켜야 할 데이터 윤리 및 보안 수칙으로 옳은 것은?`,
+        options: [
+          `고객의 실명·주민등록번호가 담긴 엑셀 원본 파일을 공용 챗봇에 그대로 붙여넣는다.`,
+          `AI가 계산해 준 상관계수나 p-값은 절대 틀리지 않으므로 검산 없이 보고서에 제출한다.`,
+          `AI가 작성한 허구 참고문헌도 그럴듯하면 그대로 인용한다.`,
+          `민감한 개인정보·기밀 데이터 입력을 피하고, AI가 도출한 통계 수치와 출처를 직접 검증한다.`
+        ],
+        answerIndex: 3,
+        explanation: `생성형 AI 활용 시 민감 정보 유출 방지(비식별화)와 함께, AI가 제시한 통계 계산 결과·출처에 환각이 없는지 교차 검증하는 것이 필수입니다.`
+      },
+      {
+        id: 100, week: `14`, topic: `생성형 AI`, type: `mcq`,
+        question: `Few-shot 프롬프팅 기법에 대한 설명으로 가장 올바른 것은 무엇인가요?`,
+        options: [
+          `프롬프트 안에 몇 가지(보통 2~5개)의 입출력 예시를 포함해 모델이 패턴을 따라 응답하도록 유도하는 기법`,
+          `모델의 가중치를 수십억 개의 데이터로 처음부터 다시 학습시키는 기법`,
+          `질문을 한 글자씩 쪼개어 여러 날에 걸쳐 입력하는 기법`,
+          `생성된 답변 중 가장 짧은 문장 하나만 남기고 나머지를 버리는 기법`
+        ],
+        answerIndex: 0,
+        explanation: `Few-shot 프롬프팅은 원하는 형식과 논리를 보여주는 소수의 예시(Shot)를 프롬프트에 함께 제시해 별도 재학습 없이 정확도를 높이는 방법입니다.`
+      }
+    ];
+
+    // =========================================================================
+    // APPLICATION STATE
+    // =========================================================================
+    const KOREAN_CIRCLED = [`①`, `②`, `③`, `④`];
+    const WEEK_NAMES = {
+      '8': `8주차 · 피벗테이블`,
+      '9': `9주차 · 기술통계`,
+      '10': `10주차 · 정규분포`,
+      '11': `11·13주차 · 빅데이터·크롤링`,
+      '12': `12주차 · 상관·회귀분석`,
+      '14': `14주차 · 생성형 AI`
+    };
+
+    let appState = {
+      mode: `bank`,                 // 'bank' | 'mock' | 'wrong'
+      weekFilter: `all`,            // 'all' | '8' | '9' | '10' | '11' | '12' | '14'
+      typeFilter: `all`,            // 'all' | 'mcq' | 'calc'
+      statusFilter: `all`,          // 'all' | 'unattempted' | 'wrong' | 'correct'
+      shuffled: false,
+      shuffledIds: [],
+      currentQuestionId: 1,
+      answers: {},                  // { [qId]: { userAnswer: number|string, isCorrect: boolean } }
+      wrongLog: [],                 // Array of question IDs in Wrong Notebook
+      explanationOpen: {},          // { [qId]: boolean }
+      mock: {
+        active: false,
+        size: 25,
+        questionIds: [],
+        answers: {},                // { [qId]: number|string }
+        graded: false,
+        elapsedSec: 0,
+        currentIdx: 0
+      }
+    };
+
+    let mockTimerInterval = null;
+
+    // Deterministic non-cyclic option permutation:
+    // Guarantees balanced distribution across ①②③④ without predictable 1-2-3-4 cycling,
+    // while keeping options[answerIndex] 100% locked to the exact right answer and stable across reloads.
+    const PERM_BLOCKS = [
+      [3, 1, 0, 2],
+      [1, 3, 2, 0],
+      [2, 0, 3, 1],
+      [0, 3, 1, 2],
+      [2, 1, 3, 0],
+      [1, 2, 0, 3]
+    ];
+    let mcqSeq = 0;
+    for (let i = 0; i < QUESTIONS.length; i++) {
+      const q = QUESTIONS[i];
+      if (q.type === `mcq`) {
+        const blockIdx = Math.floor(mcqSeq / 4) % PERM_BLOCKS.length;
+        const p = PERM_BLOCKS[blockIdx];
+        const origOptions = q.options.slice();
+        const origAns = Number(q.answerIndex);
+        q.options = [
+          origOptions[p[0]],
+          origOptions[p[1]],
+          origOptions[p[2]],
+          origOptions[p[3]]
+        ];
+        q.answerIndex = p.indexOf(origAns);
+        mcqSeq += 1;
+      }
+    }
+
+    // Map for fast O(1) lookup
+    const QUESTION_MAP = {};
+    for (let i = 0; i < QUESTIONS.length; i++) {
+      QUESTION_MAP[QUESTIONS[i].id] = QUESTIONS[i];
+    }
+
+    // =========================================================================
+    // INITIALIZATION & PERSISTENCE
+    // =========================================================================
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            restoreState(saved);
+          }
+        }
+      } catch (err) {
+        // Fallback silently to default state
+      }
+
+      if (!appState.mock.questionIds || appState.mock.questionIds.length === 0) {
+        buildMockSet(appState.mock.size || 25, false);
+      }
+
+      syncControlsFromState();
+      renderAll();
+
+      if (appState.mode === `mock` && appState.mock.active && !appState.mock.graded) {
+        startMockTimer();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    function restoreState(saved) {
+      if (saved.mode && [`bank`, `mock`, `wrong`].includes(saved.mode)) appState.mode = saved.mode;
+      if (saved.weekFilter) appState.weekFilter = String(saved.weekFilter);
+      if (saved.typeFilter) appState.typeFilter = String(saved.typeFilter);
+      if (saved.statusFilter) appState.statusFilter = String(saved.statusFilter);
+      if (typeof saved.shuffled === `boolean`) appState.shuffled = saved.shuffled;
+      if (Array.isArray(saved.shuffledIds)) appState.shuffledIds = saved.shuffledIds;
+      if (typeof saved.currentQuestionId === `number` && QUESTION_MAP[saved.currentQuestionId]) {
+        appState.currentQuestionId = saved.currentQuestionId;
+      }
+      if (saved.answers && typeof saved.answers === `object`) appState.answers = saved.answers;
+      if (Array.isArray(saved.wrongLog)) appState.wrongLog = saved.wrongLog;
+      if (saved.explanationOpen && typeof saved.explanationOpen === `object`) appState.explanationOpen = saved.explanationOpen;
+      if (saved.mock && typeof saved.mock === `object`) {
+        appState.mock = Object.assign({}, appState.mock, saved.mock);
+      }
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Ignore persistence errors in non-host environments
+      }
+    }
+
+    // =========================================================================
+    // GRADING LOGIC (100% EXACT & VERIFIED)
+    // =========================================================================
+    function checkMcqCorrect(question, selectedIndex) {
+      const parsedSelected = Number(selectedIndex);
+      const parsedAnswer = Number(question.answerIndex);
+      if (!Number.isInteger(parsedSelected) || parsedSelected < 0 || parsedSelected > 3) {
+        return false;
+      }
+      return parsedSelected === parsedAnswer;
+    }
+
+    function parseNumericInput(rawStr) {
+      if (rawStr === null || rawStr === undefined) return NaN;
+      let cleaned = String(rawStr).trim();
+      if (cleaned === ``) return NaN;
+      cleaned = cleaned.replace(/,/g, ``);
+      cleaned = cleaned.replace(/%/g, ``);
+      cleaned = cleaned.replace(/점$/g, ``);
+      cleaned = cleaned.replace(/억원$/g, ``);
+      cleaned = cleaned.replace(/억$/g, ``);
+      cleaned = cleaned.replace(/cm$/i, ``);
+      cleaned = cleaned.trim();
+      const num = Number(cleaned);
+      return Number.isFinite(num) ? num : NaN;
+    }
+
+    function checkCalcCorrect(question, rawInput) {
+      const val = parseNumericInput(rawInput);
+      if (Number.isNaN(val)) return false;
+      const tol = typeof question.tolerance === `number` ? question.tolerance : 0.01;
+      return Math.abs(val - Number(question.answer)) <= tol;
+    }
+
+    // =========================================================================
+    // QUESTION LIST & FILTERING
+    // =========================================================================
+    function getOrderedBaseQuestions() {
+      if (appState.shuffled && appState.shuffledIds.length === QUESTIONS.length) {
+        return appState.shuffledIds.map(function(id) { return QUESTION_MAP[id]; }).filter(Boolean);
+      }
+      return QUESTIONS.slice();
+    }
+
+    function getFilteredQuestions() {
+      if (appState.mode === `mock`) {
+        return appState.mock.questionIds.map(function(id) { return QUESTION_MAP[id]; }).filter(Boolean);
+      }
+      const base = getOrderedBaseQuestions();
+      return base.filter(function(q) {
+        if (appState.weekFilter !== `all` && q.week !== appState.weekFilter) return false;
+        if (appState.typeFilter !== `all` && q.type !== appState.typeFilter) return false;
+        const rec = appState.answers[q.id];
+        if (appState.statusFilter === `unattempted` && rec) return false;
+        if (appState.statusFilter === `wrong` && (!rec || rec.isCorrect)) return false;
+        if (appState.statusFilter === `correct` && (!rec || !rec.isCorrect)) return false;
+        return true;
+      });
+    }
+
+    function getCurrentQuestion(list) {
+      if (!list || list.length === 0) return null;
+      if (appState.mode === `mock`) {
+        const idx = Math.max(0, Math.min(appState.mock.currentIdx, list.length - 1));
+        appState.mock.currentIdx = idx;
+        return list[idx];
+      }
+      const found = list.find(function(q) { return q.id === appState.currentQuestionId; });
+      if (found) return found;
+      appState.currentQuestionId = list[0].id;
+      return list[0];
+    }
+
+    // =========================================================================
+    // USER INTERACTION HANDLERS (ALL HOISTED FUNCTION DECLARATIONS)
+    // =========================================================================
+    function switchMode(newMode) {
+      appState.mode = newMode;
+      if (newMode === `mock`) {
+        if (!appState.mock.questionIds || appState.mock.questionIds.length === 0) {
+          buildMockSet(appState.mock.size, true);
+        }
+        if (appState.mock.active && !appState.mock.graded) {
+          startMockTimer();
+        }
+      } else {
+        stopMockTimer();
+      }
+      persistState();
+      renderAll();
+    }
+
+    function setWeekFilter(week) {
+      appState.weekFilter = String(week);
+      const list = getFilteredQuestions();
+      if (list.length > 0 && !list.some(function(q) { return q.id === appState.currentQuestionId; })) {
+        appState.currentQuestionId = list[0].id;
+      }
+      persistState();
+      renderAll();
+    }
+
+    function setTypeFilter(typeVal) {
+      appState.typeFilter = typeVal;
+      const list = getFilteredQuestions();
+      if (list.length > 0 && !list.some(function(q) { return q.id === appState.currentQuestionId; })) {
+        appState.currentQuestionId = list[0].id;
+      }
+      persistState();
+      renderAll();
+    }
+
+    function setStatusFilter(statusVal) {
+      appState.statusFilter = statusVal;
+      const list = getFilteredQuestions();
+      if (list.length > 0 && !list.some(function(q) { return q.id === appState.currentQuestionId; })) {
+        appState.currentQuestionId = list[0].id;
+      }
+      persistState();
+      renderAll();
+    }
+
+    function resetFiltersToAll() {
+      appState.weekFilter = `all`;
+      appState.typeFilter = `all`;
+      appState.statusFilter = `all`;
+      syncControlsFromState();
+      persistState();
+      renderAll();
+    }
+
+    function toggleShuffleOrder() {
+      if (!appState.shuffled) {
+        const ids = QUESTIONS.map(function(q) { return q.id; });
+        for (let i = ids.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const temp = ids[i];
+          ids[i] = ids[j];
+          ids[j] = temp;
+        }
+        appState.shuffledIds = ids;
+        appState.shuffled = true;
+      } else {
+        appState.shuffled = false;
+        appState.shuffledIds = [];
+      }
+      const list = getFilteredQuestions();
+      if (list.length > 0) {
+        appState.currentQuestionId = list[0].id;
+      }
+      persistState();
+      renderAll();
+    }
+
+    function handleResetClick(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `정말 초기화할까요? 한 번 더 누르세요`;
+        setTimeout(function() {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `전체 기록 초기화`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `전체 기록 초기화`;
+      appState.answers = {};
+      appState.wrongLog = [];
+      appState.explanationOpen = {};
+      appState.currentQuestionId = 1;
+      buildMockSet(appState.mock.size, false);
+      stopMockTimer();
+      persistState();
+      renderAll();
+    }
+
+    function selectMcqOption(qId, optionIdx) {
+      const q = QUESTION_MAP[qId];
+      if (!q) return;
+
+      if (appState.mode === `mock` && !appState.mock.graded) {
+        appState.mock.answers[qId] = Number(optionIdx);
+        appState.mock.active = true;
+        startMockTimer();
+        persistState();
+        renderAll();
+        return;
+      }
+
+      if (appState.mode === `mock` && appState.mock.graded) {
+        return; // Locked after grading mock exam
+      }
+
+      const isCorrect = checkMcqCorrect(q, optionIdx);
+      appState.answers[qId] = { userAnswer: Number(optionIdx), isCorrect: isCorrect };
+      appState.explanationOpen[qId] = true;
+
+      if (!isCorrect) {
+        if (!appState.wrongLog.includes(qId)) {
+          appState.wrongLog.push(qId);
+        }
+      } else {
+        // Keep in wrongLog only until explicitly removed or keep synced
+      }
+
+      persistState();
+      renderAll();
+    }
+
+    function handleCalcKeydown(event) {
+      if (event && event.key === `Enter`) {
+        event.preventDefault();
+        submitCalcAnswer();
+      }
+    }
+
+    function submitCalcAnswer() {
+      const list = getFilteredQuestions();
+      const q = getCurrentQuestion(list);
+      if (!q || q.type !== `calc`) return;
+
+      const inputEl = document.getElementById(`calc-answer-input`);
+      if (!inputEl) return;
+      const raw = inputEl.value.trim();
+
+      if (raw === `` || Number.isNaN(parseNumericInput(raw))) {
+        const banner = document.getElementById(`feedback-banner`);
+        const text = document.getElementById(`feedback-text`);
+        if (banner && text) {
+          banner.className = `feedback-banner is-wrong`;
+          text.textContent = `숫자 형태로 답을 먼저 입력해 주세요. (예: 2, -1.5, 68)`;
+          banner.classList.remove(`hidden`);
+        }
+        inputEl.focus();
+        return;
+      }
+
+      if (appState.mode === `mock` && !appState.mock.graded) {
+        appState.mock.answers[q.id] = raw;
+        appState.mock.active = true;
+        startMockTimer();
+        persistState();
+        renderAll();
+        return;
+      }
+
+      if (appState.mode === `mock` && appState.mock.graded) {
+        return;
+      }
+
+      const isCorrect = checkCalcCorrect(q, raw);
+      appState.answers[q.id] = { userAnswer: raw, isCorrect: isCorrect };
+      appState.explanationOpen[q.id] = true;
+
+      if (!isCorrect && !appState.wrongLog.includes(q.id)) {
+        appState.wrongLog.push(q.id);
+      }
+
+      persistState();
+      renderAll();
+    }
+
+    function toggleExplanation() {
+      const list = getFilteredQuestions();
+      const q = getCurrentQuestion(list);
+      if (!q) return;
+      appState.explanationOpen[q.id] = !appState.explanationOpen[q.id];
+      persistState();
+      renderQuestionCard(list);
+    }
+
+    function retryCurrentQuestion() {
+      const list = getFilteredQuestions();
+      const q = getCurrentQuestion(list);
+      if (!q) return;
+      if (appState.mode === `mock`) {
+        if (appState.mock.graded) return;
+        delete appState.mock.answers[q.id];
+      } else {
+        delete appState.answers[q.id];
+        appState.explanationOpen[q.id] = false;
+      }
+      persistState();
+      renderAll();
+    }
+
+    function navigateQuestion(delta) {
+      const list = getFilteredQuestions();
+      if (!list || list.length === 0) return;
+
+      if (appState.mode === `mock`) {
+        const nextIdx = Math.max(0, Math.min(appState.mock.currentIdx + delta, list.length - 1));
+        appState.mock.currentIdx = nextIdx;
+      } else {
+        const curIdx = list.findIndex(function(item) { return item.id === appState.currentQuestionId; });
+        const safeIdx = curIdx === -1 ? 0 : curIdx;
+        const nextIdx = Math.max(0, Math.min(safeIdx + delta, list.length - 1));
+        appState.currentQuestionId = list[nextIdx].id;
+      }
+      persistState();
+      renderAll();
+    }
+
+    function jumpToQuestion(qId, mockIdx) {
+      if (appState.mode === `mock`) {
+        appState.mock.currentIdx = Number(mockIdx);
+      } else {
+        appState.currentQuestionId = Number(qId);
+      }
+      persistState();
+      renderAll();
+    }
+
+    // =========================================================================
+    // MOCK EXAM LOGIC
+    // =========================================================================
+    function buildMockSet(size, startImmediately) {
+      const n = Number(size) || 25;
+      const ids = QUESTIONS.map(function(q) { return q.id; });
+      for (let i = ids.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const t = ids[i];
+        ids[i] = ids[j];
+        ids[j] = t;
+      }
+      appState.mock = {
+        active: Boolean(startImmediately),
+        size: n,
+        questionIds: ids.slice(0, n),
+        answers: {},
+        graded: false,
+        elapsedSec: 0,
+        currentIdx: 0
+      };
+    }
+
+    function changeMockSize(sizeVal) {
+      const n = Number(sizeVal) || 25;
+      buildMockSet(n, true);
+      startMockTimer();
+      persistState();
+      renderAll();
+    }
+
+    function startNewMockExam() {
+      buildMockSet(appState.mock.size, true);
+      startMockTimer();
+      persistState();
+      renderAll();
+    }
+
+    function startMockTimer() {
+      if (mockTimerInterval) return;
+      mockTimerInterval = setInterval(function() {
+        if (appState.mode === `mock` && appState.mock.active && !appState.mock.graded) {
+          appState.mock.elapsedSec += 1;
+          const timerEl = document.getElementById(`mock-timer`);
+          if (timerEl) timerEl.textContent = formatSeconds(appState.mock.elapsedSec);
+        }
+      }, 1000);
+    }
+
+    function stopMockTimer() {
+      if (mockTimerInterval) {
+        clearInterval(mockTimerInterval);
+        mockTimerInterval = null;
+      }
+    }
+
+    function formatSeconds(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      const mm = m < 10 ? `0` + m : String(m);
+      const ss = s < 10 ? `0` + s : String(s);
+      return mm + `:` + ss;
+    }
+
+    function gradeMockExam() {
+      stopMockTimer();
+      appState.mock.graded = true;
+      appState.mock.active = false;
+
+      // Sync mock results into main answers & wrongLog
+      const ids = appState.mock.questionIds;
+      for (let i = 0; i < ids.length; i++) {
+        const qId = ids[i];
+        const q = QUESTION_MAP[qId];
+        const ans = appState.mock.answers[qId];
+        if (ans !== undefined && ans !== null && ans !== ``) {
+          const isCorrect = q.type === `mcq` ? checkMcqCorrect(q, ans) : checkCalcCorrect(q, ans);
+          appState.answers[qId] = { userAnswer: ans, isCorrect: isCorrect };
+          appState.explanationOpen[qId] = true;
+          if (!isCorrect && !appState.wrongLog.includes(qId)) {
+            appState.wrongLog.push(qId);
+          }
+        } else {
+          // Unanswered in mock exam counts as wrong in mock report & added to wrongLog
+          if (!appState.wrongLog.includes(qId)) {
+            appState.wrongLog.push(qId);
+          }
+        }
+      }
+
+      persistState();
+      renderAll();
+    }
+
+    function reviewMockWrong() {
+      switchMode(`wrong`);
+    }
+
+    // =========================================================================
+    // WRONG NOTEBOOK ACTIONS
+    // =========================================================================
+    function removeFromWrongNotebook(qId) {
+      appState.wrongLog = appState.wrongLog.filter(function(id) { return id !== qId; });
+      persistState();
+      renderAll();
+    }
+
+    function practiceWrongFromStart() {
+      if (appState.wrongLog.length === 0) return;
+      appState.mode = `bank`;
+      appState.weekFilter = `all`;
+      appState.typeFilter = `all`;
+      appState.statusFilter = `wrong`;
+      const list = getFilteredQuestions();
+      if (list.length > 0) {
+        appState.currentQuestionId = list[0].id;
+      } else {
+        appState.statusFilter = `all`;
+        appState.currentQuestionId = appState.wrongLog[0];
+      }
+      syncControlsFromState();
+      persistState();
+      renderAll();
+    }
+
+    function jumpToQuestionInBank(qId) {
+      appState.mode = `bank`;
+      appState.weekFilter = `all`;
+      appState.typeFilter = `all`;
+      appState.statusFilter = `all`;
+      appState.currentQuestionId = qId;
+      syncControlsFromState();
+      persistState();
+      renderAll();
+    }
+
+    // =========================================================================
+    // RENDERING
+    // =========================================================================
+    function syncControlsFromState() {
+      const typeSel = document.getElementById(`filter-type`);
+      const statusSel = document.getElementById(`filter-status`);
+      const mockSizeSel = document.getElementById(`mock-size-select`);
+      if (typeSel) typeSel.value = appState.typeFilter;
+      if (statusSel) statusSel.value = appState.statusFilter;
+      if (mockSizeSel) mockSizeSel.value = String(appState.mock.size);
+
+      const pills = document.querySelectorAll(`.filter-pill[data-week]`);
+      pills.forEach(function(p) {
+        if (p.dataset.week === appState.weekFilter) {
+          p.classList.add(`is-active`);
+        } else {
+          p.classList.remove(`is-active`);
+        }
+      });
+    }
+
+    function renderAll() {
+      renderHeaderMetrics();
+      renderTabsAndModeUI();
+      if (appState.mode === `wrong`) {
+        renderWrongNotebook();
+      } else {
+        const list = getFilteredQuestions();
+        renderQuestionCard(list);
+        renderNavigator(list);
+        if (appState.mode === `mock`) {
+          renderMockBannerAndReport();
+        }
+      }
+    }
+
+    function renderHeaderMetrics() {
+      const total = QUESTIONS.length;
+      let solved = 0;
+      let correct = 0;
+      let wrong = 0;
+
+      for (let i = 0; i < total; i++) {
+        const rec = appState.answers[QUESTIONS[i].id];
+        if (rec) {
+          solved += 1;
+          if (rec.isCorrect) correct += 1;
+          else wrong += 1;
+        }
+      }
+
+      const remaining = total - solved;
+      const accuracy = solved > 0 ? Math.round((correct / solved) * 100) : 0;
+      const progressPct = Math.round((solved / total) * 100);
+
+      const elSolved = document.getElementById(`kpi-solved`);
+      const elAcc = document.getElementById(`kpi-accuracy`);
+      const elCorrect = document.getElementById(`kpi-correct`);
+      const elWrong = document.getElementById(`kpi-wrong`);
+      const elRem = document.getElementById(`kpi-remaining`);
+      const elFill = document.getElementById(`progress-fill`);
+      const elPct = document.getElementById(`progress-percent`);
+      const elCap = document.getElementById(`progress-caption`);
+      const elAria = document.getElementById(`progress-bar-aria`);
+
+      if (elSolved) elSolved.textContent = solved + ` / ` + total;
+      if (elAcc) elAcc.textContent = accuracy + `%`;
+      if (elCorrect) elCorrect.textContent = String(correct);
+      if (elWrong) elWrong.textContent = String(appState.wrongLog.length);
+      if (elRem) elRem.textContent = String(remaining);
+      if (elFill) elFill.style.width = progressPct + `%`;
+      if (elPct) elPct.textContent = progressPct + `%`;
+      if (elAria) elAria.setAttribute(`aria-valuenow`, String(progressPct));
+
+      if (elCap) {
+        if (solved === 0) {
+          elCap.textContent = `학습 시작 전이에요. 원하는 주차나 모드를 선택해 보세요.`;
+        } else if (solved < total) {
+          elCap.textContent = `지금까지 ` + solved + `문항을 풀고 ` + correct + `문항을 맞혔어요!`;
+        } else {
+          elCap.textContent = `100문항 완주를 축하해요! 오답노트로 약점을 마무리해 보세요.`;
+        }
+      }
+
+      const shuffleBtn = document.getElementById(`btn-shuffle`);
+      if (shuffleBtn) {
+        shuffleBtn.textContent = appState.shuffled ? `원래 순서로 보기` : `문제 순서 섞기`;
+      }
+    }
+
+    function renderTabsAndModeUI() {
+      const tabBank = document.getElementById(`tab-bank`);
+      const tabMock = document.getElementById(`tab-mock`);
+      const tabWrong = document.getElementById(`tab-wrong`);
+      const bankFilters = document.getElementById(`bank-filters`);
+      const mockControlsTop = document.getElementById(`mock-controls-top`);
+      const mockBanner = document.getElementById(`mock-banner`);
+      const mockReport = document.getElementById(`mock-report`);
+      const workspace = document.getElementById(`quiz-workspace`);
+      const wrongView = document.getElementById(`wrong-notebook-view`);
+      const cheatsheet = document.getElementById(`formula-cheatsheet`);
+      const badgeMock = document.getElementById(`badge-mock`);
+      const badgeWrong = document.getElementById(`badge-wrong`);
+
+      if (badgeMock) badgeMock.textContent = String(appState.mock.size);
+      if (badgeWrong) {
+        badgeWrong.textContent = String(appState.wrongLog.length);
+        if (appState.wrongLog.length > 0) badgeWrong.classList.add(`has-wrong`);
+        else badgeWrong.classList.remove(`has-wrong`);
+      }
+
+      [tabBank, tabMock, tabWrong].forEach(function(t) {
+        if (t) {
+          t.classList.remove(`is-active`);
+          t.setAttribute(`aria-selected`, `false`);
+        }
+      });
+
+      if (appState.mode === `bank`) {
+        if (tabBank) { tabBank.classList.add(`is-active`); tabBank.setAttribute(`aria-selected`, `true`); }
+        if (bankFilters) bankFilters.classList.remove(`hidden`);
+        if (mockControlsTop) mockControlsTop.classList.add(`hidden`);
+        if (mockBanner) mockBanner.classList.add(`hidden`);
+        if (mockReport) mockReport.classList.add(`hidden`);
+        if (workspace) workspace.classList.remove(`hidden`);
+        if (wrongView) wrongView.classList.add(`hidden`);
+        if (cheatsheet) cheatsheet.classList.remove(`hidden`);
+      } else if (appState.mode === `mock`) {
+        if (tabMock) { tabMock.classList.add(`is-active`); tabMock.setAttribute(`aria-selected`, `true`); }
+        if (bankFilters) bankFilters.classList.add(`hidden`);
+        if (mockControlsTop) mockControlsTop.classList.remove(`hidden`);
+        if (mockBanner) mockBanner.classList.remove(`hidden`);
+        if (workspace) workspace.classList.remove(`hidden`);
+        if (wrongView) wrongView.classList.add(`hidden`);
+        if (cheatsheet) {
+          if (appState.mock.graded) cheatsheet.classList.remove(`hidden`);
+          else cheatsheet.classList.add(`hidden`);
+        }
+      } else {
+        if (tabWrong) { tabWrong.classList.add(`is-active`); tabWrong.setAttribute(`aria-selected`, `true`); }
+        if (bankFilters) bankFilters.classList.add(`hidden`);
+        if (mockControlsTop) mockControlsTop.classList.add(`hidden`);
+        if (mockBanner) mockBanner.classList.add(`hidden`);
+        if (mockReport) mockReport.classList.add(`hidden`);
+        if (workspace) workspace.classList.add(`hidden`);
+        if (wrongView) wrongView.classList.remove(`hidden`);
+      }
+
+      syncControlsFromState();
+    }
+
+    function renderQuestionCard(list) {
+      const summaryText = document.getElementById(`filter-summary-text`);
+      if (summaryText) {
+        summaryText.textContent = `현재 조건에 맞는 문항은 총 ` + list.length + `개예요.`;
+      }
+
+      const qPanel = document.getElementById(`question-panel`);
+      const emptyPanel = document.getElementById(`empty-filter-panel`);
+
+      if (!list || list.length === 0) {
+        if (qPanel) qPanel.classList.add(`hidden`);
+        if (emptyPanel) emptyPanel.classList.remove(`hidden`);
+        return;
+      }
+
+      if (qPanel) qPanel.classList.remove(`hidden`);
+      if (emptyPanel) emptyPanel.classList.add(`hidden`);
+
+      const q = getCurrentQuestion(list);
+      const listIdx = appState.mode === `mock`
+        ? appState.mock.currentIdx
+        : list.findIndex(function(item) { return item.id === q.id; });
+
+      const elIdxBadge = document.getElementById(`q-index-badge`);
+      const elWeekBadge = document.getElementById(`q-week-badge`);
+      const elTypeBadge = document.getElementById(`q-type-badge`);
+      const elStatusBadge = document.getElementById(`q-status-badge`);
+      const elPrompt = document.getElementById(`q-prompt-text`);
+      const elContext = document.getElementById(`q-context-box`);
+      const mcqContainer = document.getElementById(`mcq-container`);
+      const calcContainer = document.getElementById(`calc-container`);
+      const calcLabel = document.getElementById(`calc-input-label`);
+      const calcInput = document.getElementById(`calc-answer-input`);
+      const btnSubmitCalc = document.getElementById(`btn-submit-calc`);
+      const feedbackBanner = document.getElementById(`feedback-banner`);
+      const feedbackIcon = document.getElementById(`feedback-icon`);
+      const feedbackText = document.getElementById(`feedback-text`);
+      const expBox = document.getElementById(`explanation-box`);
+      const expText = document.getElementById(`explanation-text`);
+      const btnToggleExp = document.getElementById(`btn-toggle-exp`);
+      const btnRetry = document.getElementById(`btn-retry-q`);
+      const btnPrev = document.getElementById(`btn-prev`);
+      const btnNext = document.getElementById(`btn-next`);
+
+      if (elIdxBadge) {
+        elIdxBadge.textContent = appState.mode === `mock`
+          ? `모의 ` + (listIdx + 1) + ` / ` + list.length
+          : `Q` + q.id + ` (` + (listIdx + 1) + `/` + list.length + `)`;
+      }
+      if (elWeekBadge) elWeekBadge.textContent = (WEEK_NAMES[q.week] || q.week + `주차`) + ` · ` + q.topic;
+      if (elTypeBadge) elTypeBadge.textContent = q.type === `mcq` ? `객관식 4지선다` : `단답·계산형`;
+      if (elPrompt) elPrompt.textContent = q.question;
+
+      if (elContext) {
+        if (q.context) {
+          elContext.textContent = q.context;
+          elContext.classList.remove(`hidden`);
+        } else {
+          elContext.classList.add(`hidden`);
+        }
+      }
+
+      // Determine current answer state depending on mode
+      let isAnswered = false;
+      let isGraded = false;
+      let userAns = null;
+      let isCorrect = false;
+
+      if (appState.mode === `mock`) {
+        const mAns = appState.mock.answers[q.id];
+        isAnswered = mAns !== undefined && mAns !== null && mAns !== ``;
+        userAns = mAns;
+        if (appState.mock.graded) {
+          isGraded = true;
+          isCorrect = isAnswered
+            ? (q.type === `mcq` ? checkMcqCorrect(q, userAns) : checkCalcCorrect(q, userAns))
+            : false;
+        }
+      } else {
+        const rec = appState.answers[q.id];
+        if (rec) {
+          isAnswered = true;
+          isGraded = true;
+          userAns = rec.userAnswer;
+          isCorrect = rec.isCorrect;
+        }
+      }
+
+      // Status Badge
+      if (elStatusBadge) {
+        if (!isAnswered && !isGraded) {
+          elStatusBadge.className = `status-badge status-unattempted`;
+          elStatusBadge.textContent = `미풀이`;
+        } else if (isAnswered && !isGraded) {
+          elStatusBadge.className = `status-badge`;
+          elStatusBadge.style.background = `var(--primary-container)`;
+          elStatusBadge.style.color = `var(--on-primary-container)`;
+          elStatusBadge.textContent = `선택 완료`;
+        } else if (isCorrect) {
+          elStatusBadge.className = `status-badge status-correct`;
+          elStatusBadge.style.background = ``;
+          elStatusBadge.style.color = ``;
+          elStatusBadge.textContent = `정답이에요`;
+        } else {
+          elStatusBadge.className = `status-badge status-wrong`;
+          elStatusBadge.style.background = ``;
+          elStatusBadge.style.color = ``;
+          elStatusBadge.textContent = `오답이에요`;
+        }
+      }
+
+      // Render MCQ or Calc
+      if (q.type === `mcq`) {
+        if (mcqContainer) {
+          mcqContainer.classList.remove(`hidden`);
+          mcqContainer.innerHTML = ``;
+          for (let i = 0; i < q.options.length; i++) {
+            const btn = document.createElement(`button`);
+            btn.type = `button`;
+            btn.className = `option-btn`;
+            btn.setAttribute(`role`, `radio`);
+            const isSelected = isAnswered && Number(userAns) === i;
+            btn.setAttribute(`aria-checked`, isSelected ? `true` : `false`);
+
+            if (isGraded) {
+              if (i === q.answerIndex) {
+                btn.classList.add(`is-correct`);
+              } else if (isSelected && !isCorrect) {
+                btn.classList.add(`is-wrong`);
+              }
+            } else if (isSelected) {
+              btn.classList.add(`is-selected`);
+            }
+
+            if (appState.mode === `mock` && appState.mock.graded) {
+              btn.disabled = true;
+            }
+
+            btn.onclick = (function(qid, idx) {
+              return function() { selectMcqOption(qid, idx); };
+            })(q.id, i);
+
+            const numSpan = document.createElement(`span`);
+            numSpan.className = `option-num`;
+            numSpan.textContent = KOREAN_CIRCLED[i];
+
+            const textSpan = document.createElement(`span`);
+            textSpan.className = `option-text`;
+            textSpan.textContent = q.options[i];
+
+            btn.appendChild(numSpan);
+            btn.appendChild(textSpan);
+            mcqContainer.appendChild(btn);
+          }
+        }
+        if (calcContainer) calcContainer.classList.add(`hidden`);
+      } else {
+        if (mcqContainer) mcqContainer.classList.add(`hidden`);
+        if (calcContainer) calcContainer.classList.remove(`hidden`);
+        if (calcLabel) calcLabel.textContent = q.inputLabel || `정답을 숫자로 입력해 주세요`;
+        if (calcInput) {
+          calcInput.value = isAnswered ? String(userAns) : ``;
+          calcInput.className = `text-input`;
+          if (isGraded) {
+            calcInput.classList.add(isCorrect ? `is-correct` : `is-wrong`);
+          }
+          calcInput.disabled = (appState.mode === `mock` && appState.mock.graded);
+        }
+        if (btnSubmitCalc) {
+          btnSubmitCalc.disabled = (appState.mode === `mock` && appState.mock.graded);
+          btnSubmitCalc.textContent = appState.mode === `mock` ? `답안 저장` : `제출하기`;
+        }
+      }
+
+      // Feedback Banner
+      if (feedbackBanner && feedbackIcon && feedbackText) {
+        if (isGraded) {
+          feedbackBanner.classList.remove(`hidden`);
+          if (isCorrect) {
+            feedbackBanner.className = `feedback-banner is-correct`;
+            feedbackIcon.textContent = `✓`;
+            feedbackText.textContent = `정답이에요! 아주 잘 풀었어요.`;
+          } else {
+            feedbackBanner.className = `feedback-banner is-wrong`;
+            feedbackIcon.textContent = `!`;
+            const correctDisplay = q.type === `mcq`
+              ? KOREAN_CIRCLED[q.answerIndex] + ` ` + q.options[q.answerIndex]
+              : String(q.answer);
+            feedbackText.textContent = `아쉬워요. 정답은 [` + correctDisplay + `]이에요. 아래 해설을 확인해볼까요?`;
+          }
+        } else {
+          feedbackBanner.classList.add(`hidden`);
+        }
+      }
+
+      // Explanation Box
+      const showExp = (appState.mode === `mock` && !appState.mock.graded)
+        ? false
+        : Boolean(appState.explanationOpen[q.id]);
+
+      if (expBox && expText && btnToggleExp) {
+        if (appState.mode === `mock` && !appState.mock.graded) {
+          btnToggleExp.classList.add(`hidden`);
+          expBox.classList.add(`hidden`);
+        } else {
+          btnToggleExp.classList.remove(`hidden`);
+          if (showExp) {
+            expBox.classList.remove(`hidden`);
+            expText.textContent = q.explanation;
+            btnToggleExp.textContent = `해설 숨기기`;
+          } else {
+            expBox.classList.add(`hidden`);
+            btnToggleExp.textContent = `해설 보기`;
+          }
+        }
+      }
+
+      if (btnRetry) {
+        if (appState.mode === `mock` && appState.mock.graded) {
+          btnRetry.classList.add(`hidden`);
+        } else {
+          btnRetry.classList.remove(`hidden`);
+        }
+      }
+
+      if (btnPrev) btnPrev.disabled = (listIdx <= 0);
+      if (btnNext) btnNext.disabled = (listIdx >= list.length - 1);
+    }
+
+    function renderNavigator(list) {
+      const grid = document.getElementById(`nav-grid`);
+      const label = document.getElementById(`nav-count-label`);
+      if (!grid) return;
+
+      if (label) label.textContent = list.length + `문항`;
+      grid.innerHTML = ``;
+
+      const curQ = getCurrentQuestion(list);
+      for (let i = 0; i < list.length; i++) {
+        const q = list[i];
+        const dot = document.createElement(`button`);
+        dot.type = `button`;
+        dot.className = `nav-dot`;
+        dot.textContent = appState.mode === `mock` ? String(i + 1) : String(q.id);
+        dot.setAttribute(`aria-label`, (appState.mode === `mock` ? `모의 ` + (i + 1) : q.id) + `번 문제로 이동`);
+
+        if (curQ && curQ.id === q.id) {
+          dot.classList.add(`is-current`);
+        }
+
+        if (appState.mode === `mock`) {
+          const mAns = appState.mock.answers[q.id];
+          const hasAns = mAns !== undefined && mAns !== null && mAns !== ``;
+          if (appState.mock.graded) {
+            const ok = hasAns && (q.type === `mcq` ? checkMcqCorrect(q, mAns) : checkCalcCorrect(q, mAns));
+            dot.classList.add(ok ? `is-correct` : `is-wrong`);
+          } else if (hasAns) {
+            dot.classList.add(`is-answered`);
+          }
+        } else {
+          const rec = appState.answers[q.id];
+          if (rec) {
+            dot.classList.add(rec.isCorrect ? `is-correct` : `is-wrong`);
+          }
+        }
+
+        dot.onclick = (function(qid, idx) {
+          return function() { jumpToQuestion(qid, idx); };
+        })(q.id, i);
+
+        grid.appendChild(dot);
+      }
+    }
+
+    function renderMockBannerAndReport() {
+      const timerEl = document.getElementById(`mock-timer`);
+      const btnGrade = document.getElementById(`btn-grade-mock`);
+      const titleEl = document.getElementById(`mock-status-title`);
+      const subEl = document.getElementById(`mock-status-sub`);
+      const reportEl = document.getElementById(`mock-report`);
+
+      if (timerEl) timerEl.textContent = formatSeconds(appState.mock.elapsedSec);
+
+      const ids = appState.mock.questionIds;
+      let answeredCount = 0;
+      for (let i = 0; i < ids.length; i++) {
+        const a = appState.mock.answers[ids[i]];
+        if (a !== undefined && a !== null && a !== ``) answeredCount += 1;
+      }
+
+      if (!appState.mock.graded) {
+        if (titleEl) titleEl.textContent = `실전 모의고사 진행 중 (` + answeredCount + ` / ` + ids.length + `문항 응답)`;
+        if (subEl) subEl.textContent = `모든 문항을 푼 뒤 '모의고사 채점하기'를 누르면 성적표를 확인할 수 있어요.`;
+        if (btnGrade) btnGrade.classList.remove(`hidden`);
+        if (reportEl) reportEl.classList.add(`hidden`);
+      } else {
+        if (titleEl) titleEl.textContent = `모의고사 채점이 완료되었어요`;
+        if (subEl) subEl.textContent = `각 문항 번호를 눌러 내 답안과 해설을 자세히 복습해 보세요.`;
+        if (btnGrade) btnGrade.classList.add(`hidden`);
+        if (reportEl) reportEl.classList.remove(`hidden`);
+
+        let correctCount = 0;
+        const unitStats = {};
+
+        for (let i = 0; i < ids.length; i++) {
+          const q = QUESTION_MAP[ids[i]];
+          const a = appState.mock.answers[q.id];
+          const hasAns = a !== undefined && a !== null && a !== ``;
+          const ok = hasAns && (q.type === `mcq` ? checkMcqCorrect(q, a) : checkCalcCorrect(q, a));
+          if (ok) correctCount += 1;
+
+          if (!unitStats[q.week]) unitStats[q.week] = { total: 0, correct: 0 };
+          unitStats[q.week].total += 1;
+          if (ok) unitStats[q.week].correct += 1;
+        }
+
+        const totalCount = ids.length;
+        const wrongCount = totalCount - correctCount;
+        const pct = totalCount > 0 ? Math.round((correctCount / totalCount) * 100) : 0;
+
+        const elPct = document.getElementById(`mock-score-pct`);
+        const elCor = document.getElementById(`mock-score-correct`);
+        const elWrg = document.getElementById(`mock-score-wrong`);
+        const elTime = document.getElementById(`mock-score-time`);
+        const elComment = document.getElementById(`mock-report-comment`);
+        const breakdownEl = document.getElementById(`mock-unit-breakdown`);
+
+        if (elPct) elPct.textContent = pct + `점`;
+        if (elCor) elCor.textContent = correctCount + ` / ` + totalCount;
+        if (elWrg) elWrg.textContent = String(wrongCount);
+        if (elTime) elTime.textContent = formatSeconds(appState.mock.elapsedSec);
+        if (elComment) {
+          if (pct >= 90) elComment.textContent = `기말고사 준비가 탄탄하게 되어 있어요! 틀린 문제만 가볍게 확인해요.`;
+          else if (pct >= 70) elComment.textContent = `좋은 점수예요! 부족한 단원과 계산 문제를 오답노트로 보완해 보세요.`;
+          else elComment.textContent = `지금 틀린 부분이 시험 전에 미리 발견되어 다행이에요. 오답노트로 핵심 개념을 잡아볼까요?`;
+        }
+
+        if (breakdownEl) {
+          breakdownEl.innerHTML = ``;
+          Object.keys(unitStats).sort(function(a, b) { return Number(a) - Number(b); }).forEach(function(wk) {
+            const st = unitStats[wk];
+            const uPct = Math.round((st.correct / st.total) * 100);
+            const card = document.createElement(`div`);
+            card.className = `unit-stat-card`;
+            card.innerHTML = `
+              <span class="kpi-label">` + (WEEK_NAMES[wk] || wk + `주차`) + `</span>
+              <span class="tabular" style="font-size: 1.125rem; font-weight: 600;">` + st.correct + ` / ` + st.total + ` (` + uPct + `%)</span>
+            `;
+            breakdownEl.appendChild(card);
+          });
+        }
+      }
+    }
+
+    function renderWrongNotebook() {
+      const emptyEl = document.getElementById(`wrong-empty-state`);
+      const listEl = document.getElementById(`wrong-list-container`);
+      const actionsEl = document.getElementById(`wrong-notebook-actions`);
+      if (!emptyEl || !listEl || !actionsEl) return;
+
+      if (appState.wrongLog.length === 0) {
+        emptyEl.classList.remove(`hidden`);
+        listEl.classList.add(`hidden`);
+        actionsEl.classList.add(`hidden`);
+        return;
+      }
+
+      emptyEl.classList.add(`hidden`);
+      listEl.classList.remove(`hidden`);
+      actionsEl.classList.remove(`hidden`);
+      listEl.innerHTML = ``;
+
+      for (let i = 0; i < appState.wrongLog.length; i++) {
+        const qId = appState.wrongLog[i];
+        const q = QUESTION_MAP[qId];
+        if (!q) continue;
+
+        const rec = appState.answers[qId];
+        const resolvedNow = rec && rec.isCorrect;
+
+        const item = document.createElement(`article`);
+        item.className = `wrong-item`;
+
+        const head = document.createElement(`div`);
+        head.className = `wrong-item-head`;
+
+        const leftBadges = document.createElement(`div`);
+        leftBadges.className = `q-badges`;
+        leftBadges.innerHTML = `
+          <span class="q-number">Q` + q.id + `</span>
+          <span class="tag">` + (WEEK_NAMES[q.week] || q.week + `주차`) + `</span>
+          <span class="status-badge ` + (resolvedNow ? `status-correct` : `status-wrong`) + `">` +
+          (resolvedNow ? `복습 완료` : `복습 필요`) + `</span>
+        `;
+
+        const rightBtns = document.createElement(`div`);
+        rightBtns.className = `action-row`;
+
+        const goBtn = document.createElement(`button`);
+        goBtn.type = `button`;
+        goBtn.className = `btn btn-secondary`;
+        goBtn.textContent = `문제 다시 풀기`;
+        goBtn.onclick = (function(id) {
+          return function() { jumpToQuestionInBank(id); };
+        })(q.id);
+
+        const delBtn = document.createElement(`button`);
+        delBtn.type = `button`;
+        delBtn.className = `btn btn-ghost`;
+        delBtn.textContent = `오답노트에서 지우기`;
+        delBtn.onclick = (function(id) {
+          return function() { removeFromWrongNotebook(id); };
+        })(q.id);
+
+        rightBtns.appendChild(goBtn);
+        rightBtns.appendChild(delBtn);
+        head.appendChild(leftBadges);
+        head.appendChild(rightBtns);
+
+        const qText = document.createElement(`p`);
+        qText.style.margin = `0`;
+        qText.style.fontWeight = `600`;
+        qText.textContent = q.question;
+
+        const ansInfo = document.createElement(`div`);
+        ansInfo.className = `explanation-box`;
+        const ansDisplay = q.type === `mcq`
+          ? KOREAN_CIRCLED[q.answerIndex] + ` ` + q.options[q.answerIndex]
+          : String(q.answer);
+        ansInfo.innerHTML = `
+          <span class="explanation-title">정답: ` + escapeHtml(ansDisplay) + `</span>
+          <p class="explanation-body">` + escapeHtml(q.explanation) + `</p>
+        `;
+
+        item.appendChild(head);
+        item.appendChild(qText);
+        if (q.context) {
+          const ctx = document.createElement(`div`);
+          ctx.className = `q-context-box`;
+          ctx.textContent = q.context;
+          item.appendChild(ctx);
+        }
+        item.appendChild(ansInfo);
+        listEl.appendChild(item);
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    // Boot
+    initApp();
+  </script>
+</body>
+</html>

@@ -1,0 +1,3328 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="showroom">
+  <title>데이터 기반 의사결정 100제 마스터 — 문제은행 &amp; 오답 복습</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Showroom base adapted with Toss Design System cool-grey canvas & blue signal */
+      --background: #f2f4f6;
+      --surface-container-low: #ffffff;
+      --surface-container: #f9fafb;
+      --surface-container-high: #e5e8eb;
+      --surface-pressed: #d1d6db;
+
+      /* Ink */
+      --on-surface: #191f28;
+      --on-surface-secondary: #333d4b;
+      --on-surface-variant: #4e5968;
+      --on-surface-muted: #6b7684;
+
+      /* Rules */
+      --outline: #d1d6db;
+      --outline-variant: #e5e8eb;
+
+      /* Accents — WCAG AA compliant Toss Blue (#1d68dc >= 4.5:1 on white, #f2f4f6, #e8f3ff) */
+      --primary: #1d68dc;
+      --primary-hover: #1756ba;
+      --primary-bright: #3182f6;
+      --on-primary: #ffffff;
+      --primary-container: #e8f3ff;
+      --on-primary-container: #1756ba;
+
+      --secondary: #b85000;
+      --tertiary: #191f28;
+
+      /* Semantic */
+      --positive: #157f4c;
+      --positive-bg: #e7f6ee;
+      --warning: #b85000;
+      --warning-bg: #fff3e6;
+      --error: #d32f3f;
+      --error-bg: #fdecee;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #3182f6;
+      --data-2: #157f4c;
+      --data-3: #b85000;
+      --data-4: #6b4ce6;
+      --data-context: #d1d6db;
+
+      /* Focus */
+      --focus: #1d68dc;
+
+      /* Fonts */
+      --font-headline: "Pretendard Variable", "Pretendard", "Noto Sans KR", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: "Pretendard Variable", "Pretendard", "Noto Sans KR", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-label: "Pretendard Variable", "Pretendard", "Noto Sans KR", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "IBM Plex Mono", "Noto Sans KR", monospace;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.35rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+      --caption-size: 0.8125rem;
+
+      /* Shape (Toss radii ladder) */
+      --rounded-xs: 6px;
+      --rounded-sm: 10px;
+      --rounded: 14px;
+      --rounded-lg: 20px;
+      --rounded-xl: 24px;
+      --rounded-full: 9999px;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Effects */
+      --headline-tracking: -0.025em;
+      --figure-tracking: -0.02em;
+      --shadow-card: 0 2px 12px rgb(25 31 40 / 0.04);
+      --tile-shadow-hover: 0 8px 24px rgb(25 31 40 / 0.07);
+      --focus-ring: 0 0 0 3px rgb(29 104 220 / 0.28);
+      --scrim: rgb(25 31 40 / 0.45);
+
+      /* Motion (Toss dur-fast 120ms, dur-base 200ms, dur-slow 320ms) */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+      --dur-micro: 120ms;
+      --dur-short: 200ms;
+      --dur-long: 320ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .tabular {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Layout Container */
+    .app-shell {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-lg) var(--space-2xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .app-shell * { min-width: 0; }
+
+    /* Hero / Header Stack */
+    .hero-header {
+      text-align: center;
+      padding: var(--space-lg) var(--space-md) var(--space-sm);
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: var(--caption-size);
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      margin-bottom: var(--space-md);
+    }
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      letter-spacing: var(--headline-tracking);
+      line-height: 1.2;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .hero-lede {
+      color: var(--on-surface-variant);
+      max-width: 58ch;
+      margin: var(--space-sm) auto 0;
+      font-size: var(--body-size);
+    }
+
+    /* KPI Bento Row */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-tile {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .kpi-tile.clickable {
+      cursor: pointer;
+      border: 0;
+      text-align: left;
+      width: 100%;
+    }
+    .kpi-tile.clickable:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--tile-shadow-hover);
+    }
+    .kpi-label {
+      font-size: var(--caption-size);
+      font-weight: 600;
+      color: var(--on-surface-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.5rem, 1.25rem + 0.8vw, 2rem);
+      font-weight: 700;
+      letter-spacing: var(--figure-tracking);
+      line-height: 1.15;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-caption {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary-bright);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Control Deck (Segmented Mode + Filters) */
+    .control-deck {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-xl);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-card);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .deck-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .segmented-control {
+      display: inline-flex;
+      flex-wrap: wrap;
+      background: var(--background);
+      padding: var(--space-xs);
+      border-radius: var(--rounded);
+      gap: var(--space-xs);
+    }
+    .seg-btn {
+      border: 0;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+      font-size: var(--caption-size);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 40px;
+      border-radius: var(--rounded-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .seg-btn:hover {
+      color: var(--on-surface);
+    }
+    .seg-btn[aria-pressed="true"] {
+      background: var(--surface-container-low);
+      color: var(--primary);
+      box-shadow: var(--shadow-card);
+    }
+    .seg-count {
+      font-variant-numeric: tabular-nums;
+      background: var(--surface-container-high);
+      color: var(--on-surface-secondary);
+      padding: 1px 7px;
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+    }
+    .seg-btn[aria-pressed="true"] .seg-count {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .view-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .filter-grid {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: var(--space-md);
+      align-items: end;
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .filter-groups {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .chip-row-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-muted);
+      margin-right: var(--space-xs);
+      min-width: 44px;
+    }
+    .chip-btn {
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-size: var(--caption-size);
+      font-weight: 500;
+      padding: 6px 12px;
+      min-height: 36px;
+      border-radius: var(--rounded-full);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .chip-btn:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .chip-btn[aria-pressed="true"] {
+      background: var(--on-surface);
+      color: var(--surface-container-low);
+      border-color: var(--on-surface);
+    }
+    .chip-btn.brand-active[aria-pressed="true"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary-container);
+      font-weight: 600;
+    }
+
+    .search-box {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-width: 240px;
+    }
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .text-input {
+      height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .text-input:focus {
+      background: var(--surface-container-low);
+      outline: none;
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+
+    /* Main Workspace Grid: Question Stage + Side Navigator/Analytics */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 330px;
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .workspace-grid.list-mode {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* Question Card */
+    .question-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-xl);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-card);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .q-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .q-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .q-number {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: var(--rounded-sm);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+    .badge-topic {
+      background: var(--background);
+      color: var(--on-surface-secondary);
+    }
+    .badge-type-mc {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .badge-type-sa {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+    .badge-type-es {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+    .badge-status-correct {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+    .badge-status-wrong {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+    .badge-status-partial {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+
+    .bookmark-btn {
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      min-height: 36px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--caption-size);
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .bookmark-btn:hover {
+      background: var(--surface-container);
+    }
+    .bookmark-btn[aria-pressed="true"] {
+      background: var(--warning-bg);
+      color: var(--warning);
+      border-color: var(--warning-bg);
+    }
+
+    .q-prompt {
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--on-surface);
+      margin: 0;
+      letter-spacing: -0.015em;
+    }
+    .q-context-box {
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      font-size: var(--caption-size);
+      color: var(--on-surface-secondary);
+      line-height: 1.6;
+    }
+    .q-context-box pre {
+      margin: var(--space-xs) 0 0;
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      white-space: pre-wrap;
+      color: var(--on-surface);
+    }
+    .q-context-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: var(--space-xs);
+      font-variant-numeric: tabular-nums;
+    }
+    .q-context-table th, .q-context-table td {
+      text-align: left;
+      padding: 6px 10px;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .q-context-table th {
+      color: var(--on-surface-muted);
+      font-weight: 600;
+      font-size: var(--label-size);
+    }
+
+    /* Multiple Choice Options */
+    .options-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      min-height: 52px;
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      line-height: 1.5;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-container-low);
+      box-shadow: 0 0 0 1px var(--outline);
+    }
+    .option-btn.selected {
+      background: var(--primary-container);
+      box-shadow: 0 0 0 2px var(--primary);
+      border-color: transparent;
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .option-btn.correct-choice {
+      background: var(--positive-bg);
+      box-shadow: 0 0 0 2px var(--positive);
+      border-color: transparent;
+      font-weight: 600;
+    }
+    .option-btn.wrong-choice {
+      background: var(--error-bg);
+      box-shadow: 0 0 0 2px var(--error);
+      border-color: transparent;
+    }
+    .option-index {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin-top: 1px;
+    }
+    .option-btn.selected .option-index {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .option-btn.correct-choice .option-index {
+      background: var(--positive);
+      border-color: var(--positive);
+      color: var(--on-primary);
+    }
+    .option-btn.wrong-choice .option-index {
+      background: var(--error);
+      border-color: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Short Answer & Essay Inputs */
+    .answer-input-group {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .sa-input {
+      width: 100%;
+      height: 48px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 500;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .sa-input:focus {
+      background: var(--surface-container-low);
+      outline: none;
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+    .essay-textarea {
+      width: 100%;
+      min-height: 120px;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      line-height: 1.6;
+      resize: vertical;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .essay-textarea:focus {
+      background: var(--surface-container-low);
+      outline: none;
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+    .input-helper-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: var(--label-size);
+      color: var(--on-surface-muted);
+    }
+
+    /* Buttons (Toss Button Hierarchy) */
+    .btn {
+      border: 0;
+      border-radius: var(--rounded);
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-lg);
+      font-size: var(--body-size);
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), opacity var(--dur-micro) var(--ease-out);
+    }
+    .btn:active:not(:disabled) {
+      transform: scale(0.985);
+    }
+    .btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+    .btn-secondary {
+      background: var(--background);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--primary);
+      padding: 0 var(--space-sm);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--primary-container);
+    }
+    .btn-danger-soft {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+    .btn-sm {
+      min-height: 36px;
+      padding: 0 var(--space-md);
+      font-size: var(--caption-size);
+      border-radius: var(--rounded-sm);
+    }
+
+    .card-action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .action-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .inline-feedback-msg {
+      font-size: var(--caption-size);
+      font-weight: 600;
+      color: var(--error);
+    }
+
+    /* Explanation & Grading Panel */
+    .explanation-box {
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      display: grid;
+      gap: var(--space-md);
+      animation: fadeSlideIn var(--dur-short) var(--ease-out);
+    }
+    .explanation-box.is-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive-bg);
+    }
+    .explanation-box.is-wrong {
+      background: var(--error-bg);
+      border-color: var(--error-bg);
+    }
+    .explanation-box.is-partial {
+      background: var(--warning-bg);
+      border-color: var(--warning-bg);
+    }
+    .exp-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .exp-verdict {
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .is-correct .exp-verdict { color: var(--positive); }
+    .is-wrong .exp-verdict { color: var(--error); }
+    .is-partial .exp-verdict { color: var(--warning); }
+
+    .exp-answer-line {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-size: var(--body-size);
+      color: var(--on-surface);
+    }
+    .exp-detail {
+      color: var(--on-surface-secondary);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      margin: 0;
+    }
+    .exp-source {
+      font-size: var(--label-size);
+      color: var(--on-surface-muted);
+      font-weight: 500;
+    }
+
+    /* Essay Rubric Chips */
+    .rubric-section {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .rubric-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .rubric-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+    .rubric-pill.hit {
+      background: var(--surface-container-low);
+      color: var(--positive);
+    }
+    .rubric-pill.miss {
+      background: var(--surface-container-low);
+      color: var(--error);
+    }
+
+    /* Side Panel: Navigator & Topic Breakdown */
+    .side-stack {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .side-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-xl);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-card);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .side-title {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding: 2px;
+    }
+    .nav-pill {
+      height: 36px;
+      border-radius: var(--rounded-sm);
+      border: 0;
+      background: var(--background);
+      color: var(--on-surface-variant);
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      font-variant-numeric: tabular-nums;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .nav-pill:hover {
+      background: var(--surface-container-high);
+    }
+    .nav-pill.current {
+      box-shadow: 0 0 0 2px var(--primary);
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .nav-pill.st-correct {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+    .nav-pill.st-wrong {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+    .nav-pill.st-partial {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+    .nav-pill.st-answered {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      font-size: var(--label-size);
+      color: var(--on-surface-muted);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: var(--rounded-full);
+    }
+    .dot-empty { background: var(--surface-container-high); }
+    .dot-answered { background: var(--primary-bright); }
+    .dot-correct { background: var(--positive); }
+    .dot-wrong { background: var(--error); }
+
+    /* Toss-style clean bar chart (no axis lines) */
+    .topic-bars {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .topic-bar-item {
+      display: grid;
+      gap: 6px;
+    }
+    .topic-bar-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: var(--caption-size);
+    }
+    .topic-bar-name {
+      font-weight: 600;
+      color: var(--on-surface-secondary);
+    }
+    .topic-bar-stat {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface-muted);
+      font-size: var(--label-size);
+    }
+    .topic-bar-track {
+      height: 10px;
+      background: var(--background);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      display: flex;
+    }
+    .topic-bar-correct {
+      background: var(--primary-bright);
+      height: 100%;
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .topic-bar-wrong {
+      background: var(--error);
+      opacity: 0.45;
+      height: 100%;
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Exam Banner */
+    .exam-banner {
+      background: var(--primary-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .exam-banner-text {
+      color: var(--on-primary-container);
+      font-weight: 600;
+      font-size: var(--body-size);
+    }
+
+    /* Empty State */
+    .empty-state {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-xl);
+      padding: var(--space-2xl) var(--space-lg);
+      text-align: center;
+      display: grid;
+      gap: var(--space-md);
+      justify-items: center;
+      box-shadow: var(--shadow-card);
+    }
+    .empty-icon-circle {
+      width: 56px;
+      height: 56px;
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* List Mode Pagination & Compact Wrapper */
+    .list-stack {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .pagination-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--shadow-card);
+    }
+
+    /* Footer */
+    .source-footer {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-md);
+      color: var(--on-surface-muted);
+      font-size: var(--caption-size);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive Rules */
+    @media (max-width: 980px) {
+      .workspace-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .filter-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .app-shell {
+        padding: var(--space-md) var(--space-sm) var(--space-xl);
+        gap: var(--space-md);
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-sm);
+      }
+      .kpi-tile {
+        padding: var(--space-md);
+      }
+      .question-card, .control-deck, .side-card {
+        padding: var(--space-md);
+        border-radius: var(--rounded-lg);
+      }
+      .nav-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+      .card-action-bar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .action-group {
+        justify-content: space-between;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Hero Header -->
+    <header class="hero-header">
+      <div class="hero-eyebrow">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        <span>데이터 분석 핵심 문제은행 · 100문항</span>
+      </div>
+      <h1 class="hero-title">데이터 기반 의사결정 100제 마스터</h1>
+      <p class="hero-lede">
+        AB 테스트, RFM 고객 분류, 장바구니 연관규칙, 고객 만족도 조사 핵심 내용을 객관식(60)·단답식(24)·주관식(16)으로 풀고, 자동 채점과 오답 복습으로 완벽히 정리해요.
+      </p>
+    </header>
+
+    <!-- KPI Bento Dashboard -->
+    <section class="kpi-grid" aria-label="학습 현황 요약">
+      <div class="kpi-tile">
+        <div class="kpi-label">
+          <span>전체 풀이 진행</span>
+          <span class="tabular" id="kpi-progress-pct">0%</span>
+        </div>
+        <div class="kpi-value tabular" id="kpi-solved-count">0 / 100</div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="kpi-progress-bar" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <div class="kpi-tile">
+        <div class="kpi-label"><span>채점 정답률</span></div>
+        <div class="kpi-value tabular" id="kpi-accuracy">-</div>
+        <div class="kpi-caption tabular" id="kpi-accuracy-sub">채점 완료 0문항</div>
+      </div>
+
+      <button type="button" class="kpi-tile clickable" onclick="switchMode('wrong')" title="오답 복습 모드로 이동">
+        <div class="kpi-label">
+          <span>오답 노트</span>
+          <span style="color: var(--primary); font-weight: 600;">복습하기 ›</span>
+        </div>
+        <div class="kpi-value tabular" id="kpi-wrong-count" style="color: var(--error);">0</div>
+        <div class="kpi-caption">틀린 문항만 모아 다시 풀어요</div>
+      </button>
+
+      <button type="button" class="kpi-tile clickable" onclick="switchMode('bookmark')" title="북마크 문항만 보기">
+        <div class="kpi-label">
+          <span>중요 북마크</span>
+          <span style="color: var(--primary); font-weight: 600;">모아보기 ›</span>
+        </div>
+        <div class="kpi-value tabular" id="kpi-bookmark-count">0</div>
+        <div class="kpi-caption">다시 볼 핵심 문항을 저장해요</div>
+      </button>
+    </section>
+
+    <!-- Mode & Filter Control Deck -->
+    <section class="control-deck" aria-label="학습 모드 및 필터">
+      <div class="deck-top-row">
+        <div class="segmented-control" role="group" aria-label="풀이 모드 선택">
+          <button type="button" class="seg-btn" id="mode-study" aria-pressed="true" onclick="switchMode('study')">
+            즉시 학습 <span class="seg-count tabular">100</span>
+          </button>
+          <button type="button" class="seg-btn" id="mode-exam" aria-pressed="false" onclick="switchMode('exam')">
+            실전 모의고사 <span class="seg-count tabular" id="cnt-exam-answered">0</span>
+          </button>
+          <button type="button" class="seg-btn" id="mode-wrong" aria-pressed="false" onclick="switchMode('wrong')">
+            오답 복습 <span class="seg-count tabular" id="cnt-wrong-tab">0</span>
+          </button>
+          <button type="button" class="seg-btn" id="mode-bookmark" aria-pressed="false" onclick="switchMode('bookmark')">
+            북마크 <span class="seg-count tabular" id="cnt-bookmark-tab">0</span>
+          </button>
+        </div>
+
+        <div class="view-actions">
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-view-toggle" onclick="toggleViewLayout()">
+            목록 전체 보기
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="exportWrongNotesCsv()">
+            오답 CSV 내보내기
+          </button>
+          <button type="button" class="btn btn-danger-soft btn-sm" id="btn-reset-all" onclick="handleResetAll(this)">
+            기록 초기화
+          </button>
+        </div>
+      </div>
+
+      <div class="filter-grid">
+        <div class="filter-groups">
+          <div class="chip-row" role="group" aria-label="단원 필터">
+            <span class="chip-row-label">단원</span>
+            <button type="button" class="chip-btn brand-active" data-topic="all" aria-pressed="true" onclick="setTopicFilter('all')">전체 (100)</button>
+            <button type="button" class="chip-btn brand-active" data-topic="ab" aria-pressed="false" onclick="setTopicFilter('ab')">AB 테스트 (25)</button>
+            <button type="button" class="chip-btn brand-active" data-topic="rfm" aria-pressed="false" onclick="setTopicFilter('rfm')">RFM 분석 (25)</button>
+            <button type="button" class="chip-btn brand-active" data-topic="basket" aria-pressed="false" onclick="setTopicFilter('basket')">장바구니 분석 (25)</button>
+            <button type="button" class="chip-btn brand-active" data-topic="csat" aria-pressed="false" onclick="setTopicFilter('csat')">만족도 조사 (25)</button>
+          </div>
+          <div class="chip-row" role="group" aria-label="문항 유형 필터">
+            <span class="chip-row-label">유형</span>
+            <button type="button" class="chip-btn" data-qtype="all" aria-pressed="true" onclick="setTypeFilter('all')">전체 유형</button>
+            <button type="button" class="chip-btn" data-qtype="mc" aria-pressed="false" onclick="setTypeFilter('mc')">객관식 (60)</button>
+            <button type="button" class="chip-btn" data-qtype="sa" aria-pressed="false" onclick="setTypeFilter('sa')">단답식 (24)</button>
+            <button type="button" class="chip-btn" data-qtype="es" aria-pressed="false" onclick="setTypeFilter('es')">주관식 (16)</button>
+          </div>
+          <div class="chip-row" role="group" aria-label="풀이 상태 필터">
+            <span class="chip-row-label">상태</span>
+            <button type="button" class="chip-btn" data-status="all" aria-pressed="true" onclick="setStatusFilter('all')">전체</button>
+            <button type="button" class="chip-btn" data-status="ungraded" aria-pressed="false" onclick="setStatusFilter('ungraded')">미채점</button>
+            <button type="button" class="chip-btn" data-status="correct" aria-pressed="false" onclick="setStatusFilter('correct')">정답</button>
+            <button type="button" class="chip-btn" data-status="wrong" aria-pressed="false" onclick="setStatusFilter('wrong')">오답·보완</button>
+          </div>
+        </div>
+
+        <div class="search-box">
+          <label class="field-label" for="search-input">문항·키워드 검색</label>
+          <input type="search" id="search-input" class="text-input" placeholder="예: p-value, 향상도, 해피아워, VIP" oninput="handleSearchInput(this.value)">
+        </div>
+      </div>
+    </section>
+
+    <!-- Exam Mode Banner (Shown only when in Exam Mode) -->
+    <div class="exam-banner" id="exam-banner" style="display: none;">
+      <div class="exam-banner-text" id="exam-banner-text">
+        실전 모의고사 모드: 답안을 모두 입력한 뒤 일괄 채점을 눌러 점수와 오답을 확인해 보세요.
+      </div>
+      <div class="action-group">
+        <button type="button" class="btn btn-primary btn-sm" id="btn-submit-exam" onclick="submitExamMode()">
+          답안 일괄 채점하기
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Workspace -->
+    <main class="workspace-grid" id="workspace-grid">
+      <!-- Primary Question Stage -->
+      <div id="question-stage"></div>
+
+      <!-- Side Navigator & Analytics -->
+      <aside class="side-stack" id="side-panel" aria-label="문항 탐색 및 단원별 분석">
+        <div class="side-card">
+          <div class="side-title">
+            <span>문항 탐색기</span>
+            <span class="tabular" id="nav-filtered-count" style="font-size: var(--caption-size); color: var(--on-surface-muted);">100문항</span>
+          </div>
+          <div class="nav-grid" id="nav-grid"></div>
+          <div class="legend-row">
+            <span class="legend-item"><span class="legend-dot dot-empty"></span>미풀이</span>
+            <span class="legend-item"><span class="legend-dot dot-answered"></span>작성됨</span>
+            <span class="legend-item"><span class="legend-dot dot-correct"></span>정답</span>
+            <span class="legend-item"><span class="legend-dot dot-wrong"></span>오답</span>
+          </div>
+        </div>
+
+        <div class="side-card">
+          <h2 class="side-title">단원별 성취도</h2>
+          <div class="topic-bars" id="topic-bars"></div>
+        </div>
+
+        <div class="side-card">
+          <h2 class="side-title">유형별 정답률</h2>
+          <div class="topic-bars" id="type-bars"></div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Source Attribution Footer -->
+    <footer class="source-footer">
+      <span>참고 출처: 00-AB+테스트+이해하기.pdf · 01-RFM분석을이용해고객분류하기-2.pptx · 01-장바구니 분석 핵심 지표_ 지지도, 신뢰도, 향상도.pptx · 09주-만족도 조사의 사본.pptx</span>
+      <span>총 100문항 (객관식 60 · 단답식 24 · 주관식 16) · 자동 저장 지원</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    // =========================================================================
+    // 1. 100-Question Bank (100% Grounded in Source Material)
+    //    mc = 객관식 (60), sa = 단답식 (24), es = 주관식 (16)
+    // =========================================================================
+    const TOPICS = {
+      ab: `AB 테스트`,
+      rfm: `RFM 분석`,
+      basket: `장바구니 분석`,
+      csat: `고객 만족도 조사`
+    };
+
+    const TYPE_LABELS = {
+      mc: `객관식`,
+      sa: `단답식`,
+      es: `주관식`
+    };
+
+    const QUESTIONS = [
+      // ===================== PART 1: AB 테스트 (Q01 - Q25) =====================
+      {
+        id: 1, topic: `ab`, type: `mc`,
+        prompt: `AB 테스트의 개념과 정의에 대한 설명으로 가장 적절한 것은?`,
+        options: [
+          `전체 사용자에게 동일한 버전만 장기간 노출해 자연 변화를 관찰하는 정성적 방법론이다.`,
+          `두 가지 이상의 버전을 사용자에게 무작위로 노출하여 어떤 버전이 더 나은 성과를 내는지 정량적으로 비교·검증하는 데이터 기반 실험 방법론이다.`,
+          `전문가 패널의 직관과 주관적 평가를 종합해 최종 디자인 시안을 선정하는 기법이다.`,
+          `기존 구매 이력을 바탕으로 고객 등급을 3단계로 나누어 쿠폰을 차등 지급하는 CRM 기법이다.`
+        ],
+        answerIndex: 1,
+        explanation: `AB 테스트는 두 가지 이상의 버전을 사용자에게 무작위로 노출해 어느 버전이 더 나은 성과를 내는지 정량적으로 비교·검증하는 데이터 기반 실험 방법론입니다.`,
+        source: `00-AB+테스트+이해하기.pdf`
+      },
+      {
+        id: 2, topic: `ab`, type: `mc`,
+        prompt: `AB 테스트에서 기존 버전인 A안과 새로운 변화를 적용한 B안을 각각 무엇이라고 부르는가?`,
+        options: [
+          `A안: 실험군, B안: 대조군`,
+          `A안: 표본군, B안: 모집단`,
+          `A안: 대조군, B안: 실험군`,
+          `A안: 독립군, B안: 종속군`
+        ],
+        answerIndex: 2,
+        explanation: `AB 테스트에서는 기준이 되는 A안을 대조군, 변경 요소를 적용해 비교하는 B안을 실험군으로 구분합니다.`,
+        source: `00-AB+테스트+이해하기.pdf`
+      },
+      {
+        id: 3, topic: `ab`, type: `mc`,
+        prompt: `AB 테스트를 가리키는 또 다른 영문·한글 명칭으로 올바르게 짝지어진 것은?`,
+        options: [
+          `분할 테스트(Split Test) / 버킷 테스트(Bucket Test)`,
+          `교차 테스트(Cross Test) / 코호트 테스트(Cohort Test)`,
+          `패널 테스트(Panel Test) / 회귀 테스트(Regression Test)`,
+          `연관 테스트(Association Test) / 피벗 테스트(Pivot Test)`
+        ],
+        answerIndex: 0,
+        explanation: `AB 테스트는 사용자를 나누어 실험한다는 의미에서 '분할 테스트(Split Test)' 또는 '버킷 테스트(Bucket Test)'라고도 불립니다.`,
+        source: `00-AB+테스트+이해하기.pdf`
+      },
+      {
+        id: 4, topic: `ab`, type: `mc`,
+        prompt: `통제된 환경에서 단 하나의 변수만을 변경하여 AB 테스트를 진행하는 가장 핵심적인 이유는?`,
+        options: [
+          `서버 트래픽 비용을 절반으로 줄이기 위해서`,
+          `변수 변경의 효과를 명확히 파악하여 실패 위험을 줄이고 성공 가능성을 높이기 위해서`,
+          `모든 사용자에게 동시에 동일한 UI를 제공해야 하는 법적 규정을 지키기 위해서`,
+          `실험 기간을 1일 이내로 단축해 즉시 롤아웃하기 위해서`
+        ],
+        answerIndex: 1,
+        explanation: `통제된 환경에서 단 하나의 변수만을 변경하면 그 변수가 지표에 미친 효과를 명확히 파악할 수 있어 실패 위험을 줄이고 성공 가능성을 높일 수 있습니다.`,
+        source: `00-AB+테스트+이해하기.pdf`
+      },
+      {
+        id: 5, topic: `ab`, type: `mc`,
+        prompt: `AB 테스트 진행 프로세스 5단계가 올바른 순서대로 나열된 것은?`,
+        options: [
+          `실험 설계 → 문제 정의 및 가설 수립 → 실험 진행 → 결과 해석 → 데이터 수집`,
+          `문제 정의 및 가설 수립 → 실험 설계 → 실험 진행 → 결과 데이터 수집 및 분석 → 결과 해석 및 의사결정`,
+          `데이터 수집 → 문제 정의 → 실험 진행 → 실험 설계 → 최종 롤아웃`,
+          `가설 수립 → 실험 진행 → 샘플 크기 결정 → 카이제곱 검정 → 의사결정`
+        ],
+        answerIndex: 1,
+        explanation: `AB 테스트는 ① 문제 정의 및 가설 수립 → ② 실험 설계 → ③ 실험 진행 → ④ 결과 데이터 수집 및 분석 → ⑤ 결과 해석 및 의사결정의 5단계로 진행됩니다.`,
+        source: `00-AB+테스트+이해하기.pdf`
+      },
+      {
+        id: 6, topic: `ab`, type: `mc`,
+        prompt: `AB 테스트 진행 프로세스 중 '2. 실험 설계' 단계에서 결정하는 사항이 아닌 것은?`,
+        options: [
+          `핵심 지표(KPI) 설정`,
+          `샘플 크기 및 실험 기간 설정`,
+          `사용자 그룹 분리 방식 결정`,
+          `실제 롤아웃 후 장기 매출 정산`
+        ],
+        answerIndex: 3,
+        explanation: `실험 설계 단계에서는 핵심 지표(KPI) 설정, 샘플 크기 결정, 실험 기간 설정, 사용자 그룹 분리 등 실험 방식을 정합니다. 롤아웃은 5단계 결과 해석 및 의사결정에서 다룹니다.`,
+        source: `00-AB+테스트+이해하기.pdf`
+      },
+      {
+        id: 7, topic: `ab`, type: `mc`,
+        prompt: `'3. 실험 진행' 단계에서 신뢰할 수 있는 데이터를 얻기 위해 지켜야 할 원칙으로 옳은 것은?`,
+        options: [
+          `A안과 B안을 서로 다른 달에 순차적으로 노출해 계절 효과를 확인한다.`,
+          `A안과 B안을 각 그룹에 동시에 노출하고, 테스트 기간 동안 다른 요소 변경은 최대한 자제한다.`,
+          `수치가 잘 나오는 날에만 데이터를 기록하고 저조한 날은 제외한다.`,
+          `실험 도중 디자인팀의 요청이 있으면 즉시 다른 버튼 문구도 함께 수정한다.`
+        ],
+        answerIndex: 1,
+        explanation: `실험 진행 시에는 A안과 B안을 각 그룹에 동시에 노출해야 시간·외부 요인의 편향을 막을 수 있으며, 테스트 기간 동안 다른 요소 변경을 최대한 자제해야 합니다.`,
+        source: `00-AB+테스트+이해하기.pdf`
+      },
+      {
+        id: 8, topic: `ab`, type: `mc`,
+        prompt: `다음 중 AB 테스트의 핵심 포인트 3가지와 거리가 가장 먼 것은?`,
+        options: [
+          `무작위 배정을 통해 편향을 최소화하고 신뢰할 수 있는 결과를 얻는다.`,
+          `통계적 유의성을 확보하기 위해 적절한 샘플 크기와 실험 기간을 설정한다.`,
+          `비즈니스적 의미와 통계적 유의성을 모두 고려하여 종합적인 의사결정을 내린다.`,
+          `유의수준 0.05 미만만 달성되면 비즈니스 임팩트와 무관하게 무조건 전면 적용한다.`
+        ],
+        answerIndex: 3,
+        explanation: `통계적 유의성은 의사결정의 시작점이지 끝이 아니므로, 통계적 유의성뿐 아니라 비즈니스적 의미와 실질적 증감폭·영향도를 함께 고려해 종합적으로 의사결정해야 합니다.`,
+        source: `00-AB+테스트+이해하기.pdf`
+      },
+      {
+        id: 9, topic: `ab`, type: `mc`,
+        prompt: `글로벌 기업 넷플릭스(Netflix)의 AB 테스트 사례에 대한 설명으로 옳은 것은?`,
+        options: [
+          `결제 페이지의 버튼 색상을 초록색에서 빨간색으로 변경해 클릭률 21% 증가를 달성했다.`,
+          `연간 약 250개의 AB 테스트를 실시하며, 랜딩 페이지 CTA 문구 실험에서 "TRY IT NOW"가 가장 높은 클릭률을 기록했다.`,
+          `네덜란드 시장에서 VWO를 활용해 다변량 테스트를 진행했다.`,
+          `모바일 티켓 서비스의 오프라인 매대 진열 방식을 테스트했다.`
+        ],
+        answerIndex: 1,
+        explanation: `넷플릭스는 연간 약 250개의 AB 테스트를 실시하며, 랜딩 페이지 CTA 문구 실험에서 "TRY IT NOW"가 가장 높은 클릭률을 기록해 간결하고 명확한 문구의 긍정적 효과를 입증했습니다.`,
+        source: `00-AB+테스트+이해하기.pdf`
+      },
+      {
+        id: 10, topic: `ab`, type: `mc`,
+        prompt: `HubSpot이 웹사이트 전환율을 높이기 위해 진행한 AB 테스트 결과로 옳은 것은?`,
+        options: [
+          `CTA 버튼 색상을 파란색에서 주황색으로 바꾸자 전환율이 16.7% 하락했다.`,
+          `CTA 버튼 색상을 초록색에서 빨간색으로 변경하자 클릭률이 21% 증가했다.`,
+          `CTA 문구에서 가격 정보를 삭제하자 클릭률이 208% 증가했다.`,
+          `페이지 로딩 속도를 늦추자 체류 시간이 늘어 전환율이 상승했다.`
+        ],
+        answerIndex: 1,
+        explanation: `HubSpot은 CTA 버튼 색상을 초록색에서 빨간색으로 변경하는 AB 테스트를 통해 클릭률이 21% 증가하는 결과를 얻었으며, 시각적 요소가 사용자 행동에 중요한 변수임을 입증했습니다.`,
+        source: `00-AB+테스트+이해하기.pdf`
+      },
+      {
+        id: 11, topic: `ab`, type: `mc`,
+        prompt: `현대자동차가 네덜란드 시장 온라인 시승 신청 페이지 개선을 위해 진행한 실험 내용과 결과로 옳은 것은?`,
+        options: [
+          `단일 버튼 색상만 변경해 전환율 16.7% 증가를 얻었다.`,
+          `VWO를 통한 다변량 테스트(SEO 최적화 텍스트, CTA 버튼 추가, 더 큰 이미지)로 전환율 62%, 클릭률 208% 증가를 달성했다.`,
+          `할인 쿠폰을 발송해 오후 시간대 매출 15% 하락을 방어했다.`,
+          `연간 250개 테스트 중 "TRY IT NOW" 문구를 채택했다.`
+        ],
+        answerIndex: 1,
+        explanation: `현대자동차는 VWO(Visual Website Optimizer)를 활용해 SEO 최적화 텍스트, CTA 버튼 추가, 더 큰 이미지 등을 조합한 다변량 테스트로 전환율 62% 증가, 클릭률 208% 증가를 기록했습니다.`,
+        source: `00-AB+테스트+이해하기.pdf`
+      },
+      {
+        id: 12, topic: `ab`, type: `mc`,
+        prompt: `국내 기업 '여기어때'의 AB 테스트 사례에서 실험 대상으로 다룬 서비스와 핵심 목표는?`,
+        options: [
+          `네덜란드 시장 온라인 시승 신청 페이지 전환율 향상`,
+          `모바일 티켓 서비스의 신규 UI/UX 개선을 통한 사용자 편의성 및 전환율 향상`,
+          `매장 내 1인용 바 테이블 설치 효과 검증`,
+          `랜딩 페이지 내 빨간색 CTA 버튼 색상 비교`
+        ],
+        answerIndex: 1,
+        explanation: `여기어때는 모바일 티켓 서비스의 UI/UX 개선 테스트를 통해 사용자 편의성 향상과 전환율 향상 방향을 결정하고 사용자 행동 데이터 기반 서비스 개선에 기여했습니다.`,
+        source: `00-AB+테스트+이해하기.pdf`
+      },
+      {
+        id: 13, topic: `ab`, type: `mc`,
+        prompt: `구매 버튼 색상 테스트(파란색 A vs 주황색 B)에서 설정한 귀무가설(H₀)과 대립가설(H₁)로 옳은 것은?`,
+        options: [
+          `H₀: 주황색 버튼으로 변경하면 전환율이 높아진다 / H₁: 전환율에 영향을 주지 않는다`,
+          `H₀: 구매 버튼 색상을 파란색(A)에서 주황색(B)으로 변경해도 전환율에 영향을 주지 않는다 / H₁: 주황색(B)으로 변경하면 전환율이 높아진다`,
+          `H₀: 두 그룹의 노출 사용자 수는 다르다 / H₁: 노출 사용자 수는 같다`,
+          `H₀: p-value는 0.05보다 작다 / H₁: p-value는 0.05보다 크다`
+        ],
+        answerIndex: 1,
+        explanation: `귀무가설(H₀)은 '차이/영향이 없다(파란색에서 주황색으로 변경해도 전환율에 영향 없음)'이며, 대립가설(H₁)은 입증하고자 하는 변화('주황색으로 변경하면 전환율이 높아진다')입니다.`,
+        source: `00-AB+테스트+이해하기.pdf`
+      },
+      {
+        id: 14, topic: `ab`, type: `mc`,
+        prompt: `유의수준(α)을 0.05로 설정한 AB 테스트에서 계산된 p-value가 0.02일 때의 올바른 통계적 해석은?`,
+        options: [
+          `p-value ≥ 유의수준이므로 귀무가설을 채택한다.`,
+          `p-value < 유의수준이므로 귀무가설을 기각하고 대립가설을 채택한다(통계적으로 유의미함).`,
+          `p-value가 0.01보다 크므로 실험이 완전히 실패한 것이다.`,
+          `데이터가 부족하므로 무조건 B안을 폐기해야 한다.`
+        ],
+        answerIndex: 1,
+        explanation: `p-value(0.02)가 설정한 유의수준(0.05)보다 작으면 귀무가설을 기각하고 대립가설을 채택하며, 두 그룹 간 차이는 통계적으로 유의미하다고 판단합니다.`,
+        source: `00-AB+테스트+이해하기.pdf`
+      },
+      {
+        id: 15, topic: `ab`, type: `mc`,
+        prompt: `AB 테스트 분석 시 실험 기간 중간에 결과를 엿보고(Peeking) 조기 중단할 경우 발생할 위험이 커지는 오류는?`,
+        options: [
+          `1종 오류(실제로는 차이가 없는데 우연히 유의하다고 잘못 결론내리는 오류)`,
+          `표본 편향 회피 오류`,
+          `필수재 착시 오류`,
+          `카이제곱 검정 계산 오류`
+        ],
+        answerIndex: 0,
+        explanation: `결과 엿보기(Peeking)와 조기 중단을 하면 우연한 변동에 의해 유의미한 것처럼 보이는 시점에 멈추게 되어 1종 오류(거짓 양성) 발생 가능성이 높아집니다.`,
+        source: `00-AB+테스트+이해하기.pdf`
+      },
+      {
+        id: 16, topic: `ab`, type: `sa`,
+        prompt: `구매 버튼 색상 테스트에서 A안(파란색)은 노출 10,000명 중 300명, B안(주황색)은 노출 10,000명 중 350명이 구매했다. 두 그룹 간 전환율의 절대적 차이(%p)를 입력하시오.`,
+        contextTable: {
+          headers: [`그룹`, `노출된 사용자 수`, `구매한 사용자 수`, `전환율`],
+          rows: [
+            [`A (대조군 - 파란색 버튼)`, `10,000`, `300`, `3.0%`],
+            [`B (실험군 - 주황색 버튼)`, `10,000`, `350`, `?`]
+          ]
+        },
+        acceptedAnswers: [`0.5%p`, `0.5`, `0.5%`, `0.5p`, `+0.5%p`],
+        canonicalAnswer: `0.5%p`,
+        explanation: `A그룹 전환율은 300/10,000 = 3.0%, B그룹 전환율은 350/10,000 = 3.5%이므로, 두 전환율의 절대 차이는 3.5% - 3.0% = 0.5%p입니다.`,
+        source: `00-AB+테스트+이해하기.pdf`
+      },
+      {
+        id: 17, topic: `ab`, type: `sa`,
+        prompt: `위 구매 버튼 색상 테스트에서 A안 전환율(3.0%) 대비 B안 전환율(3.5%)의 상대적 개선율(%)은 몇 %인지 소수 첫째 자리까지 입력하시오.`,
+        acceptedAnswers: [`16.7%`, `16.7`, `+16.7%`, `+16.7`],
+        canonicalAnswer: `16.7%`,
+        explanation: `개선율은 (3.5% - 3.0%) / 3.0% × 100 = 0.5 / 3.0 × 100 ≈ 16.7%입니다. 파란색 버튼 대비 약 16.7% 더 효과적입니다.`,
+        source: `00-AB+테스트+이해하기.pdf`
+      },
+      {
+        id: 18, topic: `ab`, type: `sa`,
+        prompt: `구매 여부(구매/비구매)나 클릭 여부처럼 범주형 데이터의 그룹 간 차이를 검정할 때 활용할 수 있는 대표적인 통계 검정 기법 명칭을 쓰시오.`,
+        acceptedAnswers: [`카이제곱 검정`, `카이제곱검정`, `카이제곱`, `카이제곱테스트`, `카이 제곱 검정`, `chi-square`, `chi-squared`],
+        canonicalAnswer: `카이제곱 검정`,
+        explanation: `자료에 따르면 노출 수 대비 구매 수와 같은 범주형 데이터의 차이를 검정할 때는 카이제곱 검정(Chi-square test)을 활용할 수 있습니다.`,
+        source: `00-AB+테스트+이해하기.pdf`
+      },
+      {
+        id: 19, topic: `ab`, type: `sa`,
+        prompt: `전환율이 0.5%p 증가했을 때, 월 100만 명 사용자와 평균 구매액 1만 원을 기준으로 계산하면 월 얼마의 추가 매출로 이어지는가?`,
+        acceptedAnswers: [`5천만원`, `5천만 원`, `5000만원`, `5000만 원`, `5,000만원`, `월 5천만원`, `월 5,000만원`, `50,000,000원`, `50000000`],
+        canonicalAnswer: `5천만 원 (5,000만 원)`,
+        explanation: `월 1,000,000명 × 0.5%p(0.005) × 10,000원 = 5,000 × 10,000원 = 월 5,000만 원(5천만 원)의 추가 매출 임팩트가 발생합니다.`,
+        source: `00-AB+테스트+이해하기.pdf`
+      },
+      {
+        id: 20, topic: `ab`, type: `sa`,
+        prompt: `AB 테스트에서 '예상치 못한 큰 수치 변화는 대부분 데이터나 실험 오류의 결과일 가능성이 높다'는 경험적 법칙의 이름을 쓰시오.`,
+        acceptedAnswers: [`트와이먼의 법칙`, `트와이먼 법칙`, `twyman's law`, `twymans law`],
+        canonicalAnswer: `트와이먼의 법칙 (Twyman's Law)`,
+        explanation: `트와이먼의 법칙(Twyman's Law)은 비정상적으로 극적인 수치 변화가 보일 때 실제 효과보다 로깅·실험 설계 오류일 가능성이 높으므로 다양한 관련 지표를 교차 확인해야 한다는 원칙입니다.`,
+        source: `00-AB+테스트+이해하기.pdf`
+      },
+      {
+        id: 21, topic: `ab`, type: `sa`,
+        prompt: `새로운 기능이나 디자인이 단기적으로 사용자들의 호기심을 자극하여 일시적으로 지표가 상승하는 효과를 무엇이라 하는가?`,
+        acceptedAnswers: [`신기 효과`, `신기효과`, `초두 효과`, `초두효과`, `novelty effect`],
+        canonicalAnswer: `신기 효과 (Novelty Effect)`,
+        explanation: `신기 효과(또는 초두 효과) 때문에 새로운 UI/기능은 초기에 호기심으로 클릭이 늘 수 있으므로, 장기적인 효과를 측정하려면 충분한 실험 기간이 필요합니다.`,
+        source: `00-AB+테스트+이해하기.pdf`
+      },
+      {
+        id: 22, topic: `ab`, type: `es`,
+        prompt: `AB 테스트에서 p-value < 0.05로 통계적 유의성이 확인되었더라도 바로 전체 롤아웃을 결정해서는 안 되는 이유와, 최종 의사결정 시 함께 검토해야 할 실무적 요소를 서술하시오.`,
+        rubric: [
+          { label: `비즈니스 의미/임팩트`, keywords: [`비즈니스`, `매출`, `임팩트`, `영향`] },
+          { label: `실질적 증감폭/수치`, keywords: [`증감`, `수치`, `크기`, `효과`, `차이`] },
+          { label: `장기 추세/리스크`, keywords: [`장기`, `리스크`, `목표`, `유지`, `추세`] }
+        ],
+        modelAnswer: `통계적 유의성은 의사결정의 시작점이지 끝이 아니기 때문입니다. p-value가 0.05 미만이어도 실제 지표의 증감폭이 미미할 수 있으므로, 추가 매출 등 비즈니스적 의미와 영향력, 장기적 관점의 추세, 비즈니스 목표 일치 여부, 리스크 허용 범위를 종합 평가해 롤아웃을 결정해야 합니다.`,
+        source: `00-AB+테스트+이해하기.pdf`
+      },
+      {
+        id: 23, topic: `ab`, type: `es`,
+        prompt: `'결과 엿보기(Peeking)와 조기 중단'이 왜 분석 오류를 유발하는지 설명하고, 이를 방지하기 위한 올바른 실험 운영 원칙을 작성하시오.`,
+        rubric: [
+          { label: `1종 오류 위험`, keywords: [`1종 오류`, `1종오류`, `오류`, `거짓`] },
+          { label: `사전 설계/기간 준수`, keywords: [`기간`, `샘플`, `사전`, `충분`] },
+          { label: `통계적 유의성 확정 후 결론`, keywords: [`유의성`, `확인`, `완료`, `결론`] }
+        ],
+        modelAnswer: `실험 기간 중간에 결과를 확인하고 유리한 시점에 조기 중단하면 우연한 변동 때문에 실제로는 차이가 없는데 차이가 있다고 판단하는 1종 오류 발생 가능성이 크게 높아집니다. 따라서 사전에 정한 샘플 크기와 실험 기간을 준수하고, 충분한 데이터로 통계적 유의성을 최종 확인한 뒤에 결론을 내려야 합니다.`,
+        source: `00-AB+테스트+이해하기.pdf`
+      },
+      {
+        id: 24, topic: `ab`, type: `es`,
+        prompt: `AB 테스트 결과 해석 시 '비율 지표(예: 클릭률 CTR)'와 '특이값(Outlier)' 때문에 발생할 수 있는 왜곡과 각각의 대응 방안을 서술하시오.`,
+        rubric: [
+          { label: `비율 지표 분모·분자 고려`, keywords: [`분모`, `분자`, `비율`] },
+          { label: `특이값의 평균 왜곡`, keywords: [`평균`, `왜곡`, `극단`] },
+          { label: `제거 또는 대체 완화`, keywords: [`제거`, `대체`, `완화`] }
+        ],
+        modelAnswer: `클릭률(CTR) 같은 비율 지표는 전체 합산 비율만 보지 말고 분모와 분자의 변화를 함께 고려해야 하며, 사용자별 비율의 평균을 사용하는 것이 더 실용적일 수 있습니다. 또한 극단적인 특이값(Outlier)은 지표의 평균을 크게 왜곡하므로 특이값을 제거하거나 다른 값으로 대체하여 영향을 완화해야 합니다.`,
+        source: `00-AB+테스트+이해하기.pdf`
+      },
+      {
+        id: 25, topic: `ab`, type: `es`,
+        prompt: `단일 변수를 변경하는 기본 AB 테스트(예: HubSpot 색상 테스트)와 현대자동차 사례의 VWO 다변량 테스트를 비교하여 각각의 특징과 실무적 시사점을 설명하시오.`,
+        rubric: [
+          { label: `단일 변수 통제`, keywords: [`단일`, `하나`, `변수`, `통제`] },
+          { label: `다변량 테스트(복수 요소)`, keywords: [`다변량`, `여러`, `조합`, `동시`, `VWO`] },
+          { label: `사용자 행동·전환율 개선`, keywords: [`전환율`, `클릭률`, `행동`, `개선`] }
+        ],
+        modelAnswer: `기본 AB 테스트는 통제된 환경에서 단 하나의 변수(예: 버튼 색상 또는 CTA 문구)만 변경해 그 원인과 효과를 명확히 분리 측정할 수 있습니다. 반면 현대자동차 사례의 VWO 다변량 테스트는 SEO 텍스트, CTA 버튼, 더 큰 이미지 등 여러 요소를 함께 테스트해 전환율(62%↑)과 클릭률(208%↑)을 크게 끌어올렸으며, 두 방식 모두 직관이 아닌 데이터로 사용자 경험을 최적화한다는 시사점을 줍니다.`,
+        source: `00-AB+테스트+이해하기.pdf`
+      },
+
+      // ===================== PART 2: RFM 분석 (Q26 - Q50) =====================
+      {
+        id: 26, topic: `rfm`, type: `mc`,
+        prompt: `RFM 분석이 대표적으로 활용되는 경영 관리 영역은 무엇인가?`,
+        options: [
+          `ERP (전사적 자원 관리)`,
+          `CRM (고객 관계 관리)`,
+          `SCM (공급망 관리)`,
+          `POS (판매 시점 관리)`
+        ],
+        answerIndex: 1,
+        explanation: `RFM 분석은 CRM(Customer Relationship Management, 고객 관계 관리)의 대표적인 고객 분류 기법입니다.`,
+        source: `01-RFM분석을이용해고객분류하기-2.pptx`
+      },
+      {
+        id: 27, topic: `rfm`, type: `mc`,
+        prompt: `기존의 ABC 분석과 비교했을 때 RFM 분석이 가지는 가장 큰 강점은?`,
+        options: [
+          `매출액 단 한 가지 기준만 사용하여 계산이 매우 단순하다.`,
+          `분류 기준이 다양(R·F·M 3가지)하여 보다 상세한 고객 분류가 가능하다.`,
+          `거래 데이터가 전혀 없어도 설문만으로 점수를 산출할 수 있다.`,
+          `모든 고객에게 동일한 단일 프로모션을 적용할 수 있다.`
+        ],
+        answerIndex: 1,
+        explanation: `RFM 분석은 ABC 분석에 비해 분류 기준이 다양(최근성, 빈번도, 구매금액)하여 훨씬 상세하고 입체적인 고객 분류가 가능합니다.`,
+        source: `01-RFM분석을이용해고객분류하기-2.pptx`
+      },
+      {
+        id: 28, topic: `rfm`, type: `mc`,
+        prompt: `RFM 분석의 3가지 기준이 올바르게 연결된 것은?`,
+        options: [
+          `Recency(재방문율) - Frequency(만족도) - Monetary(마진율)`,
+          `Recency(최근성) - Frequency(빈번도) - Monetary(구매금액)`,
+          `Reliability(신뢰도) - Frequency(빈번도) - Market(시장성)`,
+          `Recency(최근성) - Factor(요인) - Metric(지표)`
+        ],
+        answerIndex: 1,
+        explanation: `RFM은 Recency(최근성: 최근 구매일), Frequency(빈번도: 구매 횟수), Monetary(구매금액: 구매 총액)의 3가지 기준을 의미합니다.`,
+        source: `01-RFM분석을이용해고객분류하기-2.pptx`
+      },
+      {
+        id: 29, topic: `rfm`, type: `mc`,
+        prompt: `RFM 분석에서 'Recency(최근성)' 항목을 계산하기 위해 반드시 필요한 원본 표의 열(컬럼)은?`,
+        options: [
+          `주문일`,
+          `주문 번호`,
+          `판매 금액`,
+          `상품 카테고리`
+        ],
+        answerIndex: 0,
+        explanation: `Recency(최근성)는 고객의 '최근 구매일'을 파악해야 하므로 원본 표에서 '주문일' 열이 필요합니다.`,
+        source: `01-RFM분석을이용해고객분류하기-2.pptx`
+      },
+      {
+        id: 30, topic: `rfm`, type: `mc`,
+        prompt: `RFM 분석에서 'Frequency(빈번도)' 항목(구매 횟수)을 산출하기 위해 사용하는 원본 표의 열은?`,
+        options: [
+          `주문일`,
+          `주문 번호`,
+          `판매 금액`,
+          `고객 주소`
+        ],
+        answerIndex: 1,
+        explanation: `Frequency(빈번도)는 '구매 횟수'를 구하는 항목으로, 원본 표의 '주문 번호' 열(개수 카운트 등)이 필요합니다.`,
+        source: `01-RFM분석을이용해고객분류하기-2.pptx`
+      },
+      {
+        id: 31, topic: `rfm`, type: `mc`,
+        prompt: `RFM 분석에서 'Monetary(구매금액)' 항목(구매 총액)을 구하기 위해 필요한 원본 표의 열은?`,
+        options: [
+          `주문일`,
+          `주문 번호`,
+          `판매 금액`,
+          `결제 수단`
+        ],
+        answerIndex: 2,
+        explanation: `Monetary(구매금액)는 고객별 '구매 총액'을 계산하므로 원본 표의 '판매 금액' 열이 필요합니다.`,
+        source: `01-RFM분석을이용해고객분류하기-2.pptx`
+      },
+      {
+        id: 32, topic: `rfm`, type: `mc`,
+        prompt: `강의 자료에 제시된 3단계 RFM 분류 기준표에서 상위 20%, 중위 60%, 하위 20%에 부여하는 점수로 옳은 것은?`,
+        options: [
+          `상위 20%: 5점, 중위 60%: 3점, 하위 20%: 1점`,
+          `상위 20%: 3점, 중위 60%: 2점, 하위 20%: 1점`,
+          `상위 20%: 1점, 중위 60%: 2점, 하위 20%: 3점`,
+          `상위 20%: 10점, 중위 60%: 5점, 하위 20%: 0점`
+        ],
+        answerIndex: 1,
+        explanation: `제시된 분류 기준표에서는 Recency, Frequency, Monetary 각각 상위 20%에 3점, 중위 60%에 2점, 하위 20%에 1점을 부여합니다.`,
+        source: `01-RFM분석을이용해고객분류하기-2.pptx`
+      },
+      {
+        id: 33, topic: `rfm`, type: `mc`,
+        prompt: `강의 자료에서 엑셀로 RFM 분석을 수행할 때 사용하는 핵심 기능 목록에 해당하지 않는 것은?`,
+        options: [
+          `피벗 테이블 (필드설정: 사용함수, 표시형식)`,
+          `VLOOKUP 함수`,
+          `이름관리`,
+          `카이제곱 검정 차트 마법사`
+        ],
+        answerIndex: 3,
+        explanation: `자료에 명시된 엑셀 핵심 기능은 피벗 테이블(필드설정: 사용함수, 표시형식), VLOOKUP 함수, 이름관리, 그리고 등급 분류를 위한 IFS/IF 함수입니다.`,
+        source: `01-RFM분석을이용해고객분류하기-2.pptx`
+      },
+      {
+        id: 34, topic: `rfm`, type: `mc`,
+        prompt: `엑셀 피벗 테이블을 이용해 고객별 R·F·M 값을 요약할 때 '값 필드 설정'에서 주로 조정하는 두 가지 요소는?`,
+        options: [
+          `사용함수와 표시형식`,
+          `조건부 서식과 셀 병합`,
+          `매크로 보안과 인쇄 영역`,
+          `차트 제목과 범례 위치`
+        ],
+        answerIndex: 0,
+        explanation: `피벗 테이블에서 최근 주문일(최댓값), 주문 횟수(개수), 구매 총액(합계)을 구하고 보기 좋게 다듬기 위해 '필드설정: 사용함수, 표시형식'을 활용합니다.`,
+        source: `01-RFM분석을이용해고객분류하기-2.pptx`
+      },
+      {
+        id: 35, topic: `rfm`, type: `mc`,
+        prompt: `아래 엑셀 IFS 수식(F2=R, G2=F, H2=M)에서 R=5, F=4, M=5인 고객이 분류되는 등급은?`,
+        contextCode: `=IFS(
+  AND(F2>=4, G2>=4, H2>=4), "VIP 고객",
+  AND(F2>=4, G2<=3, H2<=3), "신규/잠재 고객",
+  AND(F2<=2, G2>=4, H2>=4), "이탈 위험 우수 고객",
+  AND(F2<=2, G2<=2, H2<=2), "휴면 고객",
+  AND(G2>=4, H2>=4), "충성 고객",
+  AND(F2>=3, G2>=3, H2>=3), "우수 고객",
+  TRUE, "일반 고객"
+)`,
+        options: [
+          `충성 고객`,
+          `우수 고객`,
+          `VIP 고객`,
+          `신규/잠재 고객`
+        ],
+        answerIndex: 2,
+        explanation: `F2>=4, G2>=4, H2>=4를 모두 만족하므로 IFS 함수의 첫 번째 조건에 걸려 "VIP 고객"으로 분류됩니다.`,
+        source: `01-RFM분석을이용해고객분류하기-2.pptx`
+      },
+      {
+        id: 36, topic: `rfm`, type: `mc`,
+        prompt: `위 IFS 수식에서 AND(F2>=4, G2<=3, H2<=3) 조건에 해당하는 "신규/잠재 고객"의 행동 특성은?`,
+        options: [
+          `최근에는 구매하지 않았으나 과거 구매 빈도와 금액이 매우 높다.`,
+          `최근에 구매했으나 아직 구매 빈도와 구매 금액은 중간 이하이다.`,
+          `최근성·빈도·금액 모두 최상위권이다.`,
+          `최근성·빈도·금액 모두 하위권으로 이탈한 상태이다.`
+        ],
+        answerIndex: 1,
+        explanation: `F2(Recency)가 4 이상으로 최근 구매 이력이 있지만, G2(Frequency)와 H2(Monetary)가 3 이하이므로 앞으로 성장이 기대되는 '신규/잠재 고객'입니다.`,
+        source: `01-RFM분석을이용해고객분류하기-2.pptx`
+      },
+      {
+        id: 37, topic: `rfm`, type: `mc`,
+        prompt: `위 IFS 수식에서 R=2, F=5, M=4인 고객이 분류되는 등급과 의미로 가장 적절한 것은?`,
+        options: [
+          `휴면 고객 — 전 지표가 낮아 회생 가능성이 낮음`,
+          `이탈 위험 우수 고객 — 과거 자주·많이 구매했으나 최근 방문이 끊긴 상태`,
+          `신규/잠재 고객 — 최근 유입된 초기 고객`,
+          `일반 고객 — 특이사항 없는 평균 고객`
+        ],
+        answerIndex: 1,
+        explanation: `F2<=2, G2>=4, H2>=4를 만족하므로 "이탈 위험 우수 고객"입니다. 과거 기여도가 컸으나 최근 구매가 멈춰 재활성화 캠페인이 시급한 집단입니다.`,
+        source: `01-RFM분석을이용해고객분류하기-2.pptx`
+      },
+      {
+        id: 38, topic: `rfm`, type: `mc`,
+        prompt: `위 IFS 수식에서 R=1, F=2, M=1인 고객이 분류되는 등급은?`,
+        options: [
+          `이탈 위험 우수 고객`,
+          `일반 고객`,
+          `휴면 고객`,
+          `신규/잠재 고객`
+        ],
+        answerIndex: 2,
+        explanation: `F2<=2, G2<=2, H2<=2 조건을 모두 충족하므로 "휴면 고객"으로 분류됩니다.`,
+        source: `01-RFM분석을이용해고객분류하기-2.pptx`
+      },
+      {
+        id: 39, topic: `rfm`, type: `mc`,
+        prompt: `위 IFS 수식에서 AND(G2>=4, H2>=4) 조건("충성 고객")이 "VIP 고객"과 "이탈 위험 우수 고객"보다 아래에 배치된 이유로 옳은 것은?`,
+        options: [
+          `엑셀에서 영문 알파벳 순서대로 수식을 작성해야 하기 때문에`,
+          `R≥4(VIP)와 R≤2(이탈 위험)가 먼저 걸러진 뒤 남은 R=3, F≥4, M≥4 고객만 충성 고객으로 분류하기 위해`,
+          `충성 고객은 마케팅 대상에서 제외하는 등급이기 때문에`,
+          `IFS 함수는 항상 마지막 조건부터 거꾸로 평가하기 때문에`
+        ],
+        answerIndex: 1,
+        explanation: `IFS는 위에서부터 순서대로 참인 첫 조건을 반환합니다. R≥4(VIP)와 R≤2(이탈 위험)를 먼저 분류해야 나머지 R=3이면서 F≥4, M≥4인 고객이 정확히 '충성 고객'으로 떨어집니다.`,
+        source: `01-RFM분석을이용해고객분류하기-2.pptx`
+      },
+      {
+        id: 40, topic: `rfm`, type: `mc`,
+        prompt: `위 IFS 수식에서 R=3, F=3, M=3인 고객과 R=3, F=4, M=2인 고객이 각각 받는 등급은?`,
+        options: [
+          `우수 고객 / 일반 고객`,
+          `충성 고객 / 우수 고객`,
+          `VIP 고객 / 신규/잠재 고객`,
+          `일반 고객 / 휴면 고객`
+        ],
+        answerIndex: 0,
+        explanation: `(3,3,3)은 앞선 조건에 해당하지 않고 AND(F2>=3, G2>=3, H2>=3)을 만족하므로 '우수 고객'이 됩니다. (3,4,2)는 H2가 2여서 우수 고객 조건도 불만족하므로 마지막 TRUE에 걸려 '일반 고객'이 됩니다.`,
+        source: `01-RFM분석을이용해고객분류하기-2.pptx`
+      },
+      {
+        id: 41, topic: `rfm`, type: `sa`,
+        prompt: `RFM 분석이 속한 고객 관계 관리를 뜻하는 3글자 영문 약어를 입력하시오.`,
+        acceptedAnswers: [`CRM`, `crm`],
+        canonicalAnswer: `CRM`,
+        explanation: `CRM은 Customer Relationship Management(고객 관계 관리)의 약자이며, RFM 분석은 대표적인 CRM 고객 세분화 기법입니다.`,
+        source: `01-RFM분석을이용해고객분류하기-2.pptx`
+      },
+      {
+        id: 42, topic: `rfm`, type: `sa`,
+        prompt: `RFM 중 '최근 구매일(주문일)'을 의미하는 R 지표의 영문 원어(단어)를 쓰시오.`,
+        acceptedAnswers: [`Recency`, `recency`],
+        canonicalAnswer: `Recency`,
+        explanation: `R은 Recency(최근성)를 의미하며, 고객이 가장 최근에 언제 구매했는지를 나타냅니다.`,
+        source: `01-RFM분석을이용해고객분류하기-2.pptx`
+      },
+      {
+        id: 43, topic: `rfm`, type: `sa`,
+        prompt: `RFM 중 '구매 총액(판매 금액)'을 의미하는 M 지표의 영문 원어(단어)를 쓰시오.`,
+        acceptedAnswers: [`Monetary`, `monetary`],
+        canonicalAnswer: `Monetary`,
+        explanation: `M은 Monetary(구매금액)를 의미하며, 고객이 일정 기간 동안 지출한 총금액을 나타냅니다.`,
+        source: `01-RFM분석을이용해고객분류하기-2.pptx`
+      },
+      {
+        id: 44, topic: `rfm`, type: `sa`,
+        prompt: `자료의 IFS 수식을 적용할 때, R=1, F=5, M=5인 고객의 등급 명칭을 정확히 쓰시오.`,
+        acceptedAnswers: [`이탈 위험 우수 고객`, `이탈위험 우수고객`, `이탈위험우수고객`, `이탈 위험 우수고객`],
+        canonicalAnswer: `이탈 위험 우수 고객`,
+        explanation: `R(F2)<=2, F(G2)>=4, M(H2)>=4 조건을 충족하므로 "이탈 위험 우수 고객"으로 분류됩니다.`,
+        source: `01-RFM분석을이용해고객분류하기-2.pptx`
+      },
+      {
+        id: 45, topic: `rfm`, type: `sa`,
+        prompt: `자료의 IFS 수식을 적용할 때, R=5, F=2, M=1인 고객의 등급 명칭을 정확히 쓰시오.`,
+        acceptedAnswers: [`신규/잠재 고객`, `신규/잠재고객`, `신규 잠재 고객`],
+        canonicalAnswer: `신규/잠재 고객`,
+        explanation: `R(F2)>=4, F(G2)<=3, M(H2)<=3 조건을 충족하므로 "신규/잠재 고객"으로 분류됩니다.`,
+        source: `01-RFM분석을이용해고객분류하기-2.pptx`
+      },
+      {
+        id: 46, topic: `rfm`, type: `sa`,
+        prompt: `엑셀에서 고객별 R·F·M 값을 분위 기준표와 대조해 등급 점수를 자동으로 불러올 때 활용하는 대표 참조 함수 이름을 쓰시오.`,
+        acceptedAnswers: [`VLOOKUP`, `vlookup`, `브이룩업`],
+        canonicalAnswer: `VLOOKUP`,
+        explanation: `자료에는 피벗 테이블, 이름관리와 함께 점수/기준 매핑을 위한 VLOOKUP 함수가 주요 엑셀 기능으로 제시되어 있습니다.`,
+        source: `01-RFM분석을이용해고객분류하기-2.pptx`
+      },
+      {
+        id: 47, topic: `rfm`, type: `es`,
+        prompt: `RFM 분석이 ABC 분석에 비해 가지는 차별점과, RFM으로 고객 등급을 분류한 뒤 기업이 궁극적으로 수행해야 할 마케팅 활용 목적을 서술하시오.`,
+        rubric: [
+          { label: `다양한 분류 기준(R/F/M)`, keywords: [`기준`, `다양`, `최근성`, `빈번도`, `구매금액`, `상세`] },
+          { label: `등급 분류`, keywords: [`등급`, `분류`, `세분화`] },
+          { label: `맞춤형 마케팅 정책 수립`, keywords: [`마케팅`, `정책`, `전략`, `세분화`] }
+        ],
+        modelAnswer: `RFM 분석은 매출 규모 중심의 ABC 분석과 달리 Recency(최근성), Frequency(빈번도), Monetary(구매금액)의 3가지 다양한 기준을 사용하여 훨씬 상세하게 고객을 분류할 수 있습니다. 이렇게 분류된 고객 등급을 바탕으로 각 등급 특성에 맞는 세분화된 마케팅 정책을 수립·실행하는 것이 최종 목적입니다.`,
+        source: `01-RFM분석을이용해고객분류하기-2.pptx`
+      },
+      {
+        id: 48, topic: `rfm`, type: `es`,
+        prompt: `IFS 수식의 '이탈 위험 우수 고객(R≤2, F≥4, M≥4)'과 '휴면 고객(R≤2, F≤2, M≤2)'의 차이를 비교 설명하고, 두 그룹의 마케팅 대응 우선순위·방향이 어떻게 달라야 하는지 서술하시오.`,
+        rubric: [
+          { label: `과거 구매 빈도·금액 차이`, keywords: [`과거`, `빈도`, `금액`, `높`, `낮`] },
+          { label: `최근성 공통 저하`, keywords: [`최근`, `방문`, `끊`, `오래`] },
+          { label: `차별화된 마케팅 대응`, keywords: [`이탈`, `재방문`, `리텐션`, `유지`, `쿠폰`, `우선`, `복귀`] }
+        ],
+        modelAnswer: `두 그룹 모두 최근 구매(R≤2)가 끊겼다는 공통점이 있으나, '이탈 위험 우수 고객'은 과거 구매 빈도와 금액이 매우 높았던 핵심 기여층이고 '휴면 고객'은 빈도와 금액까지 모두 낮은 상태입니다. 따라서 기여도가 컸던 이탈 위험 우수 고객을 최우선 타겟으로 삼아 개인화 혜택·재방문 유도(리텐션) 캠페인을 집중해야 합니다.`,
+        source: `01-RFM분석을이용해고객분류하기-2.pptx`
+      },
+      {
+        id: 49, topic: `rfm`, type: `es`,
+        prompt: `엑셀 IFS 함수에서 '충성 고객(G2>=4, H2>=4)' 조건을 'VIP 고객(F2>=4, G2>=4, H2>=4)'보다 먼저 작성하면 어떤 분류 오류가 발생하는지 원리를 포함해 설명하시오.`,
+        rubric: [
+          { label: `순차 평가 원리`, keywords: [`순서`, `먼저`, `위에서`, `첫 번째`] },
+          { label: `VIP 고객의 오분류`, keywords: [`VIP`, `오분류`, `충성`] },
+          { label: `좁은/구체적 조건 우선 배치`, keywords: [`구체`, `엄격`, `먼저`, `우선`] }
+        ],
+        modelAnswer: `IFS 함수는 위에서부터 조건을 순차 평가하여 가장 먼저 참(TRUE)이 되는 결과를 반환합니다. 만약 포괄적 조건인 '충성 고객(G2>=4, H2>=4)'이 앞에 오면 F2>=4까지 만족하는 진짜 VIP 고객도 먼저 '충성 고객'으로 판정되어 VIP 등급이 누락되는 오류가 발생하므로, 가장 엄격한 조건부터 상단에 배치해야 합니다.`,
+        source: `01-RFM분석을이용해고객분류하기-2.pptx`
+      },
+      {
+        id: 50, topic: `rfm`, type: `es`,
+        prompt: `원본 주문 데이터(주문일, 주문 번호, 판매 금액)를 바탕으로 엑셀 기능을 활용해 최종 고객 등급을 산출하기까지의 실무 작업 순서를 설명하시오.`,
+        rubric: [
+          { label: `피벗 테이블 집계`, keywords: [`피벗`, `집계`, `요약`, `주문일`, `주문 번호`, `판매 금액`] },
+          { label: `VLOOKUP/이름관리 점수화`, keywords: [`VLOOKUP`, `이름관리`, `점수`, `변환`] },
+          { label: `IFS/IF 등급 부여`, keywords: [`IFS`, `IF`, `등급`] }
+        ],
+        modelAnswer: `먼저 피벗 테이블(필드설정: 사용함수, 표시형식)을 사용해 고객별로 최근 주문일(R), 주문 번호 개수(F), 판매 금액 합계(M)를 집계합니다. 다음으로 이름관리와 VLOOKUP 함수를 이용해 분위 기준표에 따라 R·F·M 점수를 매긴 뒤, 마지막으로 IFS(또는 중첩 IF) 수식으로 VIP·신규/잠재·이탈 위험 우수·휴면·충성·우수·일반 고객 등급을 부여합니다.`,
+        source: `01-RFM분석을이용해고객분류하기-2.pptx`
+      },
+
+      // ===================== PART 3: 장바구니 분석 (Q51 - Q75) =====================
+      {
+        id: 51, topic: `basket`, type: `mc`,
+        prompt: `장바구니 분석(Market Basket Analysis, 연관규칙)에 대한 설명으로 가장 적절한 것은?`,
+        options: [
+          `고객의 최근 방문일과 구매 금액만으로 VIP를 선별하는 기법이다.`,
+          `고객의 구매 데이터를 바탕으로 특정 상품들이 함께 구매되는 패턴(연관성)을 도출하는 데이터 마이닝 기법이다.`,
+          `웹사이트 버튼 색상을 두 그룹에 나누어 노출하고 클릭률을 검정하는 실험 방법론이다.`,
+          `매장 방문 고객에게 QR 설문을 받아 연령대별 만족도 점수를 평균 내는 기법이다.`
+        ],
+        answerIndex: 1,
+        explanation: `장바구니 분석은 영수증, POS 데이터, 온라인 주문 이력 등 고객의 구매 데이터를 바탕으로 특정 상품들이 함께 구매되는 패턴(연관성)을 도출하는 데이터 마이닝 기법입니다.`,
+        source: `01-장바구니 분석 핵심 지표_ 지지도, 신뢰도, 향상도.pptx`
+      },
+      {
+        id: 52, topic: `basket`, type: `mc`,
+        prompt: `장바구니 분석의 주요 분석 대상 데이터로 가장 적절한 조합은?`,
+        options: [
+          `오프라인 POS 결제 영수증 데이터 및 온라인 쇼핑몰 장바구니·주문 이력`,
+          `직원 근태 기록 및 사내 설문 결과`,
+          `경쟁사 주가 변동 데이터 및 뉴스 기사`,
+          `앱 크래시 로그 및 CPU 점유율 데이터`
+        ],
+        answerIndex: 0,
+        explanation: `장바구니 분석은 오프라인 POS 결제 영수증 데이터와 온라인 쇼핑몰 장바구니 및 주문 이력을 핵심 분석 대상으로 삼습니다.`,
+        source: `01-장바구니 분석 핵심 지표_ 지지도, 신뢰도, 향상도.pptx`
+      },
+      {
+        id: 53, topic: `basket`, type: `mc`,
+        prompt: `장바구니 분석의 대표적 비즈니스 사례로 자료에 소개된 상품 조합은?`,
+        options: [
+          `우유와 시리얼`,
+          `기저귀와 맥주`,
+          `삼겹살과 상추`,
+          `커피와 케이크`
+        ],
+        answerIndex: 1,
+        explanation: `"마트에서 기저귀를 사는 고객은 맥주도 함께 살 확률이 높다"가 장바구니 분석의 대표적인 비즈니스 사례로 소개됩니다.`,
+        source: `01-장바구니 분석 핵심 지표_ 지지도, 신뢰도, 향상도.pptx`
+      },
+      {
+        id: 54, topic: `basket`, type: `mc`,
+        prompt: `장바구니 분석의 3대 핵심 지표 중 '지지도(Support)'의 계산식으로 올바른 것은?`,
+        options: [
+          `(A, B 동시 구매 거래 수) / (A 구매 거래 수)`,
+          `(A, B 동시 구매 거래 수) / (전체 거래 수)`,
+          `(A→B 신뢰도) / (B의 지지도)`,
+          `(A 구매 거래 수) / (B 구매 거래 수)`
+        ],
+        answerIndex: 1,
+        explanation: `지지도(Support)는 전체 거래 중 품목 A와 B를 동시에 구매한 비율이므로 (A, B 동시 구매 거래 수) ÷ (전체 거래 수)로 계산합니다.`,
+        source: `01-장바구니 분석 핵심 지표_ 지지도, 신뢰도, 향상도.pptx`
+      },
+      {
+        id: 55, topic: `basket`, type: `mc`,
+        prompt: `지지도(Support)가 장바구니 분석 파이프라인의 1단계에서 수행하는 핵심 역할은?`,
+        options: [
+          `필수재 착시 현상을 걸러내는 최종 시너지 검증`,
+          `무의미한 희소 노이즈를 걸러내고 비즈니스적 가치(발생 규모)가 충분한 후보를 선별하는 최소 모수 필터`,
+          `대체재 간의 매출 잠식 여부를 판별하는 지표`,
+          `조건부 확률을 계산해 추천 적중률을 직접 산출하는 지표`
+        ],
+        answerIndex: 1,
+        explanation: `지지도는 조합의 '보편적 인기도'를 측정하며, 최소 지지도(Minimum Support) 임계값을 통해 희소 노이즈를 제거하고 ROI·실행 규모가 나오는 패턴을 1차 선별합니다.`,
+        source: `01-장바구니 분석 핵심 지표_ 지지도, 신뢰도, 향상도.pptx`
+      },
+      {
+        id: 56, topic: `basket`, type: `mc`,
+        prompt: `자료에서 '캐비어와 최고급 샴페인' 예시를 통해 설명하고자 한 지지도의 시사점은?`,
+        options: [
+          `고가 상품일수록 무조건 매대 입구에 진열해야 한다.`,
+          `연관성이 아무리 강해도 1년에 단 2건처럼 발생 빈도가 너무 낮으면 매대 변경 등 자원을 투입할 경제적 가치가 없다.`,
+          `지지도는 항상 50% 이상이어야만 의미가 있다.`,
+          `캐비어는 필수재이므로 향상도를 계산할 필요가 없다.`
+        ],
+        answerIndex: 1,
+        explanation: `캐비어와 최고급 샴페인을 묶어 산 비율이 완벽해도 1년에 2건뿐이라면 실행 ROI가 없으므로, 충분한 발생 빈도와 비즈니스 규모를 확인하는 지지도 필터가 필수적입니다.`,
+        source: `01-장바구니 분석 핵심 지표_ 지지도, 신뢰도, 향상도.pptx`
+      },
+      {
+        id: 57, topic: `basket`, type: `mc`,
+        prompt: `신뢰도(Confidence)의 개념과 계산식으로 올바른 것은?`,
+        options: [
+          `전체 거래 중 B만 구매한 비율 = (B 구매 거래 수) / (전체 거래 수)`,
+          `품목 A를 구매한 거래 중 B를 함께 구매한 조건부 확률 P(B|A) = (A, B 동시 구매 거래 수) / (A 구매 거래 수)`,
+          `B 구매 시 A 구매 확률 대비 일반 판매 확률 비율`,
+          `전체 매출액 중 A와 B가 차지하는 원가 비중`
+        ],
+        answerIndex: 1,
+        explanation: `신뢰도(A→B)는 선행 사건(A 구매)이 발생했을 때 후행 사건(B 구매)이 함께 발생할 조건부 확률 P(B|A)이며, 교차 판매 적중률을 가늠하는 지표입니다.`,
+        source: `01-장바구니 분석 핵심 지표_ 지지도, 신뢰도, 향상도.pptx`
+      },
+      {
+        id: 58, topic: `basket`, type: `mc`,
+        prompt: `신뢰도의 비대칭성 예시에서 '기저귀 → 맥주(80%)'보다 '맥주 → 기저귀(30%)'의 신뢰도가 훨씬 낮게 나오는 이유는?`,
+        options: [
+          `기저귀와 맥주의 동시 구매 거래 수(분자)가 다르기 때문에`,
+          `맥주의 전체 판매량(분모)이 기저귀보다 훨씬 커서 조건부 비율이 낮아지기 때문에`,
+          `맥주는 기저귀의 대체재이기 때문에`,
+          `맥주 구매자는 영수증을 발급받지 않기 때문에`
+        ],
+        answerIndex: 1,
+        explanation: `두 규칙의 분자(동시 구매 거래 수)는 같지만, 맥주→기저귀의 분모인 '맥주 총 거래 수'가 훨씬 크기 때문에 신뢰도가 30%로 낮아집니다. 따라서 맥주 구매자 전체에 기저귀를 추천하는 것은 비효율적입니다.`,
+        source: `01-장바구니 분석 핵심 지표_ 지지도, 신뢰도, 향상도.pptx`
+      },
+      {
+        id: 59, topic: `basket`, type: `mc`,
+        prompt: `신뢰도 단일 지표만 맹신할 때 빠지기 쉬운 '생필품 착시 현상(필수재의 함정)'이 발생하는 후행 품목(B)의 예로 자료에 언급된 것은?`,
+        options: [
+          `캐비어, 샴페인`,
+          `종량제 쓰레기봉투, 생수`,
+          `나주 배 스무디, 유자 파운드케이크`,
+          `콜라, 사이다`
+        ],
+        answerIndex: 1,
+        explanation: `후행 상품(B)이 '종량제 쓰레기봉투'나 '생수'처럼 거의 모든 고객이 기본적으로 사는 필수재라면 앞에 어떤 상품(A)을 놓아도 신뢰도가 높게 측정되는 착시가 발생합니다.`,
+        source: `01-장바구니 분석 핵심 지표_ 지지도, 신뢰도, 향상도.pptx`
+      },
+      {
+        id: 60, topic: `basket`, type: `mc`,
+        prompt: `향상도(Lift)의 계산식으로 옳은 것은?`,
+        options: [
+          `(A→B의 지지도) × (B의 신뢰도)`,
+          `(A→B의 신뢰도) ÷ (B의 지지도)`,
+          `(A의 지지도) ÷ (B의 지지도)`,
+          `(전체 거래 수) ÷ (A, B 동시 구매 거래 수)`
+        ],
+        answerIndex: 1,
+        explanation: `향상도(Lift) = 신뢰도(A→B) / 지지도(B)로 계산하며, 상품 A를 구매했을 때 B를 구매할 확률이 평소 B를 구매하는 기본 확률 대비 몇 배 증가했는지를 나타냅니다.`,
+        source: `01-장바구니 분석 핵심 지표_ 지지도, 신뢰도, 향상도.pptx`
+      },
+      {
+        id: 61, topic: `basket`, type: `mc`,
+        prompt: `두 상품 A와 B의 향상도(Lift)가 정확히 1.0으로 계산되었을 때 올바른 해석과 조치는?`,
+        options: [
+          `강력한 양의 시너지가 있으므로 즉시 묶음 할인을 진행한다.`,
+          `서로 완전히 독립적인 관계로 동시 구매는 단순 우연이므로 묶음 마케팅을 할 이유가 없다.`,
+          `서로 매출을 갉아먹는 대체재 관계이므로 진열을 분리해야 한다.`,
+          `신뢰도가 100%라는 뜻이므로 무조건 추천 알고리즘에 넣는다.`
+        ],
+        answerIndex: 1,
+        explanation: `Lift = 1은 A의 구매가 B의 구매 확률에 아무런 영향을 주지 않는 상호 독립 상태이므로, 동시 구매는 우연에 불과해 묶음 마케팅 대상이 되지 않습니다.`,
+        source: `01-장바구니 분석 핵심 지표_ 지지도, 신뢰도, 향상도.pptx`
+      },
+      {
+        id: 62, topic: `basket`, type: `mc`,
+        prompt: `두 상품의 향상도(Lift)가 1 미만(Lift < 1)일 때의 의미와 실무 대응으로 옳은 것은?`,
+        options: [
+          `양의 상관관계이므로 계산대 앞에 함께 묶어 진열한다.`,
+          `음의 상관관계(대체재·상호 배척 관계)이므로 세트 구성 시 손해이며 매대 진열 시 서로 멀리 배치한다.`,
+          `필수재 착시가 입증되었으므로 할인 쿠폰을 발행한다.`,
+          `지지도 임계값을 10배 높여 다시 계산한다.`
+        ],
+        answerIndex: 1,
+        explanation: `Lift < 1은 A를 사면 B를 사지 않는 음의 상관관계(예: 콜라와 사이다)로, 서로 매출을 잠식하는 대체재 가능성이 높아 세트 구성 시 손해이며 진열 시 분리하는 것이 좋습니다.`,
+        source: `01-장바구니 분석 핵심 지표_ 지지도, 신뢰도, 향상도.pptx`
+      },
+      {
+        id: 63, topic: `basket`, type: `mc`,
+        prompt: `실무에서 교차 판매(Cross-selling) 및 묶음 할인(Bundle) 타깃으로 선정할 때 권장되는 향상도(Lift) 기준은?`,
+        options: [
+          `Lift ≤ 0.5`,
+          `Lift = 1.0`,
+          `Lift ≥ 1.2 ~ 1.5 이상`,
+          `Lift < 1.0`
+        ],
+        answerIndex: 2,
+        explanation: `자료의 실무 액션 가이드에서는 Lift > 1 중에서도 특히 Lift ≥ 1.2 ~ 1.5 이상을 강력한 시너지가 있는 교차 판매·묶음 할인 추천 조합으로 권장합니다.`,
+        source: `01-장바구니 분석 핵심 지표_ 지지도, 신뢰도, 향상도.pptx`
+      },
+      {
+        id: 64, topic: `basket`, type: `mc`,
+        prompt: `할인 마트 '채소 → 고기' 연관 규칙 실무 예시에서 도출된 3단계 검증 지표 결과로 올바른 것은?`,
+        contextTable: {
+          headers: [`검증 단계`, `핵심 지표`, `역할`],
+          rows: [
+            [`1단계`, `지지도 (Support)`, `충분한 고객 규모(수요) 확보`],
+            [`2단계`, `신뢰도 (Confidence)`, `교차 판매 타깃 전환 확률`],
+            [`3단계`, `향상도 (Lift)`, `실제 상호 견인 시너지 입증`]
+          ]
+        },
+        options: [
+          `지지도 5%, 신뢰도 80%, 향상도 0.85`,
+          `지지도 23%, 신뢰도 35%, 향상도 1.16`,
+          `지지도 35%, 신뢰도 23%, 향상도 1.00`,
+          `지지도 10%, 신뢰도 50%, 향상도 1.50`
+        ],
+        answerIndex: 1,
+        explanation: `할인 마트 '채소 → 고기' 예시에서는 지지도 23%(수요 규모 확보), 신뢰도 35%(채소 구매자 10명 중 3.5명이 고기 구매), 향상도 1.16(고기 구매 확률 1.16배 상승)으로 3단계를 모두 통과했습니다.`,
+        source: `01-장바구니 분석 핵심 지표_ 지지도, 신뢰도, 향상도.pptx`
+      },
+      {
+        id: 65, topic: `basket`, type: `mc`,
+        prompt: `장바구니 분석을 '매장 진열 최적화'에 활용할 때, 연관성 높은 두 품목을 의도적으로 동선상 멀리 떨어뜨려 배치하는 전략적 이유는?`,
+        options: [
+          `두 상품이 대체재라서 서로 안 보이게 하려고`,
+          `고객이 두 상품을 찾아 이동하는 동선 중에 다른 상품들을 더 많이 보게 만들어 추가 구매를 유도하려고`,
+          `POS 영수증 출력 시간을 단축하기 위해서`,
+          `지지도 수치를 인위적으로 낮추기 위해서`
+        ],
+        answerIndex: 1,
+        explanation: `매장 진열 최적화에서는 연관 품목을 가까이 배치해 교차 구매를 유도하기도 하지만, 필수 연관 품목은 일부러 동선상 멀리 배치해 고객이 이동하면서 다른 상품을 더 많이 보게 만듭니다.`,
+        source: `01-장바구니 분석 핵심 지표_ 지지도, 신뢰도, 향상도.pptx`
+      },
+      {
+        id: 66, topic: `basket`, type: `sa`,
+        prompt: `전체 거래가 1,000건이고, 그중 상품 A와 B를 동시에 구매한 거래가 150건일 때 지지도(Support)를 %로 입력하시오.`,
+        acceptedAnswers: [`15%`, `15`, `0.15`],
+        canonicalAnswer: `15% (0.15)`,
+        explanation: `지지도 = (A, B 동시 구매 거래 수) / (전체 거래 수) = 150 / 1,000 = 0.15(15%)입니다.`,
+        source: `01-장바구니 분석 핵심 지표_ 지지도, 신뢰도, 향상도.pptx`
+      },
+      {
+        id: 67, topic: `basket`, type: `sa`,
+        prompt: `상품 A를 구매한 거래가 400건이고, 이 중 A와 B를 동시에 구매한 거래가 120건일 때 신뢰도(A→B)를 %로 입력하시오.`,
+        acceptedAnswers: [`30%`, `30`, `0.3`, `0.30`],
+        canonicalAnswer: `30% (0.30)`,
+        explanation: `신뢰도(A→B) = (A, B 동시 구매 거래 수) / (A 구매 거래 수) = 120 / 400 = 0.30(30%)입니다.`,
+        source: `01-장바구니 분석 핵심 지표_ 지지도, 신뢰도, 향상도.pptx`
+      },
+      {
+        id: 68, topic: `basket`, type: `sa`,
+        prompt: `신뢰도(A→B)가 60%(0.6)이고, 전체 거래 중 상품 B의 기본 지지도(Support)가 40%(0.4)일 때 향상도(Lift) 수치를 입력하시오.`,
+        acceptedAnswers: [`1.5`, `1.50`, `1.5배`],
+        canonicalAnswer: `1.5`,
+        explanation: `향상도(Lift) = 신뢰도(A→B) / 지지도(B) = 0.6 / 0.4 = 1.5입니다. A 구매 시 B 구매 확률이 기본 대비 1.5배 높아집니다.`,
+        source: `01-장바구니 분석 핵심 지표_ 지지도, 신뢰도, 향상도.pptx`
+      },
+      {
+        id: 69, topic: `basket`, type: `sa`,
+        prompt: `자료에 제시된 수만 개 SKU를 다루는 대형 마트·이커머스 환경에서 유의미한 패턴 포착을 위해 설정하는 최소 지지도(Minimum Support) 실무 기준치 범위를 쓰시오.`,
+        acceptedAnswers: [`0.1%~1%`, `0.1% ~ 1%`, `0.1~1%`, `0.1 ~ 1%`, `0.1% - 1%`, `0.1~1`],
+        canonicalAnswer: `0.1% ~ 1%`,
+        explanation: `수만 SKU가 있는 대형 마트·이커머스는 개별 조합의 비율이 작아 0.1% ~ 1% 수준도 유의미한 최소 지지도로 설정합니다(예: 100만 명 방문 시 1,000건 이상).`,
+        source: `01-장바구니 분석 핵심 지표_ 지지도, 신뢰도, 향상도.pptx`
+      },
+      {
+        id: 70, topic: `basket`, type: `sa`,
+        prompt: `자료에 제시된 소수 품목을 취급하는 카페·베이커리 매장에서 최소 지지도(Minimum Support)로 설정하는 일반적 기준치 범위를 쓰시오.`,
+        acceptedAnswers: [`5%~10%`, `5% ~ 10%`, `5~10%`, `5% ~ 10% 이상`, `5%~10% 이상`, `5~10`],
+        canonicalAnswer: `5% ~ 10% (이상)`,
+        explanation: `품목 수가 적은 카페·베이커리는 조합 밀도가 높으므로 최소 지지도를 5% ~ 10% 이상으로 높게 설정하는 경우가 많습니다.`,
+        source: `01-장바구니 분석 핵심 지표_ 지지도, 신뢰도, 향상도.pptx`
+      },
+      {
+        id: 71, topic: `basket`, type: `sa`,
+        prompt: `콜라와 사이다(또는 코카콜라와 펩시)처럼 한쪽을 구매하면 다른 쪽을 구매할 확률이 감소해 Lift < 1이 나타나는 두 상품 간의 관계를 무엇이라 하는가?`,
+        acceptedAnswers: [`대체재`, `대체재 관계`, `대체 상품`],
+        canonicalAnswer: `대체재 (관계)`,
+        explanation: `서로 매출을 잠식하며 Lift < 1의 음의 상관관계를 보이는 관계는 '대체재' 관계입니다.`,
+        source: `01-장바구니 분석 핵심 지표_ 지지도, 신뢰도, 향상도.pptx`
+      },
+      {
+        id: 72, topic: `basket`, type: `es`,
+        prompt: `장바구니 분석에서 단일 지표만 보지 않고 '1단계 지지도 → 2단계 신뢰도 → 3단계 향상도'의 3단계 파이프라인으로 복합 필터링하는 이유를 각 단계의 핵심 질문과 역할 중심으로 서술하시오.`,
+        rubric: [
+          { label: `지지도: 비즈니스 규모/모수`, keywords: [`지지도`, `규모`, `모수`, `빈도`, `희소`] },
+          { label: `신뢰도: 적중 확률/전환`, keywords: [`신뢰도`, `확률`, `적중`, `교차`] },
+          { label: `향상도: 필수재 제거/진짜 시너지`, keywords: [`향상도`, `시너지`, `우연`, `필수재`, `견인`] }
+        ],
+        modelAnswer: `단일 지표의 맹점을 피하기 위해 3단계로 순차 검증합니다. 1단계 지지도는 희소 거래를 걸러내어 실행할 비즈니스 규모(모수)가 나오는지 확인하고, 2단계 신뢰도는 A 구매 시 B 구매로의 조건부 적중 확률을 가늠하며, 3단계 향상도는 필수재 착시나 단순 우연을 제거해 A가 B 구매를 실제로 견인하는 진성 시너지를 확정합니다.`,
+        source: `01-장바구니 분석 핵심 지표_ 지지도, 신뢰도, 향상도.pptx`
+      },
+      {
+        id: 73, topic: `basket`, type: `es`,
+        prompt: `신뢰도(Confidence)가 가지는 '비대칭성(P(B|A) ≠ P(A|B))'을 기저귀와 맥주 사례를 들어 수식(분모)과 타겟 마케팅 효율 관점에서 설명하시오.`,
+        rubric: [
+          { label: `분모 기준 차이`, keywords: [`분모`, `기준`, `판매량`, `거래 수`] },
+          { label: `기저귀→맥주 높은 신뢰도`, keywords: [`기저귀`, `80`, `높`] },
+          { label: `맥주→기저귀 낮은 효율`, keywords: [`맥주`, `30`, `낮`, `비효율`] }
+        ],
+        modelAnswer: `신뢰도(A→B)는 분모가 선행 상품 A의 총 거래 수이므로 방향에 따라 값이 달라집니다. '기저귀→맥주'는 기저귀 총 거래 수(분모)가 작아 신뢰도가 높게(예: 80%) 나타나 교차 판매 타겟팅이 매우 유효합니다. 반면 '맥주→기저귀'는 맥주 전체 판매량(분모)이 훨씬 커서 신뢰도가 낮아지므로(예: 30%) 맥주 구매자 전체에게 기저귀를 추천하는 것은 비효율적입니다.`,
+        source: `01-장바구니 분석 핵심 지표_ 지지도, 신뢰도, 향상도.pptx`
+      },
+      {
+        id: 74, topic: `basket`, type: `es`,
+        prompt: `신뢰도가 80% 이상으로 매우 높더라도 후행 상품(B)이 '생수'나 '종량제 쓰레기봉투'일 때 왜 주의해야 하는지(필수재의 함정)와, 이를 향상도(Lift)로 어떻게 판별하는지 설명하시오.`,
+        rubric: [
+          { label: `필수재 기본 구매율(지지도) 높음`, keywords: [`필수재`, `생필품`, `모두`, `누구나`, `기본`] },
+          { label: `신뢰도 착시 현상`, keywords: [`착시`, `함정`, `신뢰도`] },
+          { label: `향상도 Lift ≈ 1 판별`, keywords: [`향상도`, `Lift`, `1`, `우연`, `지지도`] }
+        ],
+        modelAnswer: `생수나 종량제 쓰레기봉투는 마트 방문객 대부분이 기본적으로 구매하는 필수재이므로, 앞에 어떤 상품(A)을 두어도 조건부 확률인 신뢰도가 높게 측정되는 '필수재 착시'가 발생합니다. 이때 향상도(신뢰도 ÷ B의 지지도)를 계산해 보면 B의 기본 지지도 자체가 높아 Lift가 1에 가깝게 나오므로, A가 B 구매를 견인한 것이 아니라 단순 우연·인기에 의한 결합임을 걸러낼 수 있습니다.`,
+        source: `01-장바구니 분석 핵심 지표_ 지지도, 신뢰도, 향상도.pptx`
+      },
+      {
+        id: 75, topic: `basket`, type: `es`,
+        prompt: `장바구니 분석의 3대 지표에는 절대적 만능 기준값(Threshold)이 없다고 할 때, '상품 수(SKU)', '업종 특성', '마케팅 목적'에 따라 기준을 어떻게 조정해야 하는지 서술하시오.`,
+        rubric: [
+          { label: `SKU/트랜잭션 규모`, keywords: [`SKU`, `상품 수`, `하향`, `낮게`, `대형`] },
+          { label: `업종별 밀도 차이`, keywords: [`업종`, `카페`, `마트`, `밀도`] },
+          { label: `목적별 우선 지표 차등`, keywords: [`목적`, `매출`, `규모`, `교차`, `추천`, `향상도`, `지지도`] }
+        ],
+        modelAnswer: `첫째, 취급 SKU가 수만 개인 대형 마트는 조합별 빈도가 분산되므로 최소 지지도 기준을 낮게(0.1~1%) 조정하고 소수 품목 카페는 높게(5~10%) 잡습니다. 둘째, 단일 품목 중심 매장은 신뢰도 기준을 높이고 복합 매장은 향상도 검증에 집중합니다. 셋째, 전체 매출 규모 확대가 목적이면 지지도를, 교차 판매 및 추천 알고리즘 구축이 목적이면 향상도(Lift > 1)를 우선으로 기준을 설정합니다.`,
+        source: `01-장바구니 분석 핵심 지표_ 지지도, 신뢰도, 향상도.pptx`
+      },
+
+      // ===================== PART 4: 고객 만족도 조사 (Q76 - Q100) =====================
+      {
+        id: 76, topic: `csat`, type: `mc`,
+        prompt: `농협 커피 1호점이 고객 만족도 조사를 기획하게 된 외부 환경적 배경으로 옳은 것은?`,
+        options: [
+          `기존 4050 단골 고객이 전원 타 지역으로 이주했다.`,
+          `인근에 대형 프랜차이즈 및 저가 커피 브랜드가 다수 입점했다.`,
+          `오전 시간대 원두 공급이 중단되어 영업을 단축했다.`,
+          `온라인 쇼핑몰 주문 이력이 시스템 오류로 삭제되었다.`
+        ],
+        answerIndex: 1,
+        explanation: `지역 내 4050 단골층을 확보해 안정 운영되던 농협 커피 1호점 인근에 최근 대형 프랜차이즈 및 저가 커피 브랜드가 다수 입점하면서 경쟁이 심화되었습니다.`,
+        source: `09주-만족도 조사의 사본.pptx`
+      },
+      {
+        id: 77, topic: `csat`, type: `mc`,
+        prompt: `농협 커피 1호점에서 확인된 구체적인 영업 문제점은 무엇인가?`,
+        options: [
+          `4050세대의 오전 방문이 끊겨 오전 매출이 30% 하락했다.`,
+          `2030 젊은 고객층 방문이 급감하고, 특히 오후 시간대(14시~17시) 매출이 전년 대비 15% 하락했다.`,
+          `주말 저녁 시간대 매장 좌석이 부족해 민원이 발생했다.`,
+          `베스트셀러 음료의 맛과 가격에 대한 불만이 전 연령에서 1위를 차지했다.`
+        ],
+        answerIndex: 1,
+        explanation: `2030 젊은 고객층의 방문이 급감하고 있으며, 특히 오후 시간대(14시~17시) 매출이 전년 대비 15% 하락하는 추세가 확인되었습니다.`,
+        source: `09주-만족도 조사의 사본.pptx`
+      },
+      {
+        id: 78, topic: `csat`, type: `mc`,
+        prompt: `농협 커피 1호점이 설문 데이터를 수집하기 위해 선택한 온·오프라인 병행 채널은?`,
+        options: [
+          `전화 설문 및 우편 엽서 발송`,
+          `매장 테이블 내 아크릴 QR코드 스탠드 비치 및 영수증 하단 QR코드 삽입`,
+          `인근 아파트 단지 방문 대면 인터뷰`,
+          `라디오 광고를 통한 홈페이지 접속 유도`
+        ],
+        answerIndex: 1,
+        explanation: `매장 테이블 내 아크릴 QR코드 스탠드 비치와 영수증 하단 QR코드 삽입을 통해 구글 폼 설문으로 연결하는 온·오프라인 병행 수집 채널을 운영했습니다.`,
+        source: `09주-만족도 조사의 사본.pptx`
+      },
+      {
+        id: 79, topic: `csat`, type: `mc`,
+        prompt: `설문 조사 참여 응답률을 극대화하기 위해 고객에게 즉각 제공한 참여 혜택은?`,
+        options: [
+          `고흥 유자 파운드케이크 무료 증정`,
+          `설문 완료 화면 제시 시 아메리카노 무료 사이즈업`,
+          `전 메뉴 50% 할인 쿠폰 10매`,
+          `현금 5,000원 캐시백`
+        ],
+        answerIndex: 1,
+        explanation: `설문 완료 화면을 제시하면 '아메리카노 무료 사이즈업'을 즉각 제공하여 고객 참여 동기와 응답률을 극대화했습니다.`,
+        source: `09주-만족도 조사의 사본.pptx`
+      },
+      {
+        id: 80, topic: `csat`, type: `mc`,
+        prompt: `구글 폼 주요 설문 문항 중 '1~5점 만족도 척도'로 측정한 4가지 평가 영역에 해당하지 않는 것은?`,
+        options: [
+          `시설 (매장 좌석 편안함 및 기기 충전 편의성)`,
+          `메뉴 다양성 (트렌드를 반영한 신메뉴 및 디저트)`,
+          `서비스 (주문 후 음료가 제공되는 속도)`,
+          `직원 유니폼 디자인 및 인테리어 색상 조화`
+        ],
+        answerIndex: 3,
+        explanation: `1~5점 만족도 평가 문항은 ① 시설(좌석·충전), ② 메뉴 다양성(신메뉴·디저트), ③ 서비스(음료 제공 속도), ④ 품질(기존 베스트셀러 맛과 가격)의 4가지였습니다.`,
+        source: `09주-만족도 조사의 사본.pptx`
+      },
+      {
+        id: 81, topic: `csat`, type: `mc`,
+        prompt: `수집된 설문 데이터를 분석하기 위해 구글 스프레드시트에서 활용한 핵심 분석 방법은?`,
+        options: [
+          `카이제곱 동질성 검정`,
+          `피벗 테이블 교차 분석 (연령대 × 방문 시간대)`,
+          `시계열 ARIMA 매출 예측`,
+          `유클리드 거리 기반 군집 분석`
+        ],
+        answerIndex: 1,
+        explanation: `구글 스프레드시트의 '피벗 테이블 교차 분석(연령대 × 방문 시간대)'을 통해 연령대와 시간대별 만족도 및 불만족 요인을 도출했습니다.`,
+        source: `09주-만족도 조사의 사본.pptx`
+      },
+      {
+        id: 82, topic: `csat`, type: `mc`,
+        prompt: `데이터 분석 결과, 4050세대(주로 오전 방문)의 만족도와 1순위 개선 요구사항으로 옳은 것은?`,
+        options: [
+          `만족도 평균 2.1점 / 콘센트 등 시설 확충`,
+          `만족도 평균 4.5점 이상 / 출근 및 오전 시간대 '신속한 음료 제공'`,
+          `만족도 평균 1.5점 / 트렌디한 디저트 신메뉴 출시`,
+          `만족도 평균 3.0점 / 저녁 시간대 해피아워 할인`
+        ],
+        answerIndex: 1,
+        explanation: `4050세대는 커피의 맛·가격·서비스에 평균 4.5점 이상의 높은 만족도를 보였으며, 개선점 1순위로 출근 및 오전 시간대의 '신속한 음료 제공'을 꼽았습니다.`,
+        source: `09주-만족도 조사의 사본.pptx`
+      },
+      {
+        id: 83, topic: `csat`, type: `mc`,
+        prompt: `2030세대(주로 오후 방문)의 데이터 분석 결과에서 심각한 불만족을 보인 두 항목과 점수로 옳은 것은?`,
+        options: [
+          `맛과 가격(1.5점), 제공 속도(2.1점)`,
+          `매장 시설(1.5점), 메뉴 다양성(2.1점)`,
+          `매장 시설(2.1점), 제공 속도(1.5점)`,
+          `메뉴 다양성(1.5점), 맛과 가격(2.1점)`
+        ],
+        answerIndex: 1,
+        explanation: `2030세대는 매장 시설(1.5점)과 메뉴 다양성(2.1점)에서 심각한 불만을 나타냈으며, 콘센트 확충과 트렌디한 신메뉴 출시를 절실히 요구했습니다.`,
+        source: `09주-만족도 조사의 사본.pptx`
+      },
+      {
+        id: 84, topic: `csat`, type: `mc`,
+        prompt: `2030세대가 매장 시설(1.5점) 개선을 강하게 요구한 주된 방문 행태상의 이유는 무엇인가?`,
+        options: [
+          `단체 회식 및 가족 모임 방문객이 많아서`,
+          `카공족(카페에서 공부하는 사람) 및 1인 방문객이 많아 콘센트 등 편의 시설이 필요해서`,
+          `테이크아웃만 이용하고 매장에 앉지 않아서`,
+          `어린이 동반 고객용 놀이방이 필요해서`
+        ],
+        answerIndex: 1,
+        explanation: `2030세대는 카공족 및 1인 방문객 비중이 높아 기기 충전을 위한 콘센트와 1인 좌석 등 편의 시설 확충을 가장 절실히 요구했습니다.`,
+        source: `09주-만족도 조사의 사본.pptx`
+      },
+      {
+        id: 85, topic: `csat`, type: `mc`,
+        prompt: `설문 분석을 통해 도출된 농협 커피 1호점의 핵심 인사이트로 가장 정확한 것은?`,
+        options: [
+          `커피 품질(맛/가격) 경쟁력이 낮아 원두를 전면 교체해야 한다.`,
+          `품질(맛/가격) 경쟁력은 충분하나 공간 경험(시설)과 메뉴 트렌드에서 2030 니즈를 충족시키지 못해 오후 고객 이탈이 발생했다.`,
+          `4050 고객층이 이탈하고 있으므로 오전 영업을 중단해야 한다.`,
+          `오프라인 매장을 철수하고 배달 전문점으로 전환해야 한다.`
+        ],
+        answerIndex: 1,
+        explanation: `농협 커피는 품질(맛/가격) 면에서는 충분한 경쟁력을 갖추고 있으나, 공간 경험(시설)과 메뉴 트렌드에서 2030세대의 니즈를 충족하지 못해 오후 시간대 이탈이 발생했습니다.`,
+        source: `09주-만족도 조사의 사본.pptx`
+      },
+      {
+        id: 86, topic: `csat`, type: `mc`,
+        prompt: `기존 4050 단골 고객의 만족도를 유지하면서 2030세대를 다시 매장으로 이끌기 위해 수립한 전략 방향은?`,
+        options: [
+          `원트랙(One-track) 저가 공세 전략`,
+          `투트랙(Two-track) 전략`,
+          `블루오션 철수 전략`,
+          `단일 메뉴 집중화 전략`
+        ],
+        answerIndex: 1,
+        explanation: `4050세대의 오전 만족 유지(속도 개선)와 2030세대의 오후 재유입(시설·신메뉴·프로모션)을 동시에 추진하는 '투트랙(Two-track) 전략'이 제시되었습니다.`,
+        source: `09주-만족도 조사의 사본.pptx`
+      },
+      {
+        id: 87, topic: `csat`, type: `mc`,
+        prompt: `세부 액션 플랜 중 '① 시설 부문'에서 2030 카공족·1인 방문객 유치를 위해 계획한 내용으로 옳지 않은 것은?`,
+        options: [
+          `창가 쪽 잉여 공간을 활용해 콘센트와 무선 충전기가 구비된 1인용 바(Bar) 테이블 최소 4~6석 신설`,
+          `와이파이 안내판 가시성 개선`,
+          `매장 내 잔잔한 배경음악(BGM)으로 분위기 쇄신`,
+          `4인 이상 단체 전용 대형 소파만 매장 전체에 배치`
+        ],
+        answerIndex: 3,
+        explanation: `시설 부문 액션 플랜은 1인 방문객과 카공족을 위한 창가 1인용 바 테이블(최소 4~6석, 콘센트·무선충전기 구비), 와이파이 안내판 가시성 개선, 잔잔한 BGM 적용입니다.`,
+        source: `09주-만족도 조사의 사본.pptx`
+      },
+      {
+        id: 88, topic: `csat`, type: `mc`,
+        prompt: `농협의 정체성을 담아 젊은 층의 호응을 유도하기 위해 제안된 '우리 농산물 베이스 신메뉴' 아이디어 조합으로 옳은 것은?`,
+        options: [
+          `콜롬비아 아메리카노, 벨기에 와플, 프랑스 크루아상`,
+          `나주 배 스무디, 이천 쌀 젤라또 라떼, 고흥 유자 파운드케이크`,
+          `제주 흑돼지 샌드위치, 부산 어묵 라떼, 안동 찜닭 브런치`,
+          `하와이안 코나 라떼, 말차 티라미수, 버블티`
+        ],
+        answerIndex: 1,
+        explanation: `메뉴 부문 액션 플랜에서는 농협의 정체성과 트렌디함을 결합한 '우리 농산물 베이스 신메뉴' 예시로 나주 배 스무디, 이천 쌀 젤라또 라떼, 고흥 유자 파운드케이크를 제안했습니다.`,
+        source: `09주-만족도 조사의 사본.pptx`
+      },
+      {
+        id: 89, topic: `csat`, type: `mc`,
+        prompt: `오후 시간대(14시~17시) 매출 방어를 위해 2030세대를 겨냥해 기획한 프로모션 방식은?`,
+        options: [
+          `오후 방문 고객에게 아메리카노 무료 리필`,
+          `신메뉴와 디저트 세트 구매 시 할인 혜택을 제공하는 '농협 커피 해피아워'`,
+          `테이크아웃 전용 500원 즉시 할인`,
+          `4050 고객 동반 시 전 메뉴 무료`
+        ],
+        answerIndex: 1,
+        explanation: `14시~17시 오후 매출 방어를 위해 2030세대를 겨냥해 신메뉴와 디저트 세트 구매 시 할인을 제공하는 '농협 커피 해피아워' 프로모션을 도입합니다.`,
+        source: `09주-만족도 조사의 사본.pptx`
+      },
+      {
+        id: 90, topic: `csat`, type: `mc`,
+        prompt: `오전 피크타임(08시~11시) 4050 출근길 고객의 대기 시간을 단축하기 위한 운영 대책은?`,
+        options: [
+          `무인 키오스크를 철거하고 수기 주문으로 전환`,
+          `오전 피크타임 전담 파트타이머를 집중 배치하여 음료 제공 속도 개선`,
+          `오전 시간대 디저트 및 신메뉴 판매를 전면 금지`,
+          `오전 영업 시작 시각을 11시로 늦춤`
+        ],
+        answerIndex: 1,
+        explanation: `08시~11시 오전 대기 단축을 위해 4050 출근길 고객 대상으로 오전 피크타임 전담 파트타이머를 집중 배치하여 음료 제공 속도를 개선합니다.`,
+        source: `09주-만족도 조사의 사본.pptx`
+      },
+      {
+        id: 91, topic: `csat`, type: `sa`,
+        prompt: `농협 커피 1호점에서 2030 방문 급감과 함께 전년 대비 매출이 15% 하락한 오후 취약 시간대를 쓰시오. (예: 00시~00시)`,
+        acceptedAnswers: [`14시~17시`, `14시 ~ 17시`, `14~17시`, `오후 2시~5시`, `오후 2시 ~ 5시`],
+        canonicalAnswer: `14시~17시`,
+        explanation: `현황 분석 결과 오후 시간대(14시~17시) 매출이 전년 대비 15% 하락하는 추세가 확인되었습니다.`,
+        source: `09주-만족도 조사의 사본.pptx`
+      },
+      {
+        id: 92, topic: `csat`, type: `sa`,
+        prompt: `2030세대 설문 결과에서 평균 1.5점으로 가장 심각한 불만이 나타난 평가 항목 명칭을 쓰시오.`,
+        acceptedAnswers: [`매장 시설`, `시설`, `좌석 및 충전 편의성`],
+        canonicalAnswer: `매장 시설 (시설)`,
+        explanation: `2030세대는 매장 시설(1.5점)과 메뉴 다양성(2.1점)에서 심각한 불만을 보였으며, 특히 매장 시설 점수가 1.5점으로 가장 낮았습니다.`,
+        source: `09주-만족도 조사의 사본.pptx`
+      },
+      {
+        id: 93, topic: `csat`, type: `sa`,
+        prompt: `4050 단골 고객 유지와 2030 고객 재유입을 동시에 추진하기 위해 수립한 전략의 명칭을 쓰시오.`,
+        acceptedAnswers: [`투트랙 전략`, `투트랙`, `Two-track 전략`, `Two-track`, `투트랙(Two-track) 전략`],
+        canonicalAnswer: `투트랙(Two-track) 전략`,
+        explanation: `두 타겟 세대의 상이한 니즈를 동시에 공략하기 위해 '투트랙(Two-track) 전략'을 채택했습니다.`,
+        source: `09주-만족도 조사의 사본.pptx`
+      },
+      {
+        id: 94, topic: `csat`, type: `sa`,
+        prompt: `카페에서 공부하는 사람을 뜻하는 말로, 농협 커피 1호점이 1인용 바 테이블과 콘센트를 확충해 유치하고자 하는 2030 주요 고객층 키워드는?`,
+        acceptedAnswers: [`카공족`],
+        canonicalAnswer: `카공족`,
+        explanation: `2030세대 중 카공족(카페에서 공부하는 사람)과 1인 방문객이 많아 콘센트·무선충전기·1인 바 테이블 확충을 계획했습니다.`,
+        source: `09주-만족도 조사의 사본.pptx`
+      },
+      {
+        id: 95, topic: `csat`, type: `sa`,
+        prompt: `2030세대를 겨냥해 오후 14시~17시에 신메뉴+디저트 세트 할인 혜택을 제공하는 프로모션의 공식 명칭을 쓰시오.`,
+        acceptedAnswers: [`농협 커피 해피아워`, `농협커피 해피아워`, `해피아워`],
+        canonicalAnswer: `농협 커피 해피아워`,
+        explanation: `오후 매출 방어(14시~17시) 프로모션 명칭은 '농협 커피 해피아워'입니다.`,
+        source: `09주-만족도 조사의 사본.pptx`
+      },
+      {
+        id: 96, topic: `csat`, type: `sa`,
+        prompt: `연령대와 주 방문 시간대별 만족도를 입체적으로 파악하기 위해 구글 스프레드시트에서 활용한 분석 기법 명칭을 쓰시오.`,
+        acceptedAnswers: [`피벗 테이블 교차 분석`, `피벗 테이블`, `피벗테이블 교차분석`, `피벗테이블`, `교차 분석`],
+        canonicalAnswer: `피벗 테이블 교차 분석`,
+        explanation: `구글 스프레드시트의 '피벗 테이블 교차 분석(연령대 × 방문 시간대)'을 통해 세대별·시간대별 차이를 도출했습니다.`,
+        source: `09주-만족도 조사의 사본.pptx`
+      },
+      {
+        id: 97, topic: `csat`, type: `es`,
+        prompt: `농협 커피 1호점이 설문 조사를 기획할 때 참여 접근성과 응답률을 극대화하기 위해 설계한 '수집 채널'과 '참여 혜택'을 구체적으로 서술하시오.`,
+        rubric: [
+          { label: `테이블 아크릴 QR 스탠드`, keywords: [`테이블`, `아크릴`, `QR`] },
+          { label: `영수증 하단 QR코드`, keywords: [`영수증`, `온·오프라인`, `온오프라인`] },
+          { label: `아메리카노 무료 사이즈업 혜택`, keywords: [`아메리카노`, `사이즈업`, `무료`, `완료`] }
+        ],
+        modelAnswer: `수집 채널로는 매장 테이블 내 아크릴 QR코드 스탠드를 비치하고 영수증 하단에도 QR코드를 삽입해 온·오프라인에서 쉽게 구글 폼 설문에 접속할 수 있게 했습니다. 또한 설문 완료 화면 제시 시 '아메리카노 무료 사이즈업' 혜택을 즉각 제공하여 응답률을 극대화했습니다.`,
+        source: `09주-만족도 조사의 사본.pptx`
+      },
+      {
+        id: 98, topic: `csat`, type: `es`,
+        prompt: `피벗 테이블 교차 분석(연령대 × 방문 시간대) 결과 드러난 4050세대와 2030세대의 주 방문 시간대, 만족도 수준, 핵심 불만/개선 요구를 비교하여 설명하시오.`,
+        rubric: [
+          { label: `4050: 오전 방문·4.5점 이상·제공 속도`, keywords: [`4050`, `오전`, `4.5`, `속도`, `신속`] },
+          { label: `2030: 오후 방문·시설 1.5·메뉴 2.1`, keywords: [`2030`, `오후`, `1.5`, `2.1`, `시설`, `메뉴`] },
+          { label: `콘센트·트렌디한 신메뉴 요구`, keywords: [`콘센트`, `신메뉴`, `카공족`, `충전`] }
+        ],
+        modelAnswer: `4050세대는 주로 오전에 방문하며 맛·가격·서비스 만족도가 평균 4.5점 이상으로 매우 높고 출근길 '신속한 음료 제공'을 1순위 개선점으로 꼽았습니다. 반면 2030세대는 주로 오후에 방문하며 매장 시설(1.5점)과 메뉴 다양성(2.1점)에 큰 불만을 보였고, 카공족·1인 방문객 특성상 콘센트 등 편의 시설 확충과 트렌디한 신메뉴 출시를 절실히 요구했습니다.`,
+        source: `09주-만족도 조사의 사본.pptx`
+      },
+      {
+        id: 99, topic: `csat`, type: `es`,
+        prompt: `농협 커피 1호점의 '투트랙(Two-track)' 세부 액션 플랜을 ① 시설, ② 메뉴, ③ 운영 및 프로모션 세 부문으로 나누어 핵심 실행 과제를 서술하시오.`,
+        rubric: [
+          { label: `시설: 1인 바테이블·콘센트·BGM`, keywords: [`바`, `콘센트`, `충전`, `와이파이`, `BGM`, `4~6`] },
+          { label: `메뉴: 우리 농산물 신메뉴`, keywords: [`농산물`, `배`, `쌀`, `유자`, `신메뉴`] },
+          { label: `운영: 오후 해피아워·오전 파트타이머`, keywords: [`해피아워`, `파트타이머`, `오전`, `오후`, `할인`] }
+        ],
+        modelAnswer: `① 시설 부문에서는 창가 잉여 공간에 콘센트·무선 충전기를 갖춘 1인용 바 테이블(4~6석)을 신설하고 와이파이 안내와 잔잔한 BGM을 개선합니다. ② 메뉴 부문에서는 나주 배 스무디, 이천 쌀 젤라또 라떼 등 '우리 농산물 베이스 신메뉴'를 출시합니다. ③ 운영·프로모션에서는 오후(14~17시)에 2030 대상 '농협 커피 해피아워' 세트 할인을 도입하고, 오전(08~11시)에는 전담 파트타이머를 집중 배치해 제공 속도를 높입니다.`,
+        source: `09주-만족도 조사의 사본.pptx`
+      },
+      {
+        id: 100, topic: `csat`, type: `es`,
+        prompt: `[종합 응용] 농협 커피 1호점이 '우리 농산물 신메뉴 + 디저트 세트(해피아워)'를 실제로 도입한 후 효과를 데이터로 검증할 때, 'AB 테스트'와 '장바구니 분석(지지도·신뢰도·향상도)'을 어떻게 활용할 수 있는지 서술하시오.`,
+        rubric: [
+          { label: `AB 테스트 활용 (전환율·유의성 비교)`, keywords: [`AB`, `대조군`, `실험군`, `전환율`, `유의`] },
+          { label: `장바구니 분석 (지지도·신뢰도·향상도)`, keywords: [`장바구니`, `지지도`, `신뢰도`, `향상도`, `Lift`] },
+          { label: `세트 시너지 및 매출 검증`, keywords: [`세트`, `시너지`, `동시`, `매출`, `해피아워`] }
+        ],
+        modelAnswer: `AB 테스트를 통해 해피아워 프로모션 문구·할인율 또는 메뉴판 UI(A안 vs B안)를 무작위/통제 실험으로 비교해 구매 전환율 상승폭과 통계적 유의성(p-value < 0.05)을 검증할 수 있습니다. 또한 POS 결제 데이터로 장바구니 분석을 수행해 '신메뉴 → 디저트' 조합의 지지도(충분한 판매 규모), 신뢰도(세트 동반 구매율), 향상도(Lift > 1 진성 시너지)를 확인하면 최적의 번들 구성을 과학적으로 확정할 수 있습니다.`,
+        source: `노트북 4개 출처 종합 응용`
+      }
+    ];
+
+    // =========================================================================
+    // 2. Application State & Persistence (notebookAppApi)
+    // =========================================================================
+    const DEFAULT_STATE = {
+      mode: `study`,          // 'study' | 'exam' | 'wrong' | 'bookmark'
+      viewLayout: `single`,   // 'single' | 'list'
+      topicFilter: `all`,
+      typeFilter: `all`,
+      statusFilter: `all`,
+      searchQuery: ``,
+      currentId: 1,
+      listPage: 1,
+      examSubmitted: false,
+      // Per-question records keyed by question id string:
+      // { answer: number|string|null, graded: boolean, status: 'correct'|'wrong'|'partial'|null, rubricHits: boolean[], userOverride: boolean }
+      records: {},
+      bookmarks: {}
+    };
+
+    let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    let saveTimer = null;
+
+    function cloneStateForPersist() {
+      return JSON.parse(JSON.stringify(appState));
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(cloneStateForPersist());
+        } catch (err) {
+          // Graceful fallback if sandbox host rejects transient calls
+        }
+      }
+    }
+
+    function schedulePersist() {
+      if (saveTimer) clearTimeout(saveTimer);
+      saveTimer = setTimeout(function() {
+        persistState();
+      }, 150);
+    }
+
+    // =========================================================================
+    // 3. Auto-Grading Engine (MC, SA, Essay Rubric)
+    // =========================================================================
+    function normalizeText(str) {
+      if (typeof str !== `string`) return ``;
+      return str.trim().toLowerCase().replace(/\s+/g, ``);
+    }
+
+    function gradeQuestionRecord(q, rawAnswer) {
+      if (q.type === `mc`) {
+        const isCorrect = Number(rawAnswer) === q.answerIndex;
+        return {
+          answer: Number(rawAnswer),
+          graded: true,
+          status: isCorrect ? `correct` : `wrong`,
+          rubricHits: []
+        };
+      }
+
+      if (q.type === `sa`) {
+        const userNorm = normalizeText(String(rawAnswer || ``));
+        const matched = q.acceptedAnswers.some(function(ans) {
+          return normalizeText(ans) === userNorm;
+        });
+        return {
+          answer: String(rawAnswer || ``).trim(),
+          graded: true,
+          status: matched ? `correct` : `wrong`,
+          rubricHits: []
+        };
+      }
+
+      if (q.type === `es`) {
+        const text = String(rawAnswer || ``).trim();
+        const lower = text.toLowerCase();
+        const hits = q.rubric.map(function(item) {
+          return item.keywords.some(function(kw) {
+            return lower.indexOf(kw.toLowerCase()) !== -1;
+          });
+        });
+        const hitCount = hits.filter(Boolean).length;
+        const total = q.rubric.length;
+        let status = `wrong`;
+        if (hitCount === total && text.length >= 15) {
+          status = `correct`;
+        } else if (hitCount >= Math.max(1, Math.ceil(total / 2)) && text.length >= 12) {
+          status = `partial`;
+        }
+        return {
+          answer: text,
+          graded: true,
+          status: status,
+          rubricHits: hits,
+          userOverride: false
+        };
+      }
+      return { answer: rawAnswer, graded: false, status: null, rubricHits: [] };
+    }
+
+    function isWrongStatus(rec) {
+      if (!rec || !rec.graded) return false;
+      return rec.status === `wrong` || rec.status === `partial`;
+    }
+
+    // =========================================================================
+    // 4. Filtering & Selectors
+    // =========================================================================
+    function getFilteredQuestions() {
+      const qSearch = appState.searchQuery.trim().toLowerCase();
+      return QUESTIONS.filter(function(q) {
+        const rec = appState.records[String(q.id)];
+        if (appState.mode === `wrong` && !isWrongStatus(rec)) return false;
+        if (appState.mode === `bookmark` && !appState.bookmarks[String(q.id)]) return false;
+
+        if (appState.topicFilter !== `all` && q.topic !== appState.topicFilter) return false;
+        if (appState.typeFilter !== `all` && q.type !== appState.typeFilter) return false;
+
+        if (appState.statusFilter === `ungraded` && rec && rec.graded) return false;
+        if (appState.statusFilter === `correct` && (!rec || rec.status !== `correct`)) return false;
+        if (appState.statusFilter === `wrong` && !isWrongStatus(rec)) return false;
+
+        if (qSearch) {
+          const hay = (q.prompt + ` ` + (q.explanation || ``) + ` ` + TOPICS[q.topic]).toLowerCase();
+          if (hay.indexOf(qSearch) === -1) return false;
+        }
+        return true;
+      });
+    }
+
+    function ensureValidCurrentId(filtered) {
+      if (filtered.length === 0) return;
+      const found = filtered.some(function(q) { return q.id === appState.currentId; });
+      if (!found) {
+        appState.currentId = filtered[0].id;
+      }
+    }
+
+    // =========================================================================
+    // 5. Render Functions
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    function renderKpisAndAnalytics() {
+      let gradedCount = 0;
+      let correctCount = 0;
+      let wrongCount = 0;
+      let examAnsweredCount = 0;
+      let bookmarkCount = 0;
+
+      const topicStats = {
+        ab: { total: 0, correct: 0, wrong: 0 },
+        rfm: { total: 0, correct: 0, wrong: 0 },
+        basket: { total: 0, correct: 0, wrong: 0 },
+        csat: { total: 0, correct: 0, wrong: 0 }
+      };
+      const typeStats = {
+        mc: { total: 0, correct: 0, wrong: 0 },
+        sa: { total: 0, correct: 0, wrong: 0 },
+        es: { total: 0, correct: 0, wrong: 0 }
+      };
+
+      QUESTIONS.forEach(function(q) {
+        const key = String(q.id);
+        const rec = appState.records[key];
+        topicStats[q.topic].total += 1;
+        typeStats[q.type].total += 1;
+
+        if (appState.bookmarks[key]) bookmarkCount += 1;
+
+        if (rec) {
+          const hasAns = rec.answer !== null && rec.answer !== undefined && String(rec.answer).trim() !== ``;
+          if (hasAns) examAnsweredCount += 1;
+          if (rec.graded) {
+            gradedCount += 1;
+            if (rec.status === `correct`) {
+              correctCount += 1;
+              topicStats[q.topic].correct += 1;
+            } else {
+              wrongCount += 1;
+              topicStats[q.topic].wrong += 1;
+              typeStats[q.type].wrong += 1;
+            }
+            if (rec.status === `correct`) {
+              typeStats[q.type].correct += 1;
+            }
+          }
+        }
+      });
+
+      const pct = Math.round((gradedCount / QUESTIONS.length) * 100);
+      const acc = gradedCount > 0 ? Math.round((correctCount / gradedCount) * 100) + `%` : `-`;
+
+      const elPct = document.getElementById(`kpi-progress-pct`);
+      const elSolved = document.getElementById(`kpi-solved-count`);
+      const elBar = document.getElementById(`kpi-progress-bar`);
+      const elAcc = document.getElementById(`kpi-accuracy`);
+      const elAccSub = document.getElementById(`kpi-accuracy-sub`);
+      const elWrong = document.getElementById(`kpi-wrong-count`);
+      const elBm = document.getElementById(`kpi-bookmark-count`);
+      const elExamCnt = document.getElementById(`cnt-exam-answered`);
+      const elWrongTab = document.getElementById(`cnt-wrong-tab`);
+      const elBmTab = document.getElementById(`cnt-bookmark-tab`);
+
+      if (elPct) elPct.textContent = pct + `%`;
+      if (elSolved) elSolved.textContent = gradedCount + ` / 100`;
+      if (elBar) elBar.style.width = pct + `%`;
+      if (elAcc) elAcc.textContent = acc;
+      if (elAccSub) elAccSub.textContent = `채점 ${gradedCount}문항 중 ${correctCount}문항 정답`;
+      if (elWrong) elWrong.textContent = String(wrongCount);
+      if (elBm) elBm.textContent = String(bookmarkCount);
+      if (elExamCnt) elExamCnt.textContent = String(examAnsweredCount);
+      if (elWrongTab) elWrongTab.textContent = String(wrongCount);
+      if (elBmTab) elBmTab.textContent = String(bookmarkCount);
+
+      // Topic Bars
+      const topicBarsEl = document.getElementById(`topic-bars`);
+      if (topicBarsEl) {
+        topicBarsEl.innerHTML = Object.keys(TOPICS).map(function(tKey) {
+          const st = topicStats[tKey];
+          const cPct = Math.round((st.correct / st.total) * 100);
+          const wPct = Math.round((st.wrong / st.total) * 100);
+          return `
+            <div class="topic-bar-item">
+              <div class="topic-bar-head">
+                <span class="topic-bar-name">${TOPICS[tKey]}</span>
+                <span class="topic-bar-stat">${st.correct}/${st.total} 정답 (${cPct}%)</span>
+              </div>
+              <div class="topic-bar-track" aria-hidden="true">
+                <div class="topic-bar-correct" style="width: ${cPct}%;"></div>
+                <div class="topic-bar-wrong" style="width: ${wPct}%;"></div>
+              </div>
+            </div>
+          `;
+        }).join(``);
+      }
+
+      // Type Bars
+      const typeBarsEl = document.getElementById(`type-bars`);
+      if (typeBarsEl) {
+        typeBarsEl.innerHTML = Object.keys(TYPE_LABELS).map(function(typeKey) {
+          const st = typeStats[typeKey];
+          const done = st.correct + st.wrong;
+          const accPct = done > 0 ? Math.round((st.correct / done) * 100) : 0;
+          const wPct = done > 0 ? Math.round((st.wrong / done) * 100) : 0;
+          return `
+            <div class="topic-bar-item">
+              <div class="topic-bar-head">
+                <span class="topic-bar-name">${TYPE_LABELS[typeKey]} (${st.total})</span>
+                <span class="topic-bar-stat">${done > 0 ? st.correct + `/` + done + ` (` + accPct + `%)` : `미채점`}</span>
+              </div>
+              <div class="topic-bar-track" aria-hidden="true">
+                <div class="topic-bar-correct" style="width: ${accPct}%;"></div>
+                <div class="topic-bar-wrong" style="width: ${wPct}%;"></div>
+              </div>
+            </div>
+          `;
+        }).join(``);
+      }
+    }
+
+    function renderControlsState() {
+      const modes = [`study`, `exam`, `wrong`, `bookmark`];
+      modes.forEach(function(m) {
+        const btn = document.getElementById(`mode-` + m);
+        if (btn) btn.setAttribute(`aria-pressed`, appState.mode === m ? `true` : `false`);
+      });
+
+      document.querySelectorAll(`[data-topic]`).forEach(function(btn) {
+        btn.setAttribute(`aria-pressed`, btn.dataset.topic === appState.topicFilter ? `true` : `false`);
+      });
+      document.querySelectorAll(`[data-qtype]`).forEach(function(btn) {
+        btn.setAttribute(`aria-pressed`, btn.dataset.qtype === appState.typeFilter ? `true` : `false`);
+      });
+      document.querySelectorAll(`[data-status]`).forEach(function(btn) {
+        btn.setAttribute(`aria-pressed`, btn.dataset.status === appState.statusFilter ? `true` : `false`);
+      });
+
+      const viewToggleBtn = document.getElementById(`btn-view-toggle`);
+      if (viewToggleBtn) {
+        viewToggleBtn.textContent = appState.viewLayout === `single` ? `목록 전체 보기` : `한 문제씩 집중 보기`;
+      }
+
+      const workspace = document.getElementById(`workspace-grid`);
+      const sidePanel = document.getElementById(`side-panel`);
+      if (workspace && sidePanel) {
+        if (appState.viewLayout === `list`) {
+          workspace.classList.add(`list-mode`);
+          sidePanel.style.display = `none`;
+        } else {
+          workspace.classList.remove(`list-mode`);
+          sidePanel.style.display = `grid`;
+        }
+      }
+
+      const examBanner = document.getElementById(`exam-banner`);
+      const examText = document.getElementById(`exam-banner-text`);
+      const submitExamBtn = document.getElementById(`btn-submit-exam`);
+      if (examBanner && examText && submitExamBtn) {
+        if (appState.mode === `exam`) {
+          examBanner.style.display = `flex`;
+          if (appState.examSubmitted) {
+            examText.textContent = `모의고사 채점이 완료되었어요! 아래에서 문항별 해설을 확인하거나 오답 복습 모드로 이동해 보세요.`;
+            submitExamBtn.textContent = `모의고사 다시 채점하기`;
+          } else {
+            examText.textContent = `실전 모의고사 모드: 답안을 선택·입력한 뒤 일괄 채점 버튼을 눌러 결과를 확인하세요.`;
+            submitExamBtn.textContent = `답안 일괄 채점하기`;
+          }
+        } else {
+          examBanner.style.display = `none`;
+        }
+      }
+    }
+
+    function renderNavigator(filtered) {
+      const navGrid = document.getElementById(`nav-grid`);
+      const navCount = document.getElementById(`nav-filtered-count`);
+      if (navCount) navCount.textContent = filtered.length + `문항`;
+      if (!navGrid) return;
+
+      navGrid.innerHTML = filtered.map(function(q) {
+        const key = String(q.id);
+        const rec = appState.records[key];
+        const classes = [`nav-pill`];
+        if (q.id === appState.currentId) classes.push(`current`);
+        if (rec && rec.graded) {
+          if (rec.status === `correct`) classes.push(`st-correct`);
+          else if (rec.status === `partial`) classes.push(`st-partial`);
+          else classes.push(`st-wrong`);
+        } else if (rec && rec.answer !== null && rec.answer !== undefined && String(rec.answer).trim() !== ``) {
+          classes.push(`st-answered`);
+        }
+        return `<button type="button" class="${classes.join(` `)}" onclick="jumpToQuestion(${q.id})" aria-label="문항 ${q.id}번으로 이동">${q.id}</button>`;
+      }).join(``);
+    }
+
+    function buildQuestionContextHtml(q) {
+      let html = ``;
+      if (q.contextTable) {
+        const ths = q.contextTable.headers.map(function(h) { return `<th>${escapeHtml(h)}</th>`; }).join(``);
+        const trs = q.contextTable.rows.map(function(row) {
+          return `<tr>` + row.map(function(cell) { return `<td>${escapeHtml(cell)}</td>`; }).join(``) + `</tr>`;
+        }).join(``);
+        html += `<div class="q-context-box"><table class="q-context-table"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table></div>`;
+      }
+      if (q.contextCode) {
+        html += `<div class="q-context-box"><strong>참고 수식</strong><pre>${escapeHtml(q.contextCode)}</pre></div>`;
+      }
+      return html;
+    }
+
+    function buildQuestionCardHtml(q, filteredIndex, totalFiltered) {
+      const key = String(q.id);
+      const rec = appState.records[key] || { answer: null, graded: false, status: null, rubricHits: [] };
+      const isBookmarked = Boolean(appState.bookmarks[key]);
+      const showExplanation = rec.graded && (appState.mode !== `exam` || appState.examSubmitted);
+
+      // Type badge class
+      const typeBadgeClass = q.type === `mc` ? `badge-type-mc` : (q.type === `sa` ? `badge-type-sa` : `badge-type-es`);
+
+      // Status badge
+      let statusBadgeHtml = ``;
+      if (showExplanation) {
+        if (rec.status === `correct`) statusBadgeHtml = `<span class="badge badge-status-correct">정답</span>`;
+        else if (rec.status === `partial`) statusBadgeHtml = `<span class="badge badge-status-partial">부분 충족</span>`;
+        else statusBadgeHtml = `<span class="badge badge-status-wrong">오답</span>`;
+      }
+
+      // Input UI
+      let inputHtml = ``;
+      const circled = [`①`, `②`, `③`, `④`];
+      if (q.type === `mc`) {
+        inputHtml = `<div class="options-list" role="radiogroup" aria-label="객관식 보기">` +
+          q.options.map(function(opt, idx) {
+            const cls = [`option-btn`];
+            const isSelected = rec.answer !== null && Number(rec.answer) === idx;
+            if (showExplanation) {
+              if (idx === q.answerIndex) cls.push(`correct-choice`);
+              else if (isSelected && idx !== q.answerIndex) cls.push(`wrong-choice`);
+            } else if (isSelected) {
+              cls.push(`selected`);
+            }
+            return `
+              <button type="button" class="${cls.join(` `)}" onclick="selectMcOption(${q.id}, ${idx})">
+                <span class="option-index">${circled[idx]}</span>
+                <span>${escapeHtml(opt)}</span>
+              </button>
+            `;
+          }).join(``) +
+        `</div>`;
+      } else if (q.type === `sa`) {
+        const val = rec.answer !== null && rec.answer !== undefined ? String(rec.answer) : ``;
+        inputHtml = `
+          <div class="answer-input-group">
+            <label class="field-label" for="sa-input-${q.id}">단답식 정답 입력</label>
+            <input type="text" id="sa-input-${q.id}" class="sa-input" value="${escapeHtml(val)}"
+              placeholder="핵심 용어 또는 수치를 입력한 뒤 채점하기를 눌러주세요"
+              oninput="updateTextAnswer(${q.id}, this.value)"
+              onkeydown="if(event.key==='Enter'){ event.preventDefault(); gradeSingleQuestion(${q.id}); }">
+          </div>
+        `;
+      } else {
+        const val = rec.answer !== null && rec.answer !== undefined ? String(rec.answer) : ``;
+        inputHtml = `
+          <div class="answer-input-group">
+            <label class="field-label" for="es-input-${q.id}">주관식 서술 답안 (핵심 키워드 포함 여부로 자동 채점돼요)</label>
+            <textarea id="es-input-${q.id}" class="essay-textarea"
+              placeholder="출처 자료의 핵심 개념과 근거를 포함해 자유롭게 서술해 보세요"
+              oninput="updateTextAnswer(${q.id}, this.value)">${escapeHtml(val)}</textarea>
+            <div class="input-helper-row">
+              <span>채점 기준 항목 ${q.rubric.length}개</span>
+              <span class="tabular" id="es-len-${q.id}">${val.length}자</span>
+            </div>
+          </div>
+        `;
+      }
+
+      // Explanation UI
+      let explanationHtml = ``;
+      if (showExplanation) {
+        const boxCls = rec.status === `correct` ? `is-correct` : (rec.status === `partial` ? `is-partial` : `is-wrong`);
+        const verdictText = rec.status === `correct`
+          ? `정답이에요!`
+          : (rec.status === `partial` ? `핵심 개념 일부가 포함되었어요` : `다시 한 번 확인해 볼까요?`);
+
+        let correctAnswerDisplay = ``;
+        if (q.type === `mc`) {
+          correctAnswerDisplay = `<strong>정답:</strong> ${circled[q.answerIndex]} ${escapeHtml(q.options[q.answerIndex])}`;
+        } else if (q.type === `sa`) {
+          correctAnswerDisplay = `<strong>표준 정답:</strong> ${escapeHtml(q.canonicalAnswer)}`;
+        } else {
+          correctAnswerDisplay = `<strong>모범 답안:</strong> ${escapeHtml(q.modelAnswer)}`;
+        }
+
+        let rubricHtml = ``;
+        if (q.type === `es`) {
+          const pills = q.rubric.map(function(item, i) {
+            const hit = rec.rubricHits && rec.rubricHits[i];
+            return `<span class="rubric-pill ${hit ? `hit` : `miss`}">${hit ? `✓ 포함:` : `✕ 누락:`} ${escapeHtml(item.label)}</span>`;
+          }).join(``);
+          rubricHtml = `
+            <div class="rubric-section">
+              <div style="font-size: var(--label-size); font-weight: 600; color: var(--on-surface-secondary);">핵심 채점 루브릭 자동 점검</div>
+              <div class="rubric-pills">${pills}</div>
+              <div style="display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-top: var(--space-xs);">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="overrideEssayStatus(${q.id}, 'correct')">내 답안 정답 인정</button>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="overrideEssayStatus(${q.id}, 'wrong')">오답 노트에 담기</button>
+              </div>
+            </div>
+          `;
+        }
+
+        explanationHtml = `
+          <div class="explanation-box ${boxCls}">
+            <div class="exp-header">
+              <span class="exp-verdict">${verdictText}</span>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="resetSingleQuestion(${q.id})">이 문항 다시 풀기</button>
+            </div>
+            <div class="exp-answer-line">${correctAnswerDisplay}</div>
+            ${rubricHtml}
+            <p class="exp-detail">${escapeHtml(q.explanation || q.modelAnswer)}</p>
+            <div class="exp-source">출처: ${escapeHtml(q.source)}</div>
+          </div>
+        `;
+      }
+
+      // Action bar
+      let navControlsHtml = ``;
+      if (appState.viewLayout === `single`) {
+        const hasPrev = filteredIndex > 0;
+        const hasNext = filteredIndex < totalFiltered - 1;
+        navControlsHtml = `
+          <div class="action-group">
+            <button type="button" class="btn btn-secondary btn-sm" ${hasPrev ? `` : `disabled`} onclick="stepQuestion(-1)">‹ 이전 문제</button>
+            <span class="tabular" style="font-size: var(--caption-size); color: var(--on-surface-muted);">${filteredIndex + 1} / ${totalFiltered}</span>
+            <button type="button" class="btn btn-secondary btn-sm" ${hasNext ? `` : `disabled`} onclick="stepQuestion(1)">다음 문제 ›</button>
+          </div>
+        `;
+      }
+
+      const gradeBtnHtml = appState.mode === `exam` && !appState.examSubmitted
+        ? `<span style="font-size: var(--caption-size); color: var(--on-surface-muted);">모의고사 진행 중 (자동 저장)</span>`
+        : `<button type="button" class="btn btn-primary" onclick="gradeSingleQuestion(${q.id})">${rec.graded ? `다시 채점하기` : `채점 및 해설 보기`}</button>`;
+
+      return `
+        <article class="question-card" id="q-card-${q.id}">
+          <div class="q-meta-bar">
+            <div class="q-badges">
+              <span class="q-number">Q${String(q.id).padStart(2, `0`)}</span>
+              <span class="badge badge-topic">${TOPICS[q.topic]}</span>
+              <span class="badge ${typeBadgeClass}">${TYPE_LABELS[q.type]}</span>
+              ${statusBadgeHtml}
+            </div>
+            <button type="button" class="bookmark-btn" aria-pressed="${isBookmarked ? `true` : `false`}" onclick="toggleBookmark(${q.id})">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="${isBookmarked ? `currentColor` : `none`}" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+              <span>${isBookmarked ? `저장됨` : `북마크`}</span>
+            </button>
+          </div>
+
+          <h2 class="q-prompt">${escapeHtml(q.prompt)}</h2>
+          ${buildQuestionContextHtml(q)}
+          ${inputHtml}
+
+          <div class="card-action-bar">
+            <div class="action-group">
+              ${gradeBtnHtml}
+              <span class="inline-feedback-msg" id="msg-${q.id}" role="status" aria-live="polite"></span>
+            </div>
+            ${navControlsHtml}
+          </div>
+
+          ${explanationHtml}
+        </article>
+      `;
+    }
+
+    function renderQuestionStage(filtered) {
+      const stage = document.getElementById(`question-stage`);
+      if (!stage) return;
+
+      if (filtered.length === 0) {
+        let emptyTitle = `조건에 맞는 문항이 없어요`;
+        let emptyDesc = `선택한 필터나 검색어에 해당하는 문항이 없습니다. 필터를 초기화해 전체 100문항을 확인해 보세요.`;
+        if (appState.mode === `wrong`) {
+          emptyTitle = `복습할 오답 문항이 없어요`;
+          emptyDesc = `아직 틀린 문항이 없거나 오답을 모두 정복했어요! 즉시 학습 또는 모의고사 모드에서 문제를 풀어 보세요.`;
+        } else if (appState.mode === `bookmark`) {
+          emptyTitle = `북마크된 문항이 없어요`;
+          emptyDesc = `문항 오른쪽 위의 '북마크' 버튼을 누르면 중요한 문제를 모아 복습할 수 있어요.`;
+        }
+        stage.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon-circle">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            </div>
+            <h2 style="margin: 0; font-size: var(--headline-size);">${emptyTitle}</h2>
+            <p style="margin: 0; color: var(--on-surface-variant); max-width: 44ch;">${emptyDesc}</p>
+            <button type="button" class="btn btn-primary" onclick="clearFiltersAndGoStudy()">전체 100문항 보기</button>
+          </div>
+        `;
+        return;
+      }
+
+      if (appState.viewLayout === `single`) {
+        ensureValidCurrentId(filtered);
+        const idx = filtered.findIndex(function(q) { return q.id === appState.currentId; });
+        const q = filtered[idx >= 0 ? idx : 0];
+        stage.innerHTML = buildQuestionCardHtml(q, idx >= 0 ? idx : 0, filtered.length);
+      } else {
+        const pageSize = 10;
+        const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+        if (appState.listPage > totalPages) appState.listPage = totalPages;
+        if (appState.listPage < 1) appState.listPage = 1;
+        const start = (appState.listPage - 1) * pageSize;
+        const slice = filtered.slice(start, start + pageSize);
+
+        const cardsHtml = slice.map(function(q, i) {
+          return buildQuestionCardHtml(q, start + i, filtered.length);
+        }).join(``);
+
+        const paginationHtml = `
+          <div class="pagination-bar">
+            <span style="font-size: var(--caption-size); color: var(--on-surface-variant);">
+              전체 <strong>${filtered.length}</strong>문항 중 <span class="tabular">${start + 1}–${Math.min(start + pageSize, filtered.length)}</span>번 표시
+            </span>
+            <div class="action-group">
+              <button type="button" class="btn btn-secondary btn-sm" ${appState.listPage <= 1 ? `disabled` : ``} onclick="changeListPage(-1)">‹ 이전 페이지</button>
+              <span class="tabular" style="font-size: var(--caption-size); font-weight: 600;">${appState.listPage} / ${totalPages}</span>
+              <button type="button" class="btn btn-secondary btn-sm" ${appState.listPage >= totalPages ? `disabled` : ``} onclick="changeListPage(1)">다음 페이지 ›</button>
+            </div>
+          </div>
+        `;
+
+        stage.innerHTML = `<div class="list-stack">${paginationHtml}${cardsHtml}${paginationHtml}</div>`;
+      }
+    }
+
+    function renderAll() {
+      const filtered = getFilteredQuestions();
+      ensureValidCurrentId(filtered);
+      renderKpisAndAnalytics();
+      renderControlsState();
+      renderNavigator(filtered);
+      renderQuestionStage(filtered);
+    }
+
+    // =========================================================================
+    // 6. Hoisted Event Handlers (Defensive JS Requirement)
+    // =========================================================================
+    function switchMode(mode) {
+      appState.mode = mode;
+      appState.listPage = 1;
+      renderAll();
+      schedulePersist();
+    }
+
+    function toggleViewLayout() {
+      appState.viewLayout = appState.viewLayout === `single` ? `list` : `single`;
+      appState.listPage = 1;
+      renderAll();
+      schedulePersist();
+    }
+
+    function setTopicFilter(topic) {
+      appState.topicFilter = topic;
+      appState.listPage = 1;
+      renderAll();
+      schedulePersist();
+    }
+
+    function setTypeFilter(qtype) {
+      appState.typeFilter = qtype;
+      appState.listPage = 1;
+      renderAll();
+      schedulePersist();
+    }
+
+    function setStatusFilter(status) {
+      appState.statusFilter = status;
+      appState.listPage = 1;
+      renderAll();
+      schedulePersist();
+    }
+
+    function handleSearchInput(val) {
+      appState.searchQuery = val;
+      appState.listPage = 1;
+      renderAll();
+      schedulePersist();
+    }
+
+    function clearFiltersAndGoStudy() {
+      appState.mode = `study`;
+      appState.topicFilter = `all`;
+      appState.typeFilter = `all`;
+      appState.statusFilter = `all`;
+      appState.searchQuery = ``;
+      appState.listPage = 1;
+      const searchInput = document.getElementById(`search-input`);
+      if (searchInput) searchInput.value = ``;
+      renderAll();
+      schedulePersist();
+    }
+
+    function jumpToQuestion(qId) {
+      appState.currentId = qId;
+      renderAll();
+      schedulePersist();
+    }
+
+    function stepQuestion(delta) {
+      const filtered = getFilteredQuestions();
+      if (filtered.length === 0) return;
+      const idx = filtered.findIndex(function(q) { return q.id === appState.currentId; });
+      const nextIdx = Math.max(0, Math.min(filtered.length - 1, idx + delta));
+      appState.currentId = filtered[nextIdx].id;
+      renderAll();
+      schedulePersist();
+    }
+
+    function changeListPage(delta) {
+      appState.listPage += delta;
+      renderAll();
+      schedulePersist();
+      window.scrollTo({ top: 0, behavior: `smooth` });
+    }
+
+    function selectMcOption(qId, optionIdx) {
+      const key = String(qId);
+      if (appState.mode !== `exam`) {
+        const q = QUESTIONS.find(function(item) { return item.id === qId; });
+        if (q) {
+          appState.records[key] = gradeQuestionRecord(q, optionIdx);
+        }
+      } else {
+        appState.records[key] = {
+          answer: optionIdx,
+          graded: false,
+          status: null,
+          rubricHits: []
+        };
+      }
+      renderAll();
+      schedulePersist();
+    }
+
+    function updateTextAnswer(qId, val) {
+      const key = String(qId);
+      const prev = appState.records[key] || { answer: ``, graded: false, status: null, rubricHits: [] };
+      appState.records[key] = {
+        answer: val,
+        graded: false,
+        status: null,
+        rubricHits: prev.rubricHits || []
+      };
+      const lenEl = document.getElementById(`es-len-` + qId);
+      if (lenEl) lenEl.textContent = String(val).trim().length + `자`;
+      schedulePersist();
+    }
+
+    function gradeSingleQuestion(qId) {
+      const q = QUESTIONS.find(function(item) { return item.id === qId; });
+      if (!q) return;
+      const key = String(qId);
+      const rec = appState.records[key];
+      const msgEl = document.getElementById(`msg-` + qId);
+
+      if (!rec || rec.answer === null || rec.answer === undefined || String(rec.answer).trim() === ``) {
+        if (msgEl) msgEl.textContent = `먼저 답안을 선택하거나 입력해 주세요.`;
+        return;
+      }
+      if (q.type === `es` && String(rec.answer).trim().length < 5) {
+        if (msgEl) msgEl.textContent = `최소 5자 이상 핵심 내용을 작성해 주세요.`;
+        return;
+      }
+
+      appState.records[key] = gradeQuestionRecord(q, rec.answer);
+      renderAll();
+      schedulePersist();
+    }
+
+    function overrideEssayStatus(qId, newStatus) {
+      const key = String(qId);
+      const rec = appState.records[key];
+      if (!rec) return;
+      rec.status = newStatus;
+      rec.graded = true;
+      rec.userOverride = true;
+      renderAll();
+      schedulePersist();
+    }
+
+    function resetSingleQuestion(qId) {
+      delete appState.records[String(qId)];
+      renderAll();
+      schedulePersist();
+    }
+
+    function toggleBookmark(qId) {
+      const key = String(qId);
+      if (appState.bookmarks[key]) {
+        delete appState.bookmarks[key];
+      } else {
+        appState.bookmarks[key] = true;
+      }
+      renderAll();
+      schedulePersist();
+    }
+
+    function submitExamMode() {
+      let gradedNow = 0;
+      QUESTIONS.forEach(function(q) {
+        const key = String(q.id);
+        const rec = appState.records[key];
+        if (rec && rec.answer !== null && rec.answer !== undefined && String(rec.answer).trim() !== ``) {
+          appState.records[key] = gradeQuestionRecord(q, rec.answer);
+          gradedNow += 1;
+        }
+      });
+      appState.examSubmitted = true;
+      renderAll();
+      schedulePersist();
+      const examText = document.getElementById(`exam-banner-text`);
+      if (examText) {
+        examText.textContent = `작성한 ${gradedNow}문항의 일괄 채점이 완료되었어요! 오답 복습 탭에서 틀린 문제만 모아 복습할 수 있어요.`;
+      }
+    }
+
+    function handleResetAll(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `한 번 더 누르면 초기화돼요`;
+        setTimeout(function() {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `기록 초기화`;
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `기록 초기화`;
+      appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      const searchInput = document.getElementById(`search-input`);
+      if (searchInput) searchInput.value = ``;
+      renderAll();
+      persistState();
+    }
+
+    function csvEscape(val) {
+      const str = String(val === null || val === undefined ? `` : val).replace(/"/g, `""`);
+      return `"` + str + `"`;
+    }
+
+    function exportWrongNotesCsv() {
+      const wrongList = QUESTIONS.filter(function(q) {
+        return isWrongStatus(appState.records[String(q.id)]);
+      });
+      const targetList = wrongList.length > 0 ? wrongList : QUESTIONS;
+      const rows = [
+        [`문항번호`, `단원`, `유형`, `상태`, `문제`, `내 답안`, `정답/모범답안`, `해설`]
+      ];
+
+      targetList.forEach(function(q) {
+        const rec = appState.records[String(q.id)];
+        const statusStr = rec && rec.graded ? (rec.status === `correct` ? `정답` : (rec.status === `partial` ? `부분충족` : `오답`)) : `미풀이`;
+        let myAns = ``;
+        if (rec && rec.answer !== null && rec.answer !== undefined) {
+          myAns = q.type === `mc` ? (q.options[Number(rec.answer)] || ``) : String(rec.answer);
+        }
+        const correctStr = q.type === `mc` ? q.options[q.answerIndex] : (q.type === `sa` ? q.canonicalAnswer : q.modelAnswer);
+        const expStr = q.explanation || q.modelAnswer;
+        rows.push([
+          `Q` + q.id,
+          TOPICS[q.topic],
+          TYPE_LABELS[q.type],
+          statusStr,
+          q.prompt,
+          myAns,
+          correctStr,
+          expStr
+        ]);
+      });
+
+      const csvContent = `\uFEFF` + rows.map(function(r) {
+        return r.map(csvEscape).join(`,`);
+      }).join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: wrongList.length > 0 ? `data_analytics_wrong_notes.csv` : `data_analytics_100_questions.csv`
+        });
+      }
+    }
+
+    // =========================================================================
+    // 7. Initialization
+    // =========================================================================
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), saved);
+            if (!appState.records) appState.records = {};
+            if (!appState.bookmarks) appState.bookmarks = {};
+          }
+        } catch (err) {
+          // Proceed with default state if load fails
+        }
+      }
+
+      const searchInput = document.getElementById(`search-input`);
+      if (searchInput && appState.searchQuery) {
+        searchInput.value = appState.searchQuery;
+      }
+
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, function() {
+      initApp();
+    });
+  </script>
+</body>
+</html>
