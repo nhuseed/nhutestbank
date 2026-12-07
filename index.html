@@ -534,14 +534,14 @@
         <li class="schedule-row">
           <span class="schedule-date">8일</span>
           <span class="schedule-day">화</span>
-          <span class="schedule-subjects">의사소통능력(서술형 · 문제은행 없음) · 기초통계</span>
+          <span class="schedule-subjects">의사소통능력(문제은행 있음) · 기초통계</span>
           <span class="tag-excluded">기초통계: 문제은행 있음</span>
         </li>
         <li class="schedule-row">
           <span class="schedule-date">9일</span>
           <span class="schedule-day">수</span>
-          <span class="schedule-subjects">쿱스피킹 · 디지털융합개론(추가 중)</span>
-          <span class="tag-excluded">디지털융합: 추가 중</span>
+          <span class="schedule-subjects">쿱스피킹 · 디지털융합개론</span>
+          <span class="tag-excluded">디지털융합: 문제은행 있음</span>
         </li>
         <li class="schedule-row">
           <span class="schedule-date">10일</span>
@@ -552,7 +552,7 @@
         <li class="schedule-row">
           <span class="schedule-date">11일</span>
           <span class="schedule-day">금</span>
-          <span class="schedule-subjects">경제학원론 · 농업농촌농협의 이해(서술형 · 문제은행 없음)</span>
+          <span class="schedule-subjects">경제학원론(문제은행 있음) · 농업농촌농협의 이해(서술형 · 문제은행 없음)</span>
           <span class="tag-excluded">경제학원론: 문제은행 있음</span>
         </li>
         <li class="schedule-row">
@@ -567,7 +567,7 @@
     <!-- 예외 안내 카드 -->
     <div class="notice-card" aria-label="문제은행 제외 과목 안내">
       <span class="notice-mark" aria-hidden="true">i</span>
-      <p class="notice-text">협동조합법, 농업농촌농협의 이해, 의사소통능력은 서술형 평가라 문제은행에 없어요. 디지털융합은 지금 추가 중이에요.</p>
+      <p class="notice-text">협동조합법과 농업농촌농협의 이해는 서술형 평가라 문제은행에 없어요.</p>
     </div>
 
     <!-- 필터 칩 행 -->
@@ -577,6 +577,8 @@
       <button type="button" class="filter-chip" data-filter="digital" onclick="toggleFilter(this, 'digital')">디지털융합</button>
       <button type="button" class="filter-chip" data-filter="stats" onclick="toggleFilter(this, 'stats')">기초통계</button>
       <button type="button" class="filter-chip" data-filter="marketing" onclick="toggleFilter(this, 'marketing')">디지털 마케팅</button>
+      <button type="button" class="filter-chip" data-filter="economics" onclick="toggleFilter(this, 'economics')">경제학원론</button>
+      <button type="button" class="filter-chip" data-filter="communication" onclick="toggleFilter(this, 'communication')">의사소통능력</button>
     </div>
 
     <!-- 과목 카드 그리드 -->
@@ -640,6 +642,38 @@
               <div class="subject-meta">
                 <span class="meta-chip count">100문항</span>
                 <span class="meta-chip">자동 채점 지원</span>
+              </div>
+              <span class="enter-hint"><span class="arrow" aria-hidden="true">▸</span>문제은행으로 가기</span>
+            </div>
+          </a>
+        </li>
+
+        <!-- 5. 경제학원론 -->
+        <li>
+          <a href="경제학원론_기말.html" class="subject-card" data-category="economics" aria-label="경제학원론 기말고사 문제은행으로 이동">
+            <div class="subject-card__inner">
+              <span class="subject-chip">기말고사</span>
+              <h2 class="subject-title">경제학원론</h2>
+              <p class="subject-desc">경제학원론 기말 범위의 문제를 풀고, 채점과 해설로 핵심 개념을 다잡아요.</p>
+              <div class="subject-meta">
+                <span class="meta-chip count">문항 수 미정</span>
+                <span class="meta-chip">문제은행 있음</span>
+              </div>
+              <span class="enter-hint"><span class="arrow" aria-hidden="true">▸</span>문제은행으로 가기</span>
+            </div>
+          </a>
+        </li>
+
+        <!-- 6. 의사소통능력 -->
+        <li>
+          <a href="의사소통능력.html" class="subject-card" data-category="communication" aria-label="의사소통능력 기말고사 문제은행으로 이동">
+            <div class="subject-card__inner">
+              <span class="subject-chip">기말고사</span>
+              <h2 class="subject-title">의사소통능력</h2>
+              <p class="subject-desc">의사소통능력 기말 범위의 문제를 풀고, 채점과 해설로 핵심 개념을 다잡아요.</p>
+              <div class="subject-meta">
+                <span class="meta-chip count">문항 수 미정</span>
+                <span class="meta-chip">문제은행 있음</span>
               </div>
               <span class="enter-hint"><span class="arrow" aria-hidden="true">▸</span>문제은행으로 가기</span>
             </div>
