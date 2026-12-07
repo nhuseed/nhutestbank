@@ -1,0 +1,2630 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="showroom">
+  <title>의사소통능력 기말고사 실전 문제은행</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Showroom base & 2. Toss Design System adaptive overrides */
+      --background: #F9FAFB;
+      --surface-card: #FFFFFF;
+      --surface-container-low: #F2F4F6;
+      --surface-container: #E5E8EB;
+      --surface-container-high: #D1D6DB;
+
+      /* Ink */
+      --on-surface: #191F28;
+      --on-surface-strong: #333D4B;
+      --on-surface-variant: #4E5968;
+      --on-surface-muted: #6B7684;
+
+      /* Rules */
+      --outline: #D1D6DB;
+      --outline-variant: #E5E8EB;
+
+      /* Accents — Toss Blue */
+      --primary: #3182F6;
+      --primary-hover: #1B64DA;
+      --on-primary: #FFFFFF;
+      --primary-container: #E8F3FF;
+      --on-primary-container: #1B64DA;
+      --secondary: #B45309;
+      --tertiary: #191F28;
+
+      /* Semantic — Correct / Wrong / Warning */
+      --positive: #0F7A47;
+      --positive-container: #E9F7EF;
+      --positive-border: #9EDBB9;
+      --warning: #B45309;
+      --warning-container: #FEF3C7;
+      --error: #D92D3E;
+      --error-fill: #F04452;
+      --error-container: #FDECEF;
+      --error-border: #F7B4BE;
+      --on-error: #FFFFFF;
+
+      /* Data series */
+      --data-1: #3182F6;
+      --data-2: #0F7A47;
+      --data-3: #D92D3E;
+      --data-context: #B0B8C1;
+
+      /* Focus */
+      --focus: #3182F6;
+
+      /* Typography */
+      --font-headline: 'Pretendard Variable', 'Pretendard', 'Noto Sans KR', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Pretendard Variable', 'Pretendard', 'Noto Sans KR', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-label: 'Pretendard Variable', 'Pretendard', 'Noto Sans KR', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      /* Type scale — Focused Tool */
+      --display-size: clamp(1.625rem, 1.35rem + 1vw, 2rem);
+      --headline-size: clamp(1.1875rem, 1.08rem + 0.4vw, 1.375rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.125rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.8125rem;
+      --caption-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2rem;
+      --space-2xl: 3rem;
+
+      /* Shape — Toss 16px / 12px / full pill */
+      --rounded-xs: 0.375rem;
+      --rounded-sm: 0.75rem;
+      --rounded-lg: 1rem;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --headline-tracking: -0.02em;
+      --figure-tracking: -0.02em;
+      --shadow-segment: 0 1px 3px rgb(25 31 40 / 0.08);
+      --shadow-card: 0 2px 10px rgb(25 31 40 / 0.03);
+      --tile-shadow-hover: 0 6px 20px rgb(25 31 40 / 0.07);
+      --focus-ring: 0 0 0 3px rgb(49 130 246 / 0.25);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 200ms;
+      --dur-long: 320ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out),
+                  opacity var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    button:focus-visible, select:focus-visible, input:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+    button:disabled {
+      opacity: 0.32;
+      cursor: not-allowed;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Single-column container */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg) var(--space-md) var(--space-2xl);
+      max-width: 740px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Top Header */
+    .hero-header {
+      text-align: center;
+      padding: var(--space-md) 0 var(--space-xs);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .eyebrow-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: var(--caption-size);
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+    }
+    .hero-header h1 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      letter-spacing: var(--headline-tracking);
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+    .hero-lede {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+      max-width: 46ch;
+    }
+
+    /* Metric Strip */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .stat-tile {
+      background-color: var(--surface-card);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-sm);
+      padding: var(--space-md) var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: var(--space-xs);
+      box-shadow: var(--shadow-card);
+    }
+    .stat-label {
+      font-size: var(--caption-size);
+      font-weight: 500;
+      color: var(--on-surface-muted);
+    }
+    .stat-value {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      letter-spacing: var(--figure-tracking);
+      color: var(--on-surface);
+      line-height: 1.2;
+    }
+    .stat-value.is-positive { color: var(--positive); }
+    .stat-value.is-error { color: var(--error); }
+
+    /* Mode Segmented Control */
+    .segmented-nav {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-xs);
+      background-color: var(--surface-container-low);
+      padding: var(--space-xs);
+      border-radius: var(--rounded-lg);
+    }
+    .seg-btn {
+      min-height: 44px;
+      border-radius: var(--rounded-sm);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+    }
+    .seg-btn:hover:not(.active) {
+      color: var(--on-surface);
+    }
+    .seg-btn.active {
+      background-color: var(--surface-card);
+      color: var(--on-surface);
+      box-shadow: var(--shadow-segment);
+    }
+    .count-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: var(--rounded-full);
+      font-size: var(--caption-size);
+      font-weight: 700;
+      background-color: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+    .count-pill.has-wrong {
+      background-color: var(--error-container);
+      color: var(--error);
+    }
+
+    /* Cards */
+    .card {
+      background-color: var(--surface-card);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-card);
+    }
+    .sub-card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-sm);
+      padding: var(--space-md);
+    }
+
+    /* Filter Panel */
+    .filter-panel {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .filter-group-label {
+      display: block;
+      font-size: var(--caption-size);
+      font-weight: 600;
+      color: var(--on-surface-muted);
+      margin-bottom: var(--space-xs);
+    }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .filter-chip {
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--surface-card);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .filter-chip:hover:not(.active) {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .filter-chip.active {
+      background-color: var(--on-surface);
+      border-color: var(--on-surface);
+      color: var(--on-primary);
+      font-weight: 600;
+    }
+    .chip-count {
+      font-size: var(--caption-size);
+      opacity: 0.78;
+    }
+
+    .controls-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+      gap: var(--space-sm);
+      align-items: end;
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .field-label {
+      font-size: var(--caption-size);
+      font-weight: 600;
+      color: var(--on-surface-muted);
+    }
+    .select-control {
+      height: 44px;
+      padding: 0 32px 0 12px;
+      border-radius: var(--rounded-sm);
+      border: 1px solid var(--outline);
+      background-color: var(--surface-card);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 500;
+      width: 100%;
+    }
+    .utility-actions {
+      display: flex;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+    .btn-utility {
+      height: 44px;
+      padding: 0 14px;
+      border-radius: var(--rounded-sm);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface-strong);
+      font-size: var(--label-size);
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .btn-utility:hover {
+      background-color: var(--surface-container);
+    }
+    .btn-utility.is-active {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Review Mode Banner */
+    .review-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-sm);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+    .btn-text-link {
+      color: var(--on-primary-container);
+      font-size: var(--label-size);
+      font-weight: 700;
+      min-height: 36px;
+      padding: 0 8px;
+      border-radius: var(--rounded-xs);
+    }
+    .btn-text-link:hover {
+      background-color: var(--surface-card);
+    }
+
+    /* Question Card */
+    .question-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      animation: fadeSlideUp var(--dur-long) var(--ease-out);
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .q-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .q-badges {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+    }
+    .q-number {
+      font-family: var(--font-headline);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-primary-container);
+      background-color: var(--primary-container);
+      padding: 4px 10px;
+      border-radius: var(--rounded-full);
+    }
+    .q-chapter-tag {
+      font-size: var(--caption-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      background-color: var(--surface-container-low);
+      padding: 4px 10px;
+      border-radius: var(--rounded-full);
+    }
+    .q-type-tag {
+      font-size: var(--caption-size);
+      font-weight: 600;
+      color: var(--warning);
+      background-color: var(--warning-container);
+      padding: 4px 10px;
+      border-radius: var(--rounded-full);
+    }
+    .q-status-tag {
+      font-size: var(--caption-size);
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: var(--rounded-full);
+    }
+    .q-status-tag.in-wrong {
+      background-color: var(--error-container);
+      color: var(--error);
+    }
+
+    /* Progress Bar */
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container-low);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background-color: var(--primary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Scenario Box */
+    .scenario-box {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-sm);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .scenario-label {
+      font-size: var(--caption-size);
+      font-weight: 700;
+      color: var(--on-primary-container);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .scenario-text {
+      margin: 0;
+      font-size: var(--body-size);
+      color: var(--on-surface-strong);
+      line-height: 1.6;
+    }
+
+    .question-stem {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--on-surface);
+    }
+    .helper-hint {
+      margin: 0;
+      font-size: var(--label-size);
+      color: var(--on-surface-muted);
+    }
+
+    /* Options List */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .option-btn {
+      width: 100%;
+      min-height: 52px;
+      padding: 14px 16px;
+      border-radius: var(--rounded-sm);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--surface-card);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      text-align: left;
+      color: var(--on-surface);
+      line-height: 1.5;
+    }
+    .option-btn:hover:not(:disabled) {
+      background-color: var(--surface-container-low);
+      border-color: var(--outline);
+    }
+    .option-btn:active:not(:disabled) {
+      transform: scale(0.995);
+    }
+    .option-num {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-size: var(--caption-size);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+    .option-text {
+      flex: 1;
+      font-size: var(--body-size);
+      font-weight: 500;
+    }
+    .option-icon {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      margin-top: 2px;
+    }
+
+    /* Selected before grading */
+    .option-btn.is-selected {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+    .option-btn.is-selected .option-num {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Graded states */
+    .option-btn.is-correct {
+      background-color: var(--positive-container);
+      border-color: var(--positive-border);
+      box-shadow: inset 0 0 0 1px var(--positive);
+      color: var(--on-surface);
+    }
+    .option-btn.is-correct .option-num {
+      background-color: var(--positive);
+      color: var(--on-primary);
+    }
+    .option-btn.is-correct .option-icon {
+      color: var(--positive);
+    }
+
+    .option-btn.is-wrong {
+      background-color: var(--error-container);
+      border-color: var(--error-border);
+      box-shadow: inset 0 0 0 1px var(--error);
+      color: var(--on-surface);
+    }
+    .option-btn.is-wrong .option-num {
+      background-color: var(--error);
+      color: var(--on-primary);
+    }
+    .option-btn.is-wrong .option-icon {
+      color: var(--error);
+    }
+
+    .option-btn.is-dimmed {
+      opacity: 0.55;
+    }
+
+    /* Feedback & Explanation Box */
+    .feedback-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: 12px 16px;
+      border-radius: var(--rounded-sm);
+      font-size: var(--body-size);
+      font-weight: 700;
+    }
+    .feedback-banner.is-correct {
+      background-color: var(--positive-container);
+      color: var(--positive);
+    }
+    .feedback-banner.is-wrong {
+      background-color: var(--error-container);
+      color: var(--error);
+    }
+    .feedback-lead {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .explanation-card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-sm);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .exp-section {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .exp-title {
+      font-size: var(--caption-size);
+      font-weight: 700;
+      color: var(--on-surface-muted);
+    }
+    .exp-body {
+      margin: 0;
+      font-size: var(--label-size);
+      color: var(--on-surface-strong);
+      line-height: 1.6;
+    }
+    .exp-tip {
+      background-color: var(--surface-card);
+      border-radius: var(--rounded-xs);
+      padding: 10px 12px;
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-primary-container);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    /* Buttons (Toss XL / L / M) */
+    .action-footer {
+      display: flex;
+      gap: var(--space-sm);
+      align-items: center;
+      padding-top: var(--space-xs);
+    }
+    .btn-primary {
+      flex: 1;
+      min-height: 52px;
+      padding: 0 var(--space-lg);
+      border-radius: var(--rounded-lg);
+      background-color: var(--primary);
+      color: var(--on-primary);
+      font-size: 1.0625rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--primary-hover);
+    }
+    .btn-secondary {
+      min-height: 52px;
+      padding: 0 var(--space-lg);
+      border-radius: var(--rounded-lg);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface-strong);
+      font-size: var(--body-size);
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--surface-container);
+    }
+    .btn-compact {
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: var(--rounded-sm);
+      font-size: var(--label-size);
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-compact-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-compact-primary:hover:not(:disabled) {
+      background-color: var(--primary-hover);
+    }
+    .btn-compact-ghost {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface-variant);
+    }
+    .btn-compact-ghost:hover:not(:disabled) {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-compact-danger {
+      background-color: var(--error-container);
+      color: var(--error);
+    }
+
+    /* Quick Question Navigator Dots */
+    .q-nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: var(--space-xs);
+    }
+    .q-dot {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--rounded-xs);
+      font-size: var(--caption-size);
+      font-weight: 600;
+      background-color: var(--surface-container-low);
+      color: var(--on-surface-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .q-dot:hover {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .q-dot.is-current {
+      box-shadow: inset 0 0 0 2px var(--primary);
+      color: var(--on-primary-container);
+      background-color: var(--primary-container);
+    }
+    .q-dot.is-correct {
+      background-color: var(--positive-container);
+      color: var(--positive);
+    }
+    .q-dot.is-wrong {
+      background-color: var(--error-container);
+      color: var(--error);
+    }
+
+    /* Result Summary Card */
+    .result-hero {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .result-score-big {
+      font-family: var(--font-headline);
+      font-size: clamp(2.25rem, 1.8rem + 1.5vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: var(--figure-tracking);
+      color: var(--on-surface);
+      line-height: 1.1;
+    }
+    .chapter-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: var(--space-md) 0;
+    }
+    .chapter-bar-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .chapter-bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-strong);
+    }
+    .chapter-bar-track {
+      height: 8px;
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container-low);
+      overflow: hidden;
+    }
+    .chapter-bar-fill {
+      height: 100%;
+      border-radius: var(--rounded-full);
+      background-color: var(--primary);
+    }
+    .chapter-bar-fill.is-good { background-color: var(--positive); }
+    .chapter-bar-fill.is-weak { background-color: var(--error-fill); }
+
+    /* Wrong Note Cards */
+    .wrong-header-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .wrong-header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .wrong-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .wrong-item-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .wrong-compare {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .compare-pill {
+      padding: 10px 12px;
+      border-radius: var(--rounded-sm);
+      font-size: var(--label-size);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .compare-pill.yours {
+      background-color: var(--error-container);
+      color: var(--error);
+    }
+    .compare-pill.answer {
+      background-color: var(--positive-container);
+      color: var(--positive);
+    }
+    .compare-label {
+      font-size: var(--caption-size);
+      font-weight: 700;
+    }
+    .compare-val {
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .wrong-item-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: var(--space-2xl) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .empty-icon-wrap {
+      width: 52px;
+      height: 52px;
+      border-radius: var(--rounded-full);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: var(--space-xs);
+    }
+    .empty-state h2 {
+      margin: 0;
+      font-size: var(--headline-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .empty-state p {
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface-variant);
+      max-width: 38ch;
+    }
+
+    /* Concepts Summary Tab */
+    .concept-search-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .search-input {
+      height: 44px;
+      padding: 0 14px;
+      border-radius: var(--rounded-sm);
+      border: 1px solid var(--outline);
+      background-color: var(--surface-card);
+      color: var(--on-surface);
+      width: 100%;
+    }
+    .concept-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .concept-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .concept-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .concept-head h3 {
+      margin: 0;
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .concept-items {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .concept-row {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-sm);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .concept-term {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .concept-desc {
+      margin: 0;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      line-height: 1.55;
+    }
+    .concept-point {
+      margin: 2px 0 0;
+      font-size: var(--caption-size);
+      font-weight: 600;
+      color: var(--on-primary-container);
+    }
+
+    .source-footer {
+      text-align: center;
+      color: var(--on-surface-muted);
+      font-size: var(--caption-size);
+      padding-top: var(--space-sm);
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm) var(--space-xl);
+        gap: var(--space-md);
+      }
+      .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .controls-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .wrong-compare {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .card {
+        padding: var(--space-md);
+      }
+      .action-footer {
+        flex-direction: column-reverse;
+        align-items: stretch;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <header class="hero-header">
+      <span class="eyebrow-badge">기말고사 대비 · 「AI 시대의 대인관계능력」</span>
+      <h1>의사소통능력 실전 문제은행</h1>
+      <p class="hero-lede">직장·일상 시나리오부터 핵심 이론까지, 답을 선택하면 바로 채점해 드려요.</p>
+    </header>
+
+    <!-- Live Summary Strip -->
+    <section class="stats-grid" aria-label="학습 현황 요약">
+      <div class="stat-tile">
+        <span class="stat-label">풀이 진행</span>
+        <span id="stat-progress" class="stat-value tabular">0 / 24</span>
+      </div>
+      <div class="stat-tile">
+        <span class="stat-label">현재 정답률</span>
+        <span id="stat-accuracy" class="stat-value tabular">—</span>
+      </div>
+      <div class="stat-tile">
+        <span class="stat-label">오답노트</span>
+        <span id="stat-wrong" class="stat-value tabular">0문제</span>
+      </div>
+      <div class="stat-tile">
+        <span class="stat-label">학습 시간</span>
+        <span id="stat-timer" class="stat-value tabular">00:00</span>
+      </div>
+    </section>
+
+    <!-- Mode Switcher -->
+    <nav class="segmented-nav" aria-label="학습 모드 선택">
+      <button type="button" id="tab-quiz" class="seg-btn active" onclick="switchTab('quiz')">
+        문제 풀기
+      </button>
+      <button type="button" id="tab-wrong" class="seg-btn" onclick="switchTab('wrong')">
+        오답노트 <span id="nav-wrong-count" class="count-pill tabular">0</span>
+      </button>
+      <button type="button" id="tab-concepts" class="seg-btn" onclick="switchTab('concepts')">
+        핵심 개념표
+      </button>
+    </nav>
+
+    <!-- VIEW 1: QUIZ MODE -->
+    <section id="view-quiz" aria-label="문제 풀이 화면">
+      <!-- Filter & Settings Card -->
+      <div class="card filter-panel" style="margin-bottom: var(--space-md);">
+        <div>
+          <span class="filter-group-label">단원별 선택</span>
+          <div id="chapter-chips" class="chip-row" role="group" aria-label="단원 필터"></div>
+        </div>
+
+        <div class="controls-row">
+          <div class="field-group">
+            <label for="type-select" class="field-label">문항 유형</label>
+            <select id="type-select" class="select-control" onchange="setQuestionType(this.value)">
+              <option value="all">전체 유형 (상황 + 개념)</option>
+              <option value="scenario">상황 시나리오형</option>
+              <option value="concept">개념 이해·비교형</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="grading-select" class="field-label">채점 방식</label>
+            <select id="grading-select" class="select-control" onchange="setGradingMode(this.value)">
+              <option value="instant">바로 채점 (선택 즉시)</option>
+              <option value="submit">선택 후 제출 버튼</option>
+            </select>
+          </div>
+          <div class="utility-actions">
+            <button type="button" id="btn-shuffle" class="btn-utility" onclick="toggleShuffle()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+              순서 섞기
+            </button>
+            <button type="button" id="btn-reset-quiz" class="btn-utility" onclick="resetQuizProgress(this)">
+              초기화
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review Sub-mode Banner -->
+      <div id="review-banner" class="review-banner hidden" style="margin-bottom: var(--space-md);">
+        <span id="review-banner-text">오답노트 집중 복습 중이에요</span>
+        <button type="button" class="btn-text-link" onclick="exitReviewMode()">전체 문제로 돌아가기</button>
+      </div>
+
+      <!-- Active Question Card -->
+      <div id="question-container" class="card question-card"></div>
+
+      <!-- Result Summary Card (shown when viewing summary) -->
+      <div id="result-container" class="card hidden"></div>
+    </section>
+
+    <!-- VIEW 2: WRONG NOTEBOOK MODE -->
+    <section id="view-wrong" class="hidden" aria-label="오답노트 화면">
+      <div id="wrong-content"></div>
+    </section>
+
+    <!-- VIEW 3: CONCEPTS CHEATSHEET MODE -->
+    <section id="view-concepts" class="hidden" aria-label="핵심 개념 요약 화면">
+      <div class="card" style="margin-bottom: var(--space-md);">
+        <div class="concept-search-row">
+          <label for="concept-search" class="field-label">개념·키워드 빠른 검색</label>
+          <input id="concept-search" type="search" class="search-input" placeholder="예: 라벨링, BIF, 귀인 오류, LAST, 사물 존칭" oninput="renderConcepts()">
+        </div>
+      </div>
+      <div id="concepts-list" class="concept-list"></div>
+    </section>
+
+    <footer class="source-footer">
+      교재 「AI 시대의 대인관계능력」 및 「의사소통능력 기말고사 개념정리」 기반 · 학습 기록은 자동 저장돼요
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const CHAPTERS = [
+      { id: `all`, short: `전체`, name: `전체 단원` },
+      { id: `ch1`, short: `Ch.1 자아이해`, name: `Ch.1 자아이해와 디지털 정체성` },
+      { id: `ch2`, short: `Ch.2 타인이해`, name: `Ch.2 타인이해와 관계` },
+      { id: `ch3`, short: `Ch.3 대인관계`, name: `Ch.3 대인관계 형성과 알고리즘 편향` },
+      { id: `ch4`, short: `Ch.4 의사소통`, name: `Ch.4 의사소통의 이해` },
+      { id: `ch6`, short: `Ch.6 코칭`, name: `Ch.6 성장과 변화를 이끄는 코칭 기술` },
+      { id: `ch7`, short: `Ch.7 조직소통`, name: `Ch.7 하이브리드 시대의 조직 커뮤니케이션` },
+      { id: `ch8`, short: `Ch.8 스피치`, name: `Ch.8 프레젠테이션과 스피치 기술` },
+      { id: `ch10`, short: `Ch.10 서비스`, name: `Ch.10 고객 만족을 위한 서비스 커뮤니케이션` }
+    ];
+
+    const QUESTIONS = [
+      {
+        id: `q1`,
+        chapter: `ch1`,
+        type: `scenario`,
+        concept: `라벨링 효과 (낙인 효과)`,
+        scenario: `신입사원 지수 씨가 자기소개 시간에 MBTI를 밝히자, 선배가 "INFP는 원래 내향적이라 발표나 영업 제안은 어려울 거예요"라고 말했어요. 그 말을 들은 뒤 지수 씨는 정말 회의 발표를 계속 피하게 되었고, 주변에서도 지수 씨의 조용한 모습만 기억하게 되었어요.`,
+        question: `위 상황에서 지수 씨와 선배에게 나타난 심리적 현상으로 가장 적절한 것은 무엇일까요?`,
+        options: [
+          `라벨링 효과 (낙인 효과)`,
+          `자존적 편향`,
+          `행위자-관찰자 편향`,
+          `사회적 침투 이론`
+        ],
+        answer: 0,
+        explanation: `사람에게 특정 꼬리표(라벨)를 붙이면, 그 사람이 라벨대로 행동하게 되거나 우리가 라벨에 맞춰서만 상대를 해석하게 되는 현상을 '라벨링 효과(낙인 효과)'라고 해요. 자기충족적 예언과도 깊이 연결된답니다.`,
+        wrongAnalysis: `② 자존적 편향은 성공을 내 덕, 실패를 외부 탓으로 돌리는 편향이고, ③ 행위자-관찰자 편향은 나와 타인의 행동 원인을 다르게 해석하는 현상이에요. ④ 사회적 침투 이론은 자기 개방의 폭과 깊이를 다루는 관계 발전 이론이에요.`,
+        tip: `암기 포인트: MBTI 등 성격 유형은 경향일 뿐, 사람을 가두는 라벨이 아니에요!`
+      },
+      {
+        id: `q2`,
+        chapter: `ch1`,
+        type: `scenario`,
+        concept: `행동적 유연성`,
+        scenario: `마케팅팀 대리 민준 씨는 빠른 결론을 선호하는 본부장에게 보고할 때는 핵심 결과부터 두괄식으로 보고하고, 세부 맥락을 중시하는 개발팀 동료와 협업할 때는 배경과 진행 과정부터 차근차근 설명해요.`,
+        question: `민준 씨가 발휘하고 있는 소통 역량은 무엇일까요?`,
+        options: [
+          `행동적 유연성`,
+          `임의적 추론`,
+          `표면 연기`,
+          `원 패키지 메시지`
+        ],
+        answer: 0,
+        explanation: `상황과 상대에 따라 자신의 소통 방식(속도, 표현, 결정 스타일)을 조절하는 능력을 '행동적 유연성'이라고 해요. 성격 유형이나 선호가 달라도 유연하게 맞추면 소통이 훨씬 원활해져요.`,
+        wrongAnalysis: `② 임의적 추론은 근거 없이 상대를 부정적으로 단정하는 인지적 왜곡이에요. ③ 표면 연기는 감정노동에서 겉만 꾸미는 것이고, ④ 원 패키지 메시지는 비동기 메신저 작성법이에요.`,
+        tip: `암기 포인트: 라벨링 효과의 해법 = 유형은 알되, 행동은 유연하게 조절하기!`
+      },
+      {
+        id: `q3`,
+        chapter: `ch2`,
+        type: `scenario`,
+        concept: `인지적 왜곡 — 개인화`,
+        scenario: `월요일 아침 팀 회의실에 들어가니 전체적으로 분위기가 다소 가라앉아 있었어요. 사실 주말에 대형 시스템 점검 이슈가 있었을 뿐인데, 현수 씨는 "아침에 내가 인사를 작게 해서 나 때문에 분위기가 안 좋은가 봐"라고 생각했어요.`,
+        question: `벡(Beck)이 제시한 인지적 왜곡 3종 중 현수 씨의 사고 습관에 해당하는 것은 무엇일까요?`,
+        options: [
+          `개인화`,
+          `임의적 추론`,
+          `이분법적 사고`,
+          `감정적 추론`
+        ],
+        answer: 0,
+        explanation: `나와 무관한 사건이나 타인의 행동을 '내 탓'이나 '나 때문'으로 연결해 해석하는 인지적 왜곡을 '개인화'라고 해요.`,
+        wrongAnalysis: `② 임의적 추론은 객관적 근거 없이 타인의 의도를 부정적으로 단정하는 것, ③ 이분법적 사고는 흑/백이나 전부 아니면 전무로 나누는 극단적 사고예요. ④ 감정적 추론은 느끼는 감정을 사실의 증거로 삼는 오류(Ch.3)예요.`,
+        tip: `암기 포인트: 개인화 = 상관없는 일도 모두 "내가 뭘 잘못했나 봐" 내 탓으로 연결!`
+      },
+      {
+        id: `q4`,
+        chapter: `ch2`,
+        type: `scenario`,
+        concept: `인지적 왜곡 — 임의적 추론 & 이분법적 사고`,
+        scenario: `유진 씨는 동료에게 자료 요청 메시지를 보냈는데 2시간째 답장이 없자, 확인된 사실도 없이 "나를 무시하려고 일부러 안 읽는 거야"라고 단정했어요. 반면 평소 친하던 친구가 약속을 한 번 잊자 "한 번 실수했으니 우리 사이는 이제 완전히 끝이야"라고 생각했어요.`,
+        question: `유진 씨의 두 가지 사고에 해당하는 인지적 왜곡을 순서대로 바르게 짝지은 것은 무엇일까요?`,
+        options: [
+          `임의적 추론 — 이분법적 사고`,
+          `개인화 — 임의적 추론`,
+          `이분법적 사고 — 개인화`,
+          `근본적 귀인 오류 — 파국화`
+        ],
+        answer: 0,
+        explanation: `객관적 근거 없이 타인의 의도를 부정적으로 단정하는 것은 '임의적 추론', 관계를 흑/백이나 전부 아니면 전무로 극단적으로 나누는 것은 '이분법적 사고'예요.`,
+        wrongAnalysis: `개인화는 무관한 일을 내 탓으로 돌리는 것이므로 두 사례와 달라요. 근본적 귀인 오류는 타인의 행동 원인을 성향 탓으로 돌리는 귀인 편향이에요.`,
+        tip: `암기 포인트: 인지적 왜곡 3종 = 임의적 추론(근거 없는 단정) · 개인화(내 탓) · 이분법(흑백)`
+      },
+      {
+        id: `q5`,
+        chapter: `ch2`,
+        type: `scenario`,
+        concept: `행위자-관찰자 편향`,
+        scenario: `오전 팀 회의에 내가 5분 늦었을 때는 "오늘 따라 출근길 버스가 너무 막혀서 어쩔 수 없었어"라고 설명했지만, 다음 날 동료가 5분 늦자 "저 사람은 원래 시간 관념이 부족하고 게을러"라고 평가했어요.`,
+        question: `이처럼 나와 타인의 행동 원인을 다르게 설명하는 귀인 오류는 무엇일까요?`,
+        options: [
+          `행위자-관찰자 편향`,
+          `근본적 귀인 오류`,
+          `자존적 편향`,
+          `라벨링 효과`
+        ],
+        answer: 0,
+        explanation: `내가 한 행동은 상황(외부) 탓으로, 남이 한 행동은 성향(내부) 탓으로 다르게 설명하는 경향을 '행위자-관찰자 편향'이라고 해요. '나 vs 타인'을 비교하는 것이 핵심이에요.`,
+        wrongAnalysis: `② 근본적 귀인 오류는 '남을 볼 때만' 상황 요인을 과소평가하고 내부 요인을 과대평가하는 경향이에요. ③ 자존적 편향은 성공·실패 결과에 따라 귀인이 달라지는 현상이에요.`,
+        tip: `구분 팁: 근본적 귀인 오류 = 남만 볼 때 / 행위자-관찰자 편향 = 나(상황) vs 남(성향) 비교!`
+      },
+      {
+        id: `q6`,
+        chapter: `ch2`,
+        type: `scenario`,
+        concept: `자존적 편향`,
+        scenario: `공모전에서 대상에 뽑히자 태호 씨는 "역시 내 기획력과 밤샘 노력이 뛰어나서 받은 거야"라고 말했어요. 하지만 다음 공모전에서 탈락하자 "이번 심사 기준이 엉망이고 운이 너무 없었어"라며 외부 탓으로 돌렸어요.`,
+        question: `자존감을 지키기 위해 성공과 실패의 원인을 다르게 돌리는 이 편향은 무엇일까요?`,
+        options: [
+          `자존적 편향`,
+          `행위자-관찰자 편향`,
+          `근본적 귀인 오류`,
+          `감정적 추론`
+        ],
+        answer: 0,
+        explanation: `자존감을 보호하려고 성공은 내 덕(능력·노력 등 내부 요인), 실패는 외부 탓(운·환경·타인)으로 돌리는 경향을 '자존적 편향'이라고 해요.`,
+        wrongAnalysis: `② 행위자-관찰자 편향은 나 vs 타인의 차이를 설명하고, ③ 근본적 귀인 오류는 타인의 행동을 내부 성향 탓으로 보는 편향이에요. 성공·실패 결과에 따라 달라진다면 자존적 편향이에요.`,
+        tip: `암기 포인트: 자존적 편향 = 성공은 내 덕(내부), 실패는 남·환경 탓(외부)!`
+      },
+      {
+        id: `q7`,
+        chapter: `ch2`,
+        type: `concept`,
+        concept: `조하리의 창 (Johari's Window)`,
+        scenario: `선배가 후배에게 "발표할 때 긴장하면 말끝을 흐리는 습관이 있어요. 끝까지 또박또박 말하면 훨씬 설득력이 좋을 거예요"라고 조언했고, 후배는 이를 기꺼이 받아들여 고치기로 했어요.`,
+        question: `조하리의 창 관점에서 후배의 태도는 어느 창을 줄여서 '열린 창'을 넓히는 행동일까요?`,
+        options: [
+          `보이지 않는 창 (맹목 영역) 축소`,
+          `숨겨진 창 (은폐 영역) 축소`,
+          `미지의 창 (잠재 영역) 축소`,
+          `열린 창 (개방 영역) 축소`
+        ],
+        answer: 0,
+        explanation: `타인은 알고 있지만 나만 모르는 나의 습관·말투 영역을 '보이지 않는 창(맹목 영역)'이라고 해요. 타인의 피드백을 수용하면 보이지 않는 창이 줄어들고 열린 창이 넓어져요.`,
+        wrongAnalysis: `② 숨겨진 창(은폐 영역)은 내가 비밀이나 속마음을 털어놓는 '자기 개방'을 통해 줄어들어요. ③ 미지의 창은 나와 타인 모두 모르는 잠재 가능성 영역이에요.`,
+        tip: `암기 공식: 자기 개방 → 숨겨진 창↓ / 피드백 수용 → 보이지 않는 창↓ → 둘 다 열린 창↑`
+      },
+      {
+        id: `q8`,
+        chapter: `ch3`,
+        type: `scenario`,
+        concept: `REBT (ABC 모델)`,
+        scenario: `복도에서 친한 동기가 인사 없이 그냥 지나갔어요(사건). 이때 "쟤가 나를 싫어하나 보다"라고 생각하면 서운함을 느끼고 연락을 피하게 되지만, "급한 일이 있어서 못 봤나 보다"라고 생각하면 별다른 서운함 없이 자연스럽게 먼저 안부를 묻게 돼요.`,
+        question: `엘리스(Ellis)의 REBT(합리정서행동치료) 모델이 강조하는 핵심 원리로 가장 옳은 것은 무엇일까요?`,
+        options: [
+          `사건 자체가 아니라 사건에 대한 인식(해석·신념)이 정서와 행동을 결정한다.`,
+          `정서적 반응이 먼저 일어나야 비로소 사건에 대한 인지적 해석이 시작된다.`,
+          `부정적 감정을 피하려면 사건의 원인 자체를 외부 환경으로 귀인해야 한다.`,
+          `감정과 행동은 과거의 고정된 성격 유형에 의해 이미 결정되어 있다.`
+        ],
+        answer: 0,
+        explanation: `REBT의 ABC 모델(사건 A → 신념/인식 B → 정서·행동 결과 C)에 따르면, 우리의 감정과 행동은 사건 자체가 아니라 그 사건을 어떻게 인식하고 해석하느냐에 따라 달라져요.`,
+        wrongAnalysis: `REBT는 인지적 해석(B)의 변화를 통해 정서와 행동(C)을 바꿀 수 있다고 보며, 사건이나 성격이 결과를 일방적으로 고정한다고 보지 않아요.`,
+        tip: `암기 포인트: REBT = 사건(A)이 아니라 해석·인식(B)이 정서·행동(C)을 결정!`
+      },
+      {
+        id: `q9`,
+        chapter: `ch3`,
+        type: `scenario`,
+        concept: `파국화 & 감정적 추론`,
+        scenario: `중요한 발표를 하던 도중 잠깐 말이 막힌 수빈 씨는 "이제 다 망했고 나는 이번 평가에서 완전히 끝났어"라고 생각했어요. 이어서 손이 떨리자 "이렇게 불안한 걸 보니 분명 좋지 않은 결과가 나올 거야"라고 확신했어요.`,
+        question: `수빈 씨의 두 가지 사고 오류를 순서대로 바르게 연결한 것은 무엇일까요?`,
+        options: [
+          `파국화 — 감정적 추론`,
+          `감정적 추론 — 파국화`,
+          `임의적 추론 — 개인화`,
+          `이분법적 사고 — 행위자 편향`
+        ],
+        answer: 0,
+        explanation: `작은 실수를 최악의 결과로 확대 해석하는 사고는 '파국화', 느끼는 감정(불안, 죄책감 등)을 곧 사실의 증거로 삼는 오류는 '감정적 추론'이에요.`,
+        wrongAnalysis: `순서가 바뀐 ②번에 주의하세요! "다 망했고 끝났어"는 최악을 상상하는 파국화이고, "불안하니까 나쁜 일이 생길 거야"는 느낌을 사실로 착각하는 감정적 추론이에요.`,
+        tip: `암기 포인트: 파국화(작은 일→최악 상상) · 감정적 추론(느낌 = 사실의 증거로 착각)`
+      },
+      {
+        id: `q10`,
+        chapter: `ch3`,
+        type: `concept`,
+        concept: `사회적 침투 이론 (폭과 깊이)`,
+        question: `알트만과 테일러(Altman & Taylor)의 '사회적 침투 이론'에 대한 설명으로 가장 올바른 것은 무엇일까요?`,
+        options: [
+          `관계 초기에는 대화 주제의 범위인 '폭(breadth)'이 먼저 넓어지고, 친밀해질수록 '깊이(depth)'가 더해진다.`,
+          `자기 개방의 '깊이'가 먼저 깊어진 뒤에야 일상적인 대화의 '폭'이 넓어질 수 있다.`,
+          `'폭'은 공유하는 감정의 개인적 수준을, '깊이'는 대화 주제의 가짓수를 의미한다.`,
+          `관계는 한 번 친밀해지면 양파 껍질이 두꺼워지듯 자기 개방을 점차 줄여나간다.`
+        ],
+        answer: 0,
+        explanation: `사회적 침투 이론은 관계가 양파 껍질을 벗기듯 자기 개방이 확대되며 친밀해진다고 설명해요. 관계 초기엔 취미·학교·일상 등 주제의 '폭(breadth)'이 먼저 넓어지고, 친밀해질수록 가치관·깊은 감정 등 '깊이(depth)'가 더해져요.`,
+        wrongAnalysis: `② 초기부터 깊은 속마음을 바로 나누지는 않아요. ③ 폭과 깊이의 정의가 서로 바뀌었어요. ④ 자기 개방이 줄어드는 것이 아니라 껍질을 벗기듯 확대돼요.`,
+        tip: `암기 포인트: 폭(주제 범위) 먼저 넓어지고 → 깊이(개인적·친밀 수준)가 나중에 깊어져요!`
+      },
+      {
+        id: `q11`,
+        chapter: `ch4`,
+        type: `scenario`,
+        concept: `의사소통 잡음(Noise) 4종`,
+        scenario: `비대면 화상 회의 중 다음과 같은 4가지 방해 요소가 발생했어요. (A) 옆 공사장의 드릴 소리 때문에 말이 잘 안 들림 / (B) 점심을 굶어 배가 고프고 두통이 옴 / (C) "저 사람 말은 늘 뻔하지"라는 선입견으로 집중하지 않음 / (D) 발표자가 전문 약어를 설명 없이 남발해 이해하지 못함`,
+        question: `이 중 의사소통의 '심리적 소음'에 해당하는 사례는 무엇일까요?`,
+        options: [
+          `(C) 선입견 때문에 상대의 말에 집중하지 않음`,
+          `(A) 공사장의 드릴 소리`,
+          `(B) 배고픔과 두통`,
+          `(D) 전문 약어 남발로 인한 이해 어려움`
+        ],
+        answer: 0,
+        explanation: `감정, 편견, 선입견, 관심 부족 등 마음속에서 일어나는 방해 요소를 '심리적 소음'이라고 해요. (C)의 "저 사람 말은 뻔해"라는 선입견이 대표적인 심리적 소음이에요.`,
+        wrongAnalysis: `(A)는 환경·기기의 '물리적 소음', (B)는 신체 상태에 의한 '생리적 소음', (D)는 단어 선택과 표현 차이로 생기는 '언어적 소음'이에요.`,
+        tip: `암기 포인트: 잡음 4종 = 물리(환경·기기) · 생리(신체 상태) · 심리(감정·선입견) · 언어(어휘·전문용어)`
+      },
+      {
+        id: `q12`,
+        chapter: `ch4`,
+        type: `scenario`,
+        concept: `BIF 피드백 공식`,
+        scenario: `팀원이 정례 회의에 10분 지각해 주요 안건 시작이 늦어졌어요. 팀장은 비난이나 감정 섞인 평가 대신 사실 중심으로 피드백을 전달하려고 해요.`,
+        question: `BIF 피드백 공식(Behavior-Impact-Feedback)에 가장 잘 맞게 전달한 문장은 무엇일까요?`,
+        options: [
+          `"오늘 회의에 10분 늦으셨고, 그 사이 안건 논의가 지연됐습니다. 앞으로는 시작 5분 전에 와 주시면 좋겠는데, 어떻게 생각하세요?"`,
+          `"매번 회의에 지각하시는 걸 보니 업무 의욕이 없으신 것 같아요. 다음부터는 절대 늦지 마세요."`,
+          `"요즘 다들 바쁜 건 알지만, 이렇게 지각하시면 팀 사기가 떨어져요. 반성 좀 하셨으면 합니다."`,
+          `"오늘 회의 분위기가 어수선해서 진행이 안 됐어요. 앞으로는 다들 알아서 시간 관리 잘합시다."`
+        ],
+        answer: 0,
+        explanation: `BIF 공식은 관찰한 구체적 행동(B: 회의 10분 지각) → 그 행동이 미친 영향(I: 안건 논의 지연) → 바라는 개선 제안과 상대 의견 확인(F: 시작 5분 전 도착 제안 및 의견 묻기) 순으로 판단·비난 없이 전달해요.`,
+        wrongAnalysis: `② "의욕이 없으신 것 같아요"는 사실이 아니라 추측과 비난이에요. ③ 구체적 행동과 영향 없이 감정적 질책을 했어요. ④ 주어가 모호하고 구체적 제안과 의견 확인이 빠져 있어요.`,
+        tip: `암기 포인트: B(구체적 행동) → I(미친 영향) → F(개선 제안 + 상대 의견 확인)`
+      },
+      {
+        id: `q13`,
+        chapter: `ch4`,
+        type: `concept`,
+        concept: `BIF 피드백의 F 단계`,
+        question: `BIF 피드백 공식의 마지막 단계인 'F(Feedback)'에서 일방적인 지시와 구분되는 핵심 요소로 옳은 것은 무엇일까요?`,
+        options: [
+          `바라는 개선 행동·제안을 전달한 뒤 상대방의 의견을 함께 확인한다.`,
+          `상대방의 성격적 결함을 짚어주어 재발 가능성을 원천 차단한다.`,
+          `행동이 일어난 과거의 원인부터 추궁하여 잘못을 인정받는다.`,
+          `개선 방향은 상대가 스스로 깨닫도록 구체적 제안 없이 대화를 끝낸다.`
+        ],
+        answer: 0,
+        explanation: `BIF의 F 단계는 단순히 "앞으로 이렇게 하세요"라고 지시하는 것이 아니라, 바라는 개선 행동과 제안을 분명히 전달하고 "어떻게 생각하세요?"처럼 상대의 의견을 확인하며 합의점을 찾는 단계예요.`,
+        wrongAnalysis: `성격 비난(②)이나 과거 추궁(③)은 피드백의 본질에서 벗어나며, 구체적 제안 없이 끝내는 것(④)도 행동 변화를 이끌기 어려워요.`,
+        tip: `암기 포인트: F(Feedback) = 개선 제안 전달 + "어떻게 생각하세요?" 상대 의견 확인!`
+      },
+      {
+        id: `q14`,
+        chapter: `ch6`,
+        type: `scenario`,
+        concept: `GROW 코칭 모델`,
+        scenario: `업무 목표 달성에 어려움을 겪는 후배와의 코칭 면담에서 선배 코치가 다음과 같이 질문했어요. "지금까지 프로젝트가 어느 단계까지 진행되었고, 현재 가장 방해가 되는 요소는 무엇인가요?"`,
+        question: `선배의 질문은 GROW 코칭 모델 4단계 중 어느 단계에 해당할까요?`,
+        options: [
+          `R — Reality (현재 상태)`,
+          `G — Goal (목표)`,
+          `O — Options (대안 탐색)`,
+          `W — Will (실행의지)`
+        ],
+        answer: 0,
+        explanation: `현재 어디까지 와 있는지, 가진 자원과 방해물(장애물)이 무엇인지 객관적으로 파악하는 질문은 'R(Reality, 현재 상태)' 단계에 해당해요.`,
+        wrongAnalysis: `G(목표)는 "이번 대화에서 무엇을 얻고 싶으세요?", O(대안 탐색)는 "할 수 있는 방법에는 어떤 것들이 있을까요?", W(실행의지)는 "언제, 무엇부터 시작하시겠어요?"로 질문해요.`,
+        tip: `암기 포인트: 코칭은 답을 알려주지 않고 질문으로 스스로 답을 찾게 돕는 대화 모델!`
+      },
+      {
+        id: `q15`,
+        chapter: `ch6`,
+        type: `concept`,
+        concept: `GROW 모델 순서와 질문`,
+        question: `GROW 코칭 모델의 단계별 의미와 대표 질문 연결이 올바르지 않은 것은 무엇일까요?`,
+        options: [
+          `O(Options) — "언제, 무엇부터 바로 시작하시겠어요?"`,
+          `G(Goal) — "이번 대화를 통해 무엇을 얻고 싶으세요?"`,
+          `R(Reality) — "현재 어디까지 와 있고, 무엇이 방해되나요?"`,
+          `W(Will) — 선택한 실행 방안의 구체적 실천 약속을 이끌어낸다.`
+        ],
+        answer: 0,
+        explanation: `"언제, 무엇부터 시작하시겠어요?"는 선택한 방안의 구체적 실행 약속을 확인하는 마지막 단계인 'W(Will, 실행의지)'의 질문이에요. O(Options)에서는 "할 수 있는 방법에는 어떤 것들이 있을까요?"처럼 가능한 대안을 폭넓게 탐색해요.`,
+        wrongAnalysis: `G(Goal), R(Reality), W(Will)에 대한 설명은 모두 정확해요.`,
+        tip: `암기 포인트: G(목표) → R(현재·장애물) → O(폭넓은 대안) → W(언제·무엇부터 실행 약속)`
+      },
+      {
+        id: `q16`,
+        chapter: `ch7`,
+        type: `concept`,
+        concept: `원 패키지 메시지 구성`,
+        question: `하이브리드 근무 환경에서 메신저·메일 등 비동기 소통의 왕복 횟수를 줄이기 위한 '원 패키지 메시지'의 4가지 필수 구성 요소로 옳은 것은 무엇일까요?`,
+        options: [
+          `배경 + 구체적 질문 + 참고 자료 + 기한`,
+          `인사말 + 근황 토크 + 일정 문의 + 마무리 인사`,
+          `결론 요약 + 감정 호소 + 대안 목록 + 사과문`,
+          `상대 이름 + 문제 제기 + 책임 소재 + 즉시 회신 요청`
+        ],
+        answer: 0,
+        explanation: `'원 패키지 메시지'는 한 번의 메시지로 상대가 바로 답할 수 있도록 [배경 + 구체적 질문 + 참고 자료 + 기한]을 모두 담아 보내는 작성법이에요. 불필요한 되물음을 막아 시간 낭비를 줄여요.`,
+        wrongAnalysis: `"혹시 시간 되세요?"처럼 인사나 근황만 먼저 보내면 상대가 되묻게 되어 메신저 왕복이 불필요하게 늘어나요.`,
+        tip: `암기 포인트: 원 패키지 4요소 = 배경 + 구체적 질문 + 참고 자료 + 기한`
+      },
+      {
+        id: `q17`,
+        chapter: `ch7`,
+        type: `scenario`,
+        concept: `원 패키지 메시지 실전 적용`,
+        scenario: `재택근무 중인 민지 씨는 타 팀 박 대리에게 보고서 수치 확인을 요청하려고 메신저를 켰어요.`,
+        question: `비동기 소통 효율을 높이는 '원 패키지 메시지'로 가장 모범적인 것은 무엇일까요?`,
+        options: [
+          `"박 대리님, A 프로젝트 보고서 검토 중입니다. 3페이지 매출 수치 출처가 최신본인지 확인 부탁드립니다. 관련 파일 첨부드렸으며, 오늘 17시까지 회신 주시면 감사하겠습니다."`,
+          `"박 대리님, 혹시 지금 잠시 시간 되세요? A 프로젝트 관련해 여쭤볼 게 있어서요."`,
+          `"대리님, 제가 보고서를 보고 있는데 매출 수치가 이상한 것 같습니다. 확인 후 연락 주세요."`,
+          `"A 프로젝트 보고서 파일 보내드립니다. 시간 되실 때 꼼꼼히 봐주시고 의견 주세요!"`
+        ],
+        answer: 0,
+        explanation: `①번은 배경(A 프로젝트 보고서 검토 중), 구체적 질문(3페이지 매출 수치 출처 확인), 참고 자료(관련 파일 첨부), 기한(오늘 17시까지)이 한 메시지에 모두 담겨 있어 수신자가 바로 답할 수 있어요.`,
+        wrongAnalysis: `②번은 되물음을 유발하는 대표적인 나쁜 예이고, ③번은 구체적 위치(페이지)·자료·기한이 빠져 있어요. ④번은 무엇을 확인해야 하는지 질문과 기한이 없어요.`,
+        tip: `암기 포인트: "혹시 시간 되세요?" 금지! 한 번에 배경·질문·자료·기한까지 담아 보내기`
+      },
+      {
+        id: `q18`,
+        chapter: `ch8`,
+        type: `scenario`,
+        concept: `PREP 설득 구조`,
+        scenario: `팀 회의에서 주간 업무 보고 방식을 개편하자고 제안하며 다음과 같이 발표했어요. "업무 공유 방식을 노션 비동기 보고로 전환해야 합니다. 회의 시간이 주당 2시간 절약되기 때문입니다. 실제로 디자인팀이 지난달 적용해 회의 피로도가 40% 줄었습니다. 따라서 다음 주부터 우리 팀도 비동기 보고를 도입합시다."`,
+        question: `위 발표에 활용된 두괄식 설득 구조는 무엇일까요?`,
+        options: [
+          `PREP (Point-Reason-Example-Point)`,
+          `BIF (Behavior-Impact-Feedback)`,
+          `GROW (Goal-Reality-Options-Will)`,
+          `LAST (Listen-Apologize-Solve-Thank)`
+        ],
+        answer: 0,
+        explanation: `결론 및 주장 선언(P: 전환해야 합니다) → 객관적 이유(R: 주당 2시간 절약) → 구체적 사례와 데이터(E: 디자인팀 피로도 40% 감소) → 핵심 재강조(P: 도입합시다)로 이어지는 전형적인 'PREP' 구조예요.`,
+        wrongAnalysis: `② BIF는 사실 기반 피드백 공식, ③ GROW는 코칭 질문 모델, ④ LAST는 불만 고객 응대 기법이에요.`,
+        tip: `암기 포인트: PREP = Point(결론) → Reason(이유) → Example(사례·데이터) → Point(재강조)`
+      },
+      {
+        id: `q19`,
+        chapter: `ch8`,
+        type: `scenario`,
+        concept: `3대 오프닝 기법`,
+        scenario: `발표 첫 30초에 청중의 집중을 끌어내기 위해 연사가 이렇게 입을 열었어요. "여러분, 혹시 어제 자기 전 마지막으로 본 화면이 스마트폰은 아니었나요? 저는 요즘 알람 대신 휴대폰을 보며 잠들곤 합니다."`,
+        question: `연사가 사용한 3대 오프닝 기법 중 이 예시에 해당하는 것은 무엇일까요?`,
+        options: [
+          `화두를 던지는 질문 (나-전달 형태 포함)`,
+          `충격적 통계`,
+          `스토리텔링 (육하원칙 묘사)`,
+          `플러스 화법`
+        ],
+        answer: 0,
+        explanation: `청중이 "어, 내 얘기네?" 하고 집중하도록 질문과 나-전달(I-message) 형태로 화두를 던지는 것은 '화두를 던지는 질문' 기법이에요.`,
+        wrongAnalysis: `② 충격적 통계는 상식을 뒤흔드는 구체적 수치를 문장 맨 앞에 배치할 때, ③ 스토리텔링은 짧고 극적인 일화를 육하원칙에 맞게 시각적으로 묘사할 때 해당해요. ④ 플러스 화법은 서비스 화법(Ch.10)이에요.`,
+        tip: `암기 포인트: 3대 오프닝 = 충격적 통계(수치 맨 앞) · 화두 질문(나-전달) · 스토리텔링(육하원칙)`
+      },
+      {
+        id: `q20`,
+        chapter: `ch8`,
+        type: `concept`,
+        concept: `3대 오프닝 기법 작성 가이드`,
+        question: `프레젠테이션 첫 30초에 청중의 주의를 사로잡는 '3대 오프닝 기법'의 작성 가이드로 옳지 않은 것은 무엇일까요?`,
+        options: [
+          `충격적 통계는 발표의 몰입도를 위해 발표 말미(결론부)에 배치한다.`,
+          `화두를 던지는 질문은 청중이 자신의 이야기로 느끼도록 나-전달 형태로 구성한다.`,
+          `스토리텔링은 주제와 직결되는 일화를 육하원칙에 맞게 시각적으로 묘사한다.`,
+          `충격적 통계는 청중의 상식을 뒤흔들거나 위기감을 주는 구체적 수치를 활용한다.`
+        ],
+        answer: 0,
+        explanation: `충격적 통계 기법은 청중의 주의를 첫 30초에 붙잡기 위해 구체적인 수치를 '문장 맨 앞'에 배치해야 효과적이에요. 결론부에 두는 것이 아니랍니다.`,
+        wrongAnalysis: `② 화두 질문, ③ 스토리텔링, ④ 충격적 통계 수치 활용에 대한 설명은 모두 정확한 작성 가이드예요.`,
+        tip: `암기 포인트: 충격적 통계는 반드시 '문장 맨 앞'에 구체적 수치를 배치!`
+      },
+      {
+        id: `q21`,
+        chapter: `ch10`,
+        type: `scenario`,
+        concept: `감정노동 — 표면 연기 vs 내면 연기`,
+        scenario: `고객센터 상담원 서연 씨는 처음에는 속으로 화가 나도 겉으로만 미소 짓고 상냥한 말투를 유지했어요. 하지만 점점 겉과 속이 다른 '감정적 부조화'로 극심한 번아웃을 겪었죠. 이후에는 불만 고객을 "진상 고객"이 아니라 "불편을 겪어 내 도움이 꼭 필요한 사람"으로 관점을 바꾸어 진심으로 응대하려고 노력했더니 피로감이 크게 줄었어요.`,
+        question: `서연 씨가 초기에서 이후로 전환하며 활용한 개념을 순서대로 바르게 짝지은 것은 무엇일까요?`,
+        options: [
+          `표면 연기 → 내면 연기 (리프레이밍)`,
+          `내면 연기 → 표면 연기 (감정적 부조화)`,
+          `표면 연기 → 파국화 (감정적 추론)`,
+          `감정적 추론 → 플러스 화법`
+        ],
+        answer: 0,
+        explanation: `실제 감정은 그대로 둔 채 겉으로만 표정·말투를 꾸미는 것은 '표면 연기'(부조화·소진·냉소주의 유발)예요. 반면 상황의 의미를 다르게 받아들이는 '리프레이밍'을 통해 실제로 그 감정을 느끼려 노력하는 것은 '내면 연기'로, 소진이 훨씬 적어요.`,
+        wrongAnalysis: `내면 연기가 소진이 적은 진정성 있는 접근이고, 표면 연기가 겉만 꾸미다 번아웃으로 이어지는 방식이에요.`,
+        tip: `암기 포인트: 표면 연기(겉만 꾸밈→부조화·번아웃) vs 내면 연기(리프레이밍으로 마음까지 전환)`
+      },
+      {
+        id: `q22`,
+        chapter: `ch10`,
+        type: `scenario`,
+        concept: `LAST 기법`,
+        scenario: `배송이 이틀이나 늦어져 화가 많이 난 고객이 매장으로 전화를 걸어왔어요.`,
+        question: `불만 고객 응대 4단계인 'LAST 기법'의 순서에 맞게 응대한 흐름으로 옳은 것은 무엇일까요?`,
+        options: [
+          `"많이 불편하셨겠습니다" (경청) → "배송 지연으로 불편을 드려 죄송합니다" (사과) → "오늘 중으로 퀵 배송 재발송해 드리겠습니다" (해결) → "말씀해 주셔서 감사합니다. 도착 후 다시 연락드리겠습니다" (감사)`,
+          `"배송 지연 죄송합니다" (사과) → "택배사 사정이라 어쩔 수 없었습니다" (해명) → "내일쯤 도착할 겁니다" (안내) → "감사합니다" (종료)`,
+          `"오늘 재발송해 드리겠습니다" (해결) → "많이 불편하셨지요" (경청) → "불편 드려 죄송합니다" (사과) → "확인 감사합니다" (감사)`,
+          `"저희 규정은 환불 불가입니다" (규정 안내) → "죄송합니다" (사과) → "불편하셨겠습니다" (경청) → "감사합니다" (감사)`
+        ],
+        answer: 0,
+        explanation: `LAST 기법은 L(Listen: 비판단적 경청과 감정 반영) → A(Apologize: 책임 인정과 진정성 있는 사과) → S(Solve: 신속하고 구체적인 대안 제시) → T(Thank: 피드백 감사와 사후 관리)의 4단계로 진행돼요.`,
+        wrongAnalysis: `② 택배사 탓으로 돌리며 해결책이 없어요. ③ 경청보다 해결이 먼저 나오고 사과가 뒤로 밀렸어요. ④ 거절 규정부터 말해 감정을 악화시켰어요.`,
+        tip: `암기 포인트: L(경청·공감) → A(사과) → S(신속한 해결) → T(감사·사후관리)`
+      },
+      {
+        id: `q23`,
+        chapter: `ch10`,
+        type: `scenario`,
+        concept: `서비스 화법 & 사물 존칭 오류`,
+        scenario: `카페와 의류 매장에서 직원들이 고객에게 아래와 같이 안내하고 있어요. (ㄱ) "주문하신 아메리카노 나오셨습니다." / (ㄴ) "고객님, 찾으시는 사이즈가 없으십니다." / (ㄷ) "지금은 재고가 없지만, 다음 주 월요일에 입고되니 그때 바로 안내드리겠습니다." / (ㄹ) "결제 도와드리겠습니다."`,
+        question: `올바른 존칭어 사용 및 서비스 화법(긍정형 제안)에 해당하는 것만을 고른 것은 무엇일까요?`,
+        options: [
+          `(ㄷ), (ㄹ)`,
+          `(ㄱ), (ㄴ)`,
+          `(ㄱ), (ㄷ)`,
+          `(ㄴ), (ㄹ)`
+        ],
+        answer: 0,
+        explanation: `높여야 할 대상은 사람이지 사물이나 상황이 아니에요. (ㄱ) '커피 나오셨습니다' → '나왔습니다', (ㄴ) '사이즈가 없으십니다' → '없습니다'가 맞아요. (ㄷ)은 거절 대신 가능한 대안을 제시하는 '긍정형 제안', (ㄹ)은 사람을 향한 올바른 표현이에요.`,
+        wrongAnalysis: `(ㄱ)과 (ㄴ)은 각각 커피(사물)와 사이즈(사물·상태)를 높인 대표적인 '사물 존칭' 오류예요.`,
+        tip: `암기 포인트: 사물 존칭 X ("나왔습니다", "없습니다") / 플러스 화법은 부정 먼저, 긍정 나중!`
+      },
+      {
+        id: `q24`,
+        chapter: `ch10`,
+        type: `scenario`,
+        concept: `클레임 vs 컴플레인`,
+        scenario: `쇼핑몰 고객센터에 두 건의 문의가 접수되었어요. [사례 A] "배송받은 그릇이 깨져서 왔습니다. 교환해 주세요." / [사례 B] "상담원 말투가 너무 딱딱해서 기분이 상했네요. 응대가 불쾌합니다."`,
+        question: `[사례 A]와 [사례 B]의 구분 및 적절한 대응 전략을 바르게 연결한 것은 무엇일까요?`,
+        options: [
+          `A는 클레임(사실 확인 후 교환·환불 등 구체적 해결), B는 컴플레인(공감·경청으로 감정 해소 후 대안 제시)`,
+          `A는 컴플레인(감정 공감 우선), B는 클레임(즉시 현금 보상)`,
+          `A와 B 모두 객관적 결함이므로 클레임에 해당한다.`,
+          `A와 B 모두 주관적 불만이므로 컴플레인에 해당한다.`
+        ],
+        answer: 0,
+        explanation: `제품·서비스의 명확한 하자나 약속 불이행처럼 '객관적 실수·결함'에 대한 정당한 요구는 '클레임(Claim)'이며 사실 확인 후 보상·교환·환불로 해결해요. 반면 기대와 다른 느낌이나 태도에 대한 '주관적 불만족·감정 표현'은 '컴플레인(Complain)'으로 공감과 경청을 통해 감정을 해소하는 것이 핵심이에요.`,
+        wrongAnalysis: `클레임(객관적 하자)과 컴플레인(주관적 불만)의 성격과 대응 초점이 서로 다르다는 점을 꼭 구분해야 해요.`,
+        tip: `암기 포인트: 클레임(Claim) = 객관적 실수·결함 / 컴플레인(Complain) = 주관적 불만·태도`
+      }
+    ];
+
+    const CONCEPT_SUMMARIES = [
+      {
+        chapter: `ch1`,
+        title: `Ch.1 · 자아이해와 디지털 정체성`,
+        items: [
+          {
+            term: `라벨링 효과 (낙인 효과)`,
+            desc: `특정 꼬리표(라벨)를 붙이면 그 사람이 라벨대로 행동하거나 라벨에 맞춰서만 상대를 해석하는 현상(자기충족적 예언).`,
+            point: `포인트: MBTI 유형은 경향일 뿐, 사람을 가두는 라벨이 아님`
+          },
+          {
+            term: `행동적 유연성`,
+            desc: `상황과 상대에 따라 속도·표현·결정 스타일 등 자신의 소통 방식을 조절하는 능력 (예: 상사에겐 두괄식, 동료에겐 배경부터).`,
+            point: `포인트: 라벨링의 해법 = 유형을 알되 행동은 유연하게`
+          }
+        ]
+      },
+      {
+        chapter: `ch2`,
+        title: `Ch.2 · 타인이해와 관계`,
+        items: [
+          {
+            term: `인지적 왜곡 3종 (Beck)`,
+            desc: `① 임의적 추론(근거 없이 부정 단정) · ② 개인화(무관한 일을 내 탓으로 연결) · ③ 이분법적 사고(흑백/전부 아니면 전무).`,
+            point: `포인트: 근거 없는 단정(임의) vs 내 탓(개인화) vs 흑백(이분법)`
+          },
+          {
+            term: `3대 귀인 오류`,
+            desc: `① 근본적 귀인 오류(타인 행동 시 상황 과소·성향 과대평가) · ② 행위자-관찰자 편향(나=상황 탓, 남=성향 탓) · ③ 자존적 편향(성공=내 덕, 실패=외부 탓).`,
+            point: `구분 팁: 근본적(남만) / 행위자-관찰자(나 vs 남 비교) / 자존적(성공·실패 결과)`
+          },
+          {
+            term: `조하리의 창 (Johari's Window)`,
+            desc: `열린 창(나○·남○), 보이지 않는 창/맹목(나×·남○), 숨겨진 창/은폐(나○·남×), 미지의 창/잠재(나×·남×).`,
+            point: `암기: 자기 개방 → 숨겨진 창↓ / 피드백 수용 → 보이지 않는 창↓ → 둘 다 열린 창↑`
+          }
+        ]
+      },
+      {
+        chapter: `ch3`,
+        title: `Ch.3 · 대인관계 형성과 알고리즘 편향`,
+        items: [
+          {
+            term: `인식-정서-행동 (REBT · ABC 모델)`,
+            desc: `사건(A) 자체가 아니라 그 사건을 어떻게 인식·해석(B)하느냐에 따라 정서와 행동 결과(C)가 결정된다는 엘리스(Ellis)의 모델.`,
+            point: `포인트: 해석을 바꾸면 감정과 행동도 달라짐`
+          },
+          {
+            term: `파국화 & 감정적 추론`,
+            desc: `파국화는 작은 실수를 최악의 결과로 확대 해석하는 사고. 감정적 추론은 느끼는 감정을 곧 사실의 증거로 삼는 오류.`,
+            point: `포인트: 파국화(최악 상상) · 감정적 추론(느낌 = 사실로 착각)`
+          },
+          {
+            term: `사회적 침투 이론 (폭과 깊이)`,
+            desc: `관계는 양파 껍질을 벗기듯 자기 개방이 확대되며 친밀해짐. 폭(breadth)은 주제 범위, 깊이(depth)는 개인적·친밀 수준.`,
+            point: `포인트: 관계 초기엔 폭이 먼저 넓어지고, 친밀해질수록 깊이가 더해짐`
+          }
+        ]
+      },
+      {
+        chapter: `ch4`,
+        title: `Ch.4 · 의사소통의 이해`,
+        items: [
+          {
+            term: `의사소통 잡음(Noise) 4종`,
+            desc: `① 물리적 소음(주변 소음, 통신 끊김) · ② 생리적 소음(피곤, 배고픔, 두통) · ③ 심리적 소음(감정, 선입견, 편견) · ④ 언어적 소음(전문용어, 모호한 표현).`,
+            point: `포인트: 선입견·화남은 심리적 소음, 피곤·두통은 생리적 소음`
+          },
+          {
+            term: `BIF 피드백 공식`,
+            desc: `판단·비난 없이 사실 중심으로 전하는 3단계 틀: B(관찰한 구체적 행동) → I(그 행동이 미친 영향) → F(바라는 개선 제안 + 상대 의견 확인).`,
+            point: `포인트: F 단계에서는 반드시 상대방의 의견을 함께 확인하기`
+          }
+        ]
+      },
+      {
+        chapter: `ch6`,
+        title: `Ch.6 · 성장과 변화를 이끄는 코칭 기술`,
+        items: [
+          {
+            term: `GROW 코칭 모델`,
+            desc: `코치가 질문을 통해 상대가 스스로 답을 찾도록 돕는 4단계: G(Goal 목표) → R(Reality 현재 상태·장애물) → O(Options 대안 탐색) → W(Will 실행의지·약속).`,
+            point: `포인트: 답을 알려주는 것이 아니라 질문으로 끌어내는 것이 핵심`
+          }
+        ]
+      },
+      {
+        chapter: `ch7`,
+        title: `Ch.7 · 하이브리드 시대의 조직 커뮤니케이션`,
+        items: [
+          {
+            term: `원 패키지 메시지`,
+            desc: `비동기 소통(메신저·메일)에서 한 번의 메시지로 상대가 바로 답할 수 있도록 필요한 정보를 모두 담아 왕복을 줄이는 작성법.`,
+            point: `구성: 배경 + 구체적 질문 + 참고 자료 + 기한 ("혹시 시간 되세요?" 지양)`
+          }
+        ]
+      },
+      {
+        chapter: `ch8`,
+        title: `Ch.8 · 프레젠테이션과 스피치 기술`,
+        items: [
+          {
+            term: `PREP 구조`,
+            desc: `결론부터 말하는 두괄식 설득 틀: Point(결론·주장) → Reason(객관적 근거·이유) → Example(구체적 사례·데이터) → Point(핵심 재강조).`,
+            point: `포인트: Ch.4 의사소통의 이해와 Ch.8 스피치 구조화 모두에 연결됨`
+          },
+          {
+            term: `3대 오프닝 기법 (첫 30초)`,
+            desc: `① 충격적 통계(구체적 수치를 문장 맨 앞에 배치) · ② 화두를 던지는 질문(나-전달 I-message 형태) · ③ 스토리텔링(일화를 육하원칙으로 시각적 묘사).`,
+            point: `포인트: 첫 30초에 청중의 주의를 사로잡는 3가지 전략`
+          }
+        ]
+      },
+      {
+        chapter: `ch10`,
+        title: `Ch.10 · 고객 만족을 위한 서비스 커뮤니케이션`,
+        items: [
+          {
+            term: `감정노동: 표면 연기 vs 내면 연기`,
+            desc: `표면 연기(겉만 꾸밈 → 감정적 부조화·소진·냉소주의) vs 내면 연기(리프레이밍으로 상황을 진심으로 다르게 받아들여 소진이 적음).`,
+            point: `리프레이밍 예: "진상 고객" → "불편을 겪어 도움이 필요한 사람"`
+          },
+          {
+            term: `LAST 기법 (불만 고객 응대)`,
+            desc: `L(Listen 경청·감정 반영) → A(Apologize 책임 인정·사과) → S(Solve 신속하고 구체적 대안) → T(Thank 감사·사후 관리).`,
+            point: `포인트: 경청과 공감으로 먼저 감정을 수용한 뒤 사과하고 해결책 제시`
+          },
+          {
+            term: `서비스 화법 · 쿠션어 · 사물 존칭`,
+            desc: `플러스 화법(부정 먼저, 긍정 나중) · 긍정형 제안(대안 안내) · 쿠션어(죄송하지만, 번거로우시겠지만) · 사물 존칭 금지("커피 나오셨습니다" X → "나왔습니다" O).`,
+            point: `포인트: 높여야 할 대상은 사람이지 사물·상황이 아님`
+          },
+          {
+            term: `클레임 vs 컴플레인`,
+            desc: `클레임(Claim)은 객관적 실수·결함에 대한 정당한 요구(사실 확인·보상/교환), 컴플레인(Complain)은 주관적 불만족·태도에 대한 감정 표현(공감·경청).`,
+            point: `구분: 클레임(객관적 하자) vs 컴플레인(주관적 불만족)`
+          }
+        ]
+      }
+    ];
+
+    let appState = {
+      activeTab: `quiz`,
+      selectedChapter: `all`,
+      selectedType: `all`,
+      gradingMode: `instant`,
+      isShuffled: false,
+      questionOrder: QUESTIONS.map((q) => q.id),
+      currentIndex: 0,
+      answers: {},
+      pendingSelections: {},
+      wrongNoteIds: [],
+      wrongHistory: {},
+      elapsedSeconds: 0,
+      showResultSummary: false,
+      reviewMode: false,
+      reviewIds: [],
+      reviewIndex: 0,
+      reviewAnswers: {},
+      reviewPending: {}
+    };
+
+    let timerHandle = null;
+    let isPersisting = false;
+
+    function getQuestionById(id) {
+      return QUESTIONS.find((q) => q.id === id) || null;
+    }
+
+    function getChapterMeta(chapterId) {
+      return CHAPTERS.find((c) => c.id === chapterId) || CHAPTERS[0];
+    }
+
+    function getFilteredQuestions() {
+      if (appState.reviewMode) {
+        return appState.reviewIds
+          .map((id) => getQuestionById(id))
+          .filter((q) => q !== null);
+      }
+      const ordered = appState.questionOrder
+        .map((id) => getQuestionById(id))
+        .filter((q) => q !== null);
+
+      return ordered.filter((q) => {
+        const matchChapter = appState.selectedChapter === `all` || q.chapter === appState.selectedChapter;
+        const matchType = appState.selectedType === `all` || q.type === appState.selectedType;
+        return matchChapter && matchType;
+      });
+    }
+
+    function formatTime(totalSec) {
+      const mins = Math.floor(totalSec / 60);
+      const secs = totalSec % 60;
+      return `${String(mins).padStart(2, `0`)}:${String(secs).padStart(2, `0`)}`;
+    }
+
+    async function saveState() {
+      if (isPersisting) return;
+      isPersisting = true;
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState({
+            activeTab: appState.activeTab,
+            selectedChapter: appState.selectedChapter,
+            selectedType: appState.selectedType,
+            gradingMode: appState.gradingMode,
+            isShuffled: appState.isShuffled,
+            questionOrder: appState.questionOrder,
+            currentIndex: appState.currentIndex,
+            answers: appState.answers,
+            wrongNoteIds: appState.wrongNoteIds,
+            wrongHistory: appState.wrongHistory,
+            elapsedSeconds: appState.elapsedSeconds
+          });
+        }
+      } catch (err) {
+        // Ignore persistence errors silently in standalone previews
+      } finally {
+        isPersisting = false;
+      }
+    }
+
+    function updateSummaryStats() {
+      const totalCount = QUESTIONS.length;
+      const answeredKeys = Object.keys(appState.answers);
+      const solvedCount = answeredKeys.length;
+      const correctCount = answeredKeys.filter((id) => appState.answers[id] && appState.answers[id].isCorrect).length;
+      const wrongCount = appState.wrongNoteIds.length;
+
+      const progEl = document.getElementById(`stat-progress`);
+      if (progEl) progEl.textContent = `${solvedCount} / ${totalCount}`;
+
+      const accEl = document.getElementById(`stat-accuracy`);
+      if (accEl) {
+        if (solvedCount === 0) {
+          accEl.textContent = `—`;
+          accEl.className = `stat-value tabular`;
+        } else {
+          const pct = Math.round((correctCount / solvedCount) * 100);
+          accEl.textContent = `${pct}%`;
+          accEl.className = `stat-value tabular ${pct >= 70 ? `is-positive` : ``}`;
+        }
+      }
+
+      const wrongEl = document.getElementById(`stat-wrong`);
+      if (wrongEl) {
+        wrongEl.textContent = `${wrongCount}문제`;
+        wrongEl.className = `stat-value tabular ${wrongCount > 0 ? `is-error` : ``}`;
+      }
+
+      const navWrongBadge = document.getElementById(`nav-wrong-count`);
+      if (navWrongBadge) {
+        navWrongBadge.textContent = `${wrongCount}`;
+        navWrongBadge.className = `count-pill tabular ${wrongCount > 0 ? `has-wrong` : ``}`;
+      }
+
+      const timerEl = document.getElementById(`stat-timer`);
+      if (timerEl) timerEl.textContent = formatTime(appState.elapsedSeconds);
+    }
+
+    function renderChapterChips() {
+      const container = document.getElementById(`chapter-chips`);
+      if (!container) return;
+
+      container.innerHTML = CHAPTERS.map((ch) => {
+        const count = ch.id === `all`
+          ? QUESTIONS.length
+          : QUESTIONS.filter((q) => q.chapter === ch.id).length;
+        const isActive = appState.selectedChapter === ch.id;
+        return `<button type="button" class="filter-chip ${isActive ? `active` : ``}" onclick="selectChapter('${ch.id}')">${ch.short} <span class="chip-count tabular">${count}</span></button>`;
+      }).join(``);
+    }
+
+    function renderTabs() {
+      const tabs = [`quiz`, `wrong`, `concepts`];
+      tabs.forEach((t) => {
+        const btn = document.getElementById(`tab-${t}`);
+        const view = document.getElementById(`view-${t}`);
+        if (btn) {
+          if (appState.activeTab === t) btn.classList.add(`active`);
+          else btn.classList.remove(`active`);
+        }
+        if (view) {
+          if (appState.activeTab === t) view.classList.remove(`hidden`);
+          else view.classList.add(`hidden`);
+        }
+      });
+    }
+
+    function renderQuizView() {
+      renderChapterChips();
+
+      const typeSelect = document.getElementById(`type-select`);
+      if (typeSelect) typeSelect.value = appState.selectedType;
+
+      const gradingSelect = document.getElementById(`grading-select`);
+      if (gradingSelect) gradingSelect.value = appState.gradingMode;
+
+      const shuffleBtn = document.getElementById(`btn-shuffle`);
+      if (shuffleBtn) {
+        if (appState.isShuffled) shuffleBtn.classList.add(`is-active`);
+        else shuffleBtn.classList.remove(`is-active`);
+      }
+
+      const reviewBanner = document.getElementById(`review-banner`);
+      const reviewBannerText = document.getElementById(`review-banner-text`);
+      if (reviewBanner) {
+        if (appState.reviewMode) {
+          reviewBanner.classList.remove(`hidden`);
+          if (reviewBannerText) {
+            reviewBannerText.textContent = `오답노트 집중 복습 중이에요 (${appState.reviewIds.length}문제)`;
+          }
+        } else {
+          reviewBanner.classList.add(`hidden`);
+        }
+      }
+
+      const qContainer = document.getElementById(`question-container`);
+      const rContainer = document.getElementById(`result-container`);
+      if (!qContainer || !rContainer) return;
+
+      if (appState.showResultSummary) {
+        qContainer.classList.add(`hidden`);
+        rContainer.classList.remove(`hidden`);
+        renderResultSummary();
+        return;
+      }
+
+      rContainer.classList.add(`hidden`);
+      qContainer.classList.remove(`hidden`);
+
+      const list = getFilteredQuestions();
+      if (list.length === 0) {
+        qContainer.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon-wrap">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </div>
+            <h2>조건에 맞는 문제가 없어요</h2>
+            <p>선택하신 단원이나 유형 필터를 넓혀서 다시 확인해 볼까요?</p>
+            <button type="button" class="btn-compact btn-compact-primary" onclick="resetFilters()">전체 문제 보기</button>
+          </div>
+        `;
+        return;
+      }
+
+      const activeIdx = appState.reviewMode
+        ? Math.min(appState.reviewIndex, list.length - 1)
+        : Math.min(appState.currentIndex, list.length - 1);
+
+      if (appState.reviewMode) appState.reviewIndex = activeIdx;
+      else appState.currentIndex = activeIdx;
+
+      const q = list[activeIdx];
+      const answerMap = appState.reviewMode ? appState.reviewAnswers : appState.answers;
+      const pendingMap = appState.reviewMode ? appState.reviewPending : appState.pendingSelections;
+
+      const graded = answerMap[q.id] || null;
+      const pendingChoice = typeof pendingMap[q.id] === `number` ? pendingMap[q.id] : null;
+      const chMeta = getChapterMeta(q.chapter);
+      const progressPct = Math.round(((activeIdx + 1) / list.length) * 100);
+      const isInWrongNote = appState.wrongNoteIds.includes(q.id);
+
+      const optionsHtml = q.options.map((optText, idx) => {
+        let cls = `option-btn`;
+        let iconHtml = ``;
+        const isDisabled = graded !== null;
+
+        if (graded !== null) {
+          if (idx === q.answer) {
+            cls += ` is-correct`;
+            iconHtml = `<span class="option-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>`;
+          } else if (idx === graded.selected && !graded.isCorrect) {
+            cls += ` is-wrong`;
+            iconHtml = `<span class="option-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span>`;
+          } else {
+            cls += ` is-dimmed`;
+          }
+        } else if (pendingChoice === idx) {
+          cls += ` is-selected`;
+        }
+
+        return `
+          <button type="button" class="${cls}" ${isDisabled ? `disabled` : ``} onclick="handleOptionClick('${q.id}', ${idx})">
+            <span class="option-num tabular">${idx + 1}</span>
+            <span class="option-text">${optText}</span>
+            ${iconHtml}
+          </button>
+        `;
+      }).join(``);
+
+      const dotsHtml = list.map((item, idx) => {
+        const itemAns = answerMap[item.id];
+        let dotCls = `q-dot tabular`;
+        if (idx === activeIdx) dotCls += ` is-current`;
+        if (itemAns) dotCls += itemAns.isCorrect ? ` is-correct` : ` is-wrong`;
+        return `<button type="button" class="${dotCls}" aria-label="${idx + 1}번 문제로 이동" onclick="jumpToQuestion(${idx})">${idx + 1}</button>`;
+      }).join(``);
+
+      let feedbackHtml = ``;
+      if (graded !== null) {
+        const bannerCls = graded.isCorrect ? `is-correct` : `is-wrong`;
+        const bannerMsg = graded.isCorrect
+          ? `정확해요! 개념을 잘 이해하고 있네요.`
+          : `아쉽지만 틀렸어요. 해설을 확인해볼까요?`;
+        const bannerIcon = graded.isCorrect
+          ? `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="9 12 11.5 14.5 15.5 9.5"/></svg>`
+          : `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>`;
+
+        let resolveBtnHtml = ``;
+        if (appState.reviewMode && graded.isCorrect && isInWrongNote) {
+          resolveBtnHtml = `<button type="button" class="btn-compact btn-compact-primary" onclick="removeWrongNote('${q.id}')">복습 완료 처리</button>`;
+        }
+
+        feedbackHtml = `
+          <div class="feedback-banner ${bannerCls}" role="status">
+            <span class="feedback-lead">${bannerIcon} ${bannerMsg}</span>
+            ${resolveBtnHtml}
+          </div>
+          <div class="explanation-card">
+            <div class="exp-section">
+              <span class="exp-title">개념 해설 · ${q.concept}</span>
+              <p class="exp-body">${q.explanation}</p>
+            </div>
+            <div class="exp-section">
+              <span class="exp-title">오답 선지 짚어보기</span>
+              <p class="exp-body">${q.wrongAnalysis}</p>
+            </div>
+            <div class="exp-tip">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px;" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2h6c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></svg>
+              <span>${q.tip}</span>
+            </div>
+          </div>
+        `;
+      }
+
+      let primaryActionHtml = ``;
+      const isLast = activeIdx === list.length - 1;
+      if (graded === null) {
+        if (appState.gradingMode === `submit`) {
+          const canSubmit = pendingChoice !== null;
+          primaryActionHtml = `<button type="button" class="btn-primary" ${canSubmit ? `` : `disabled`} onclick="submitPendingAnswer('${q.id}')">${canSubmit ? `정답 제출하기` : `선택지를 먼저 골라주세요`}</button>`;
+        } else {
+          primaryActionHtml = `<button type="button" class="btn-primary" disabled>답을 선택하면 바로 채점해요</button>`;
+        }
+      } else {
+        const nextLabel = isLast ? `학습 결과 보기` : `다음 문제 풀기`;
+        primaryActionHtml = `<button type="button" class="btn-primary" onclick="goNextQuestion()">${nextLabel}</button>`;
+      }
+
+      const scenarioHtml = q.scenario
+        ? `
+          <div class="scenario-box">
+            <span class="scenario-label">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              상황 시나리오
+            </span>
+            <p class="scenario-text">${q.scenario}</p>
+          </div>
+        `
+        : ``;
+
+      const hintText = graded === null
+        ? (appState.gradingMode === `instant` ? `답을 선택하면 바로 채점해요.` : `선택지를 고른 뒤 아래 제출 버튼을 눌러주세요.`)
+        : ``;
+
+      qContainer.innerHTML = `
+        <div class="q-meta-row">
+          <div class="q-badges">
+            <span class="q-number tabular">Q${String(activeIdx + 1).padStart(2, `0`)} / ${list.length}</span>
+            <span class="q-chapter-tag">${chMeta.short}</span>
+            <span class="q-type-tag">${q.type === `scenario` ? `상황 시나리오` : `개념 이해`}</span>
+          </div>
+          ${isInWrongNote ? `<span class="q-status-tag in-wrong">오답노트 수록</span>` : ``}
+        </div>
+
+        <div class="progress-track" aria-label="진행률 ${progressPct}%">
+          <div class="progress-fill" style="width: ${progressPct}%;"></div>
+        </div>
+
+        ${scenarioHtml}
+
+        <h2 class="question-stem">${q.question}</h2>
+        ${hintText ? `<p class="helper-hint">${hintText}</p>` : ``}
+
+        <div class="options-list">
+          ${optionsHtml}
+        </div>
+
+        ${feedbackHtml}
+
+        <div class="action-footer">
+          <button type="button" class="btn-secondary" ${activeIdx === 0 ? `disabled` : ``} onclick="goPrevQuestion()">이전 문제</button>
+          ${primaryActionHtml}
+        </div>
+
+        <div class="q-nav-strip" aria-label="문항 빠른 이동">
+          ${dotsHtml}
+        </div>
+      `;
+    }
+
+    function renderResultSummary() {
+      const rContainer = document.getElementById(`result-container`);
+      if (!rContainer) return;
+
+      const list = getFilteredQuestions();
+      const answerMap = appState.reviewMode ? appState.reviewAnswers : appState.answers;
+      const total = list.length;
+      const solved = list.filter((q) => Boolean(answerMap[q.id])).length;
+      const correct = list.filter((q) => answerMap[q.id] && answerMap[q.id].isCorrect).length;
+      const accuracy = solved > 0 ? Math.round((correct / solved) * 100) : 0;
+
+      const chapterBreakdown = CHAPTERS.filter((c) => c.id !== `all`).map((ch) => {
+        const chQs = list.filter((q) => q.chapter === ch.id);
+        if (chQs.length === 0) return ``;
+        const chSolved = chQs.filter((q) => Boolean(answerMap[q.id])).length;
+        const chCorrect = chQs.filter((q) => answerMap[q.id] && answerMap[q.id].isCorrect).length;
+        const pct = chSolved > 0 ? Math.round((chCorrect / chSolved) * 100) : 0;
+        const barCls = pct >= 80 ? `is-good` : (chSolved > 0 && pct < 60 ? `is-weak` : ``);
+
+        return `
+          <div class="chapter-bar-row">
+            <div class="chapter-bar-head">
+              <span>${ch.name}</span>
+              <span class="tabular">${chCorrect} / ${chQs.length} (${pct}%)</span>
+            </div>
+            <div class="chapter-bar-track">
+              <div class="chapter-bar-fill ${barCls}" style="width: ${pct}%;"></div>
+            </div>
+          </div>
+        `;
+      }).join(``);
+
+      const wrongCount = appState.wrongNoteIds.length;
+      const resultMsg = accuracy >= 80
+        ? `훌륭해요! 핵심 개념을 아주 탄탄하게 익히셨네요.`
+        : (accuracy >= 50 ? `좋아요! 틀린 문제만 한 번 더 훑어보면 완벽해요.` : `오답노트로 개념을 다시 정리해볼까요? 금방 오를 거예요.`);
+
+      rContainer.innerHTML = `
+        <div class="result-hero">
+          <span class="eyebrow-badge">${appState.reviewMode ? `오답 집중 복습 리포트` : `학습 리포트`}</span>
+          <div class="result-score-big tabular">${accuracy}%</div>
+          <p class="hero-lede">${resultMsg}</p>
+          <p class="helper-hint tabular">총 ${total}문항 중 ${correct}문항 정답 · 풀이 완료 ${solved}문항</p>
+        </div>
+
+        <div class="chapter-bars">
+          ${chapterBreakdown}
+        </div>
+
+        <div class="action-footer">
+          <button type="button" class="btn-secondary" onclick="backToQuestions()">문제 다시 보기</button>
+          ${wrongCount > 0 && !appState.reviewMode
+            ? `<button type="button" class="btn-primary" onclick="startWrongReview()">오답 ${wrongCount}문제 복습하기</button>`
+            : `<button type="button" class="btn-primary" onclick="restartCurrentSet()">처음부터 다시 풀기</button>`}
+        </div>
+      `;
+    }
+
+    function renderWrongNotebook() {
+      const container = document.getElementById(`wrong-content`);
+      if (!container) return;
+
+      const wrongItems = appState.wrongNoteIds
+        .map((id) => getQuestionById(id))
+        .filter((q) => q !== null);
+
+      if (wrongItems.length === 0) {
+        container.innerHTML = `
+          <div class="card empty-state">
+            <div class="empty-icon-wrap">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <h2>아직 틀린 문제가 없어요</h2>
+            <p>문제를 풀다가 오답이 나오면 이곳에 자동으로 모여요. 바로 실전 문제를 풀어볼까요?</p>
+            <button type="button" class="btn-primary" style="max-width: 240px; width: 100%;" onclick="switchTab('quiz')">문제 풀러 가기</button>
+          </div>
+        `;
+        return;
+      }
+
+      const itemsHtml = wrongItems.map((q) => {
+        const chMeta = getChapterMeta(q.chapter);
+        const lastWrongIdx = appState.wrongHistory[q.id];
+        const userPickedText = typeof lastWrongIdx === `number` && q.options[lastWrongIdx]
+          ? `${lastWrongIdx + 1}번 · ${q.options[lastWrongIdx]}`
+          : `오답 기록`;
+        const correctText = `${q.answer + 1}번 · ${q.options[q.answer]}`;
+
+        return `
+          <article class="card wrong-item-card">
+            <div class="q-meta-row">
+              <div class="q-badges">
+                <span class="q-chapter-tag">${chMeta.short}</span>
+                <span class="q-type-tag">${q.concept}</span>
+              </div>
+            </div>
+            ${q.scenario ? `<div class="sub-card"><p class="scenario-text">${q.scenario}</p></div>` : ``}
+            <h3 class="question-stem" style="font-size: var(--body-size);">${q.question}</h3>
+            <div class="wrong-compare">
+              <div class="compare-pill yours">
+                <span class="compare-label">내가 고른 답</span>
+                <span class="compare-val">${userPickedText}</span>
+              </div>
+              <div class="compare-pill answer">
+                <span class="compare-label">정답</span>
+                <span class="compare-val">${correctText}</span>
+              </div>
+            </div>
+            <div class="explanation-card">
+              <p class="exp-body">${q.explanation}</p>
+              <div class="exp-tip">
+                <span>${q.tip}</span>
+              </div>
+            </div>
+            <div class="wrong-item-actions">
+              <button type="button" class="btn-compact btn-compact-ghost" onclick="practiceSingleQuestion('${q.id}')">이 문제 다시 풀기</button>
+              <button type="button" class="btn-compact btn-compact-primary" onclick="removeWrongNote('${q.id}')">복습 완료</button>
+            </div>
+          </article>
+        `;
+      }).join(``);
+
+      container.innerHTML = `
+        <div class="card wrong-header-card" style="margin-bottom: var(--space-md);">
+          <div class="wrong-header-top">
+            <div>
+              <h2 style="margin:0 0 4px; font-size: var(--headline-size);">오답노트 (${wrongItems.length}문제)</h2>
+              <p class="helper-hint" style="margin:0;">틀렸던 문항만 모아 다시 풀고, 이해한 문제는 복습 완료로 지울 수 있어요.</p>
+            </div>
+            <button type="button" class="btn-compact btn-compact-danger" onclick="clearAllWrongNotes(this)">전체 비우기</button>
+          </div>
+          <button type="button" class="btn-primary" onclick="startWrongReview()">틀린 문제 ${wrongItems.length}개 집중 복습하기</button>
+        </div>
+        <div class="wrong-list">
+          ${itemsHtml}
+        </div>
+      `;
+    }
+
+    function renderConcepts() {
+      const container = document.getElementById(`concepts-list`);
+      const input = document.getElementById(`concept-search`);
+      if (!container) return;
+
+      const query = input ? input.value.trim().toLowerCase() : ``;
+
+      const filteredGroups = CONCEPT_SUMMARIES.map((group) => {
+        const matchedItems = group.items.filter((item) => {
+          if (!query) return true;
+          return (
+            group.title.toLowerCase().includes(query) ||
+            item.term.toLowerCase().includes(query) ||
+            item.desc.toLowerCase().includes(query) ||
+            item.point.toLowerCase().includes(query)
+          );
+        });
+        return { ...group, items: matchedItems };
+      }).filter((g) => g.items.length > 0);
+
+      if (filteredGroups.length === 0) {
+        container.innerHTML = `
+          <div class="card empty-state">
+            <h2>검색 결과가 없어요</h2>
+            <p>다른 개념 키워드(예: 라벨링, 귀인, BIF, GROW, LAST)로 검색해 볼까요?</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filteredGroups.map((group) => {
+        const itemsHtml = group.items.map((item) => `
+          <div class="concept-row">
+            <span class="concept-term">${item.term}</span>
+            <p class="concept-desc">${item.desc}</p>
+            <p class="concept-point">${item.point}</p>
+          </div>
+        `).join(``);
+
+        return `
+          <article class="card concept-card">
+            <div class="concept-head">
+              <h3>${group.title}</h3>
+              <button type="button" class="btn-compact btn-compact-ghost" onclick="jumpToChapterQuiz('${group.chapter}')">이 단원 문제 풀기 ›</button>
+            </div>
+            <div class="concept-items">
+              ${itemsHtml}
+            </div>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function switchTab(tabName) {
+      appState.activeTab = tabName;
+      renderTabs();
+      if (tabName === `quiz`) renderQuizView();
+      else if (tabName === `wrong`) renderWrongNotebook();
+      else if (tabName === `concepts`) renderConcepts();
+      saveState();
+    }
+
+    function selectChapter(chapterId) {
+      appState.reviewMode = false;
+      appState.selectedChapter = chapterId;
+      appState.currentIndex = 0;
+      appState.showResultSummary = false;
+      renderQuizView();
+      saveState();
+    }
+
+    function setQuestionType(typeVal) {
+      appState.reviewMode = false;
+      appState.selectedType = typeVal;
+      appState.currentIndex = 0;
+      appState.showResultSummary = false;
+      renderQuizView();
+      saveState();
+    }
+
+    function setGradingMode(modeVal) {
+      appState.gradingMode = modeVal;
+      renderQuizView();
+      saveState();
+    }
+
+    function toggleShuffle() {
+      appState.reviewMode = false;
+      appState.isShuffled = !appState.isShuffled;
+      if (appState.isShuffled) {
+        const ids = QUESTIONS.map((q) => q.id);
+        for (let i = ids.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const temp = ids[i];
+          ids[i] = ids[j];
+          ids[j] = temp;
+        }
+        appState.questionOrder = ids;
+      } else {
+        appState.questionOrder = QUESTIONS.map((q) => q.id);
+      }
+      appState.currentIndex = 0;
+      appState.showResultSummary = false;
+      renderQuizView();
+      saveState();
+    }
+
+    function resetFilters() {
+      appState.selectedChapter = `all`;
+      appState.selectedType = `all`;
+      appState.currentIndex = 0;
+      appState.showResultSummary = false;
+      renderQuizView();
+      saveState();
+    }
+
+    function applyGrade(qId, selectedIdx) {
+      const q = getQuestionById(qId);
+      if (!q) return;
+      const isCorrect = selectedIdx === q.answer;
+
+      if (appState.reviewMode) {
+        appState.reviewAnswers[qId] = { selected: selectedIdx, isCorrect: isCorrect };
+        delete appState.reviewPending[qId];
+        if (!isCorrect) {
+          appState.wrongHistory[qId] = selectedIdx;
+        }
+      } else {
+        appState.answers[qId] = { selected: selectedIdx, isCorrect: isCorrect };
+        delete appState.pendingSelections[qId];
+        if (!isCorrect) {
+          if (!appState.wrongNoteIds.includes(qId)) {
+            appState.wrongNoteIds.push(qId);
+          }
+          appState.wrongHistory[qId] = selectedIdx;
+        }
+      }
+
+      updateSummaryStats();
+      renderQuizView();
+      saveState();
+    }
+
+    function handleOptionClick(qId, idx) {
+      if (appState.gradingMode === `instant`) {
+        applyGrade(qId, idx);
+      } else {
+        if (appState.reviewMode) {
+          appState.reviewPending[qId] = idx;
+        } else {
+          appState.pendingSelections[qId] = idx;
+        }
+        renderQuizView();
+      }
+    }
+
+    function submitPendingAnswer(qId) {
+      const pendingMap = appState.reviewMode ? appState.reviewPending : appState.pendingSelections;
+      const selectedIdx = pendingMap[qId];
+      if (typeof selectedIdx !== `number`) return;
+      applyGrade(qId, selectedIdx);
+    }
+
+    function goNextQuestion() {
+      const list = getFilteredQuestions();
+      if (appState.reviewMode) {
+        if (appState.reviewIndex < list.length - 1) {
+          appState.reviewIndex += 1;
+        } else {
+          appState.showResultSummary = true;
+        }
+      } else {
+        if (appState.currentIndex < list.length - 1) {
+          appState.currentIndex += 1;
+        } else {
+          appState.showResultSummary = true;
+        }
+      }
+      renderQuizView();
+      saveState();
+    }
+
+    function goPrevQuestion() {
+      if (appState.reviewMode) {
+        if (appState.reviewIndex > 0) appState.reviewIndex -= 1;
+      } else {
+        if (appState.currentIndex > 0) appState.currentIndex -= 1;
+      }
+      renderQuizView();
+      saveState();
+    }
+
+    function jumpToQuestion(idx) {
+      if (appState.reviewMode) appState.reviewIndex = idx;
+      else appState.currentIndex = idx;
+      appState.showResultSummary = false;
+      renderQuizView();
+      saveState();
+    }
+
+    function backToQuestions() {
+      appState.showResultSummary = false;
+      renderQuizView();
+    }
+
+    function restartCurrentSet() {
+      const list = getFilteredQuestions();
+      if (appState.reviewMode) {
+        appState.reviewAnswers = {};
+        appState.reviewPending = {};
+        appState.reviewIndex = 0;
+      } else {
+        list.forEach((q) => {
+          delete appState.answers[q.id];
+          delete appState.pendingSelections[q.id];
+        });
+        appState.currentIndex = 0;
+      }
+      appState.showResultSummary = false;
+      updateSummaryStats();
+      renderQuizView();
+      saveState();
+    }
+
+    function resetQuizProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `정말 초기화?`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `초기화`;
+          }
+        }, 3000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `초기화`;
+      appState.answers = {};
+      appState.pendingSelections = {};
+      appState.currentIndex = 0;
+      appState.elapsedSeconds = 0;
+      appState.showResultSummary = false;
+      appState.reviewMode = false;
+      updateSummaryStats();
+      renderQuizView();
+      saveState();
+    }
+
+    function startWrongReview() {
+      if (appState.wrongNoteIds.length === 0) return;
+      appState.reviewMode = true;
+      appState.reviewIds = [...appState.wrongNoteIds];
+      appState.reviewIndex = 0;
+      appState.reviewAnswers = {};
+      appState.reviewPending = {};
+      appState.showResultSummary = false;
+      appState.activeTab = `quiz`;
+      renderTabs();
+      renderQuizView();
+      saveState();
+    }
+
+    function practiceSingleQuestion(qId) {
+      appState.reviewMode = true;
+      appState.reviewIds = [qId];
+      appState.reviewIndex = 0;
+      appState.reviewAnswers = {};
+      appState.reviewPending = {};
+      appState.showResultSummary = false;
+      appState.activeTab = `quiz`;
+      renderTabs();
+      renderQuizView();
+    }
+
+    function exitReviewMode() {
+      appState.reviewMode = false;
+      appState.showResultSummary = false;
+      renderQuizView();
+    }
+
+    function removeWrongNote(qId) {
+      appState.wrongNoteIds = appState.wrongNoteIds.filter((id) => id !== qId);
+      delete appState.wrongHistory[qId];
+      updateSummaryStats();
+      if (appState.activeTab === `wrong`) {
+        renderWrongNotebook();
+      } else {
+        renderQuizView();
+      }
+      saveState();
+    }
+
+    function clearAllWrongNotes(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `한 번 더 누르면 비워요`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `전체 비우기`;
+          }
+        }, 3000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      appState.wrongNoteIds = [];
+      appState.wrongHistory = {};
+      updateSummaryStats();
+      renderWrongNotebook();
+      saveState();
+    }
+
+    function jumpToChapterQuiz(chapterId) {
+      appState.reviewMode = false;
+      appState.selectedChapter = chapterId;
+      appState.selectedType = `all`;
+      appState.currentIndex = 0;
+      appState.showResultSummary = false;
+      appState.activeTab = `quiz`;
+      renderTabs();
+      renderQuizView();
+      saveState();
+    }
+
+    function startTimer() {
+      if (timerHandle) clearInterval(timerHandle);
+      timerHandle = setInterval(() => {
+        if (appState.activeTab === `quiz` && !appState.showResultSummary) {
+          appState.elapsedSeconds += 1;
+          const timerEl = document.getElementById(`stat-timer`);
+          if (timerEl) timerEl.textContent = formatTime(appState.elapsedSeconds);
+          if (appState.elapsedSeconds % 15 === 0) {
+            saveState();
+          }
+        }
+      }, 1000);
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.activeTab) appState.activeTab = saved.activeTab;
+            if (saved.selectedChapter) appState.selectedChapter = saved.selectedChapter;
+            if (saved.selectedType) appState.selectedType = saved.selectedType;
+            if (saved.gradingMode) appState.gradingMode = saved.gradingMode;
+            if (typeof saved.isShuffled === `boolean`) appState.isShuffled = saved.isShuffled;
+            if (Array.isArray(saved.questionOrder) && saved.questionOrder.length === QUESTIONS.length) {
+              appState.questionOrder = saved.questionOrder;
+            }
+            if (typeof saved.currentIndex === `number`) appState.currentIndex = saved.currentIndex;
+            if (saved.answers && typeof saved.answers === `object`) appState.answers = saved.answers;
+            if (Array.isArray(saved.wrongNoteIds)) appState.wrongNoteIds = saved.wrongNoteIds;
+            if (saved.wrongHistory && typeof saved.wrongHistory === `object`) appState.wrongHistory = saved.wrongHistory;
+            if (typeof saved.elapsedSeconds === `number`) appState.elapsedSeconds = saved.elapsedSeconds;
+          }
+        }
+      } catch (err) {
+        // Fallback cleanly to initial state
+      }
+
+      updateSummaryStats();
+      renderTabs();
+      renderQuizView();
+      if (appState.activeTab === `wrong`) renderWrongNotebook();
+      if (appState.activeTab === `concepts`) renderConcepts();
+      startTimer();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

@@ -1,0 +1,3080 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="haven">
+  <title>경제학원론 기말 문제은행</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Toss cool-grey canvas + pure white surface cards) */
+      --background: #F2F4F6;
+      --surface-subtle: #F9FAFB;
+      --surface-container-low: #FFFFFF;
+      --surface-container: #E8F3FF;
+      --surface-container-high: #E5E8EB;
+
+      /* Ink */
+      --on-surface: #191F28;
+      --on-surface-variant: #4E5968;
+      --on-surface-muted: #6B7684;
+
+      /* Rules */
+      --outline: #D1D6DB;
+      --outline-variant: #E5E8EB;
+
+      /* Accents (Toss Blue-500) */
+      --primary: #3182F6;
+      --primary-hover: #2272EB;
+      --on-primary: #FFFFFF;
+      --primary-container: #E8F3FF;
+      --on-primary-container: #1B64DA;
+      --secondary: #333D4B;
+      --tertiary: #8B95A1;
+
+      /* Semantic */
+      --positive: #027A48;
+      --positive-bg: #ECFDF3;
+      --positive-border: #A6F4C5;
+      --warning: #B45309;
+      --warning-bg: #FEF3C7;
+      --error: #F04452;
+      --error-bg: #FFF0F1;
+      --error-border: #FECACA;
+      --on-error: #FFFFFF;
+      --focus: #3182F6;
+
+      /* Data series */
+      --data-1: #3182F6;
+      --data-2: #027A48;
+      --data-3: #F04452;
+      --data-4: #D97706;
+      --data-context: #B0B8C1;
+
+      /* Fonts */
+      --font-headline: 'Noto Sans KR', 'Outfit', sans-serif;
+      --font-body: 'Noto Sans KR', 'Outfit', sans-serif;
+      --font-label: 'Noto Sans KR', 'JetBrains Mono', monospace;
+      --font-mono: 'JetBrains Mono', 'Noto Sans KR', monospace;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+      --headline-size: clamp(1.1875rem, 1.05rem + 0.45vw, 1.375rem);
+      --subhead-size: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+      --body-size: 0.9375rem;
+      --label-size: 0.8125rem;
+
+      /* Shape */
+      --rounded-sm: 0.5rem;
+      --rounded: 0.75rem;
+      --rounded-lg: 1rem;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-control: 1px solid var(--outline);
+      --elevation: none;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2rem;
+      --space-2xl: 3rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 200ms;
+      --dur-long: 320ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; font-family: var(--font-mono); }
+
+    .app-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-md) var(--space-2xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .app-shell * { min-width: 0; }
+
+    /* Top Header */
+    .top-header {
+      position: static !important;
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .header-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+
+    .title-block h1 {
+      margin: 0;
+      font-size: var(--display-size);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+
+    .title-block p {
+      margin: var(--space-xs) 0 0;
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    /* Segmented Mode Tabs */
+    .mode-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      background: var(--background);
+      padding: var(--space-xs);
+      border-radius: var(--rounded);
+      gap: var(--space-xs);
+      border: var(--hairline);
+    }
+
+    .mode-tab {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded-sm);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .mode-tab:hover {
+      color: var(--on-surface);
+      background: var(--surface-subtle);
+    }
+
+    .mode-tab.active {
+      background: var(--surface-container-low);
+      color: var(--primary);
+      box-shadow: 0 0 0 1px var(--outline-variant);
+    }
+
+    /* Summary KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .kpi-card {
+      background: var(--surface-subtle);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      gap: 2px;
+    }
+
+    .kpi-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-muted);
+      font-weight: 500;
+    }
+
+    .kpi-value {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-value.accent { color: var(--primary); }
+    .kpi-value.positive { color: var(--positive); }
+    .kpi-value.error { color: var(--error); }
+
+    /* Buttons */
+    .btn {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+    .btn-primary:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: var(--background);
+      color: var(--secondary);
+      border: var(--hairline-control);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+
+    .btn-weak {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn-weak:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+
+    .btn-danger-ghost {
+      color: var(--error);
+      background: transparent;
+      border: 1px solid var(--error-border);
+    }
+    .btn-danger-ghost:hover {
+      background: var(--error-bg);
+    }
+
+    /* Main Workspace Grid */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 300px;
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--elevation);
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+      flex: 1 1 160px;
+    }
+
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    .select-input {
+      min-height: 44px;
+      padding: 0 var(--space-lg) 0 var(--space-sm);
+      border-radius: var(--rounded);
+      border: var(--hairline-control);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 500;
+    }
+
+    /* Pills / Badges */
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: var(--rounded-full);
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: var(--background);
+      color: var(--on-surface-variant);
+    }
+
+    .badge-blue {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .badge-green {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+
+    .badge-red {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+
+    .badge-amber {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+
+    /* Question Card */
+    .question-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .question-number {
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .question-stem {
+      font-size: 1.0625rem;
+      font-weight: 600;
+      line-height: 1.65;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md);
+    }
+
+    .question-context-box {
+      background: var(--surface-subtle);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin-bottom: var(--space-md);
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      overflow-x: auto;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.875rem;
+    }
+
+    .data-table th, .data-table td {
+      padding: 8px 12px;
+      border-bottom: var(--hairline);
+      text-align: left;
+    }
+
+    .data-table th {
+      color: var(--on-surface-muted);
+      font-weight: 600;
+      background: var(--background);
+    }
+
+    /* Choice Options */
+    .options-list {
+      display: grid;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .option-btn {
+      width: 100%;
+      min-height: 52px;
+      padding: 12px var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      line-height: 1.5;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-subtle);
+      box-shadow: 0 0 0 1px var(--outline);
+    }
+
+    .option-btn.selected {
+      background: var(--primary-container);
+      box-shadow: 0 0 0 2px var(--primary);
+      border-color: transparent;
+      color: var(--on-surface);
+    }
+
+    .option-btn.correct {
+      background: var(--positive-bg);
+      box-shadow: 0 0 0 2px var(--positive);
+      border-color: transparent;
+    }
+
+    .option-btn.wrong {
+      background: var(--error-bg);
+      box-shadow: 0 0 0 2px var(--error);
+      border-color: transparent;
+    }
+
+    .option-index {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: var(--rounded-full);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .option-btn.selected .option-index {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .option-btn.correct .option-index {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+
+    .option-btn.wrong .option-index {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    /* TF Options */
+    .tf-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .tf-btn {
+      min-height: 64px;
+      justify-content: center;
+      align-items: center;
+      font-size: 1.125rem;
+      font-weight: 700;
+    }
+
+    /* Essay textarea */
+    .essay-box {
+      display: grid;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-lg);
+    }
+
+    .essay-textarea {
+      width: 100%;
+      min-height: 136px;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline-control);
+      background: var(--surface-subtle);
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    /* Feedback / Explanation Box */
+    .feedback-box {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin-top: var(--space-md);
+      margin-bottom: var(--space-md);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-subtle);
+      display: grid;
+      gap: var(--space-sm);
+      animation: fadeSlide var(--dur-short) var(--ease-out);
+    }
+
+    .feedback-box.is-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive-border);
+    }
+
+    .feedback-box.is-wrong {
+      background: var(--error-bg);
+      border-color: var(--error-border);
+    }
+
+    .feedback-box.is-info {
+      background: var(--primary-container);
+      border-color: var(--outline-variant);
+    }
+
+    .feedback-title {
+      font-weight: 700;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .feedback-body {
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      line-height: 1.65;
+    }
+
+    .trap-note {
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--warning);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: 0 var(--rounded-sm) var(--rounded-sm) 0;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Question Navigation Footer */
+    .action-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+
+    /* Sidebar Navigator */
+    .side-panel {
+      display: grid;
+      gap: var(--space-md);
+      position: sticky;
+      top: var(--space-md);
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .nav-dot {
+      min-height: 36px;
+      border-radius: var(--rounded-sm);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-subtle);
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface-variant);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-dot:hover {
+      background: var(--surface-container-high);
+    }
+
+    .nav-dot.current {
+      box-shadow: 0 0 0 2px var(--primary);
+      color: var(--primary);
+      background: var(--primary-container);
+      border-color: transparent;
+    }
+
+    .nav-dot.answered {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: transparent;
+    }
+
+    .nav-dot.correct {
+      background: var(--positive);
+      color: var(--on-primary);
+      border-color: transparent;
+    }
+
+    .nav-dot.wrong {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: transparent;
+    }
+
+    /* Exam Mode Specific */
+    .exam-banner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-subtle);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-md);
+    }
+
+    .exam-timer {
+      font-family: var(--font-mono);
+      font-size: 1.25rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+    }
+
+    .exam-section-card {
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      background: var(--surface-container-low);
+      margin-bottom: var(--space-md);
+    }
+
+    .score-hero {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .score-box {
+      background: var(--surface-subtle);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: 4px;
+    }
+
+    .score-big {
+      font-family: var(--font-mono);
+      font-size: 2rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+    }
+
+    .rubric-list {
+      display: grid;
+      gap: var(--space-xs);
+      margin-top: var(--space-sm);
+    }
+
+    .rubric-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: 8px 12px;
+      border-radius: var(--rounded-sm);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      cursor: pointer;
+    }
+
+    .rubric-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+    }
+
+    /* Concept Lab & Simulator */
+    .concept-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .sim-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .sim-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .slider-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .slider-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .slider-input {
+      width: 100%;
+      accent-color: var(--primary);
+    }
+
+    .chart-box {
+      min-height: 280px;
+      background: var(--surface-subtle);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+    }
+
+    .formula-pill {
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      background: var(--background);
+      padding: 6px 10px;
+      border-radius: var(--rounded-sm);
+      display: inline-block;
+      color: var(--on-surface);
+      margin: 2px 0;
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 900px) {
+      .workspace-grid { grid-template-columns: 1fr; }
+      .side-panel { position: static; }
+      .sim-layout { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .app-shell { padding: var(--space-sm); }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .tf-grid { grid-template-columns: 1fr; }
+      .top-header, .panel { padding: var(--space-md); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="header-top-row">
+        <div class="title-block">
+          <h1>경제학원론 기말 문제은행</h1>
+          <p>14장 생산비용부터 22장 소비자 선택까지, 핵심 개념과 함정 선지를 차근차근 정리해요.</p>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="btn btn-secondary" id="btn-export-wrong" onclick="exportWrongNotes()">오답 노트 내보내기</button>
+          <button type="button" class="btn btn-danger-ghost" id="btn-reset-all" onclick="handleResetAll(this)">학습 기록 초기화</button>
+        </div>
+      </div>
+
+      <div class="header-top-row" style="align-items: center;">
+        <div class="mode-tabs" role="tablist" aria-label="학습 모드 선택">
+          <button type="button" role="tab" class="mode-tab active" id="tab-practice" onclick="switchMode('practice')">학습 모드 (바로 답 확인)</button>
+          <button type="button" role="tab" class="mode-tab" id="tab-exam" onclick="switchMode('exam')">실전 시험 모드 (100점)</button>
+          <button type="button" role="tab" class="mode-tab" id="tab-concepts" onclick="switchMode('concepts')">핵심 개념 &amp; 그래프 실험실</button>
+        </div>
+        <span class="badge badge-blue tabular" id="total-bank-badge">총 100문항 수록</span>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label">학습 진행률</span>
+          <span class="kpi-value accent tabular" id="kpi-progress">0 / 100</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">누적 정답률</span>
+          <span class="kpi-value positive tabular" id="kpi-accuracy">0%</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">저장된 오답 수</span>
+          <span class="kpi-value error tabular" id="kpi-wrong">0문항</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">최근 모의고사 점수</span>
+          <span class="kpi-value tabular" id="kpi-last-exam">미응시</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- MODE 1: PRACTICE MODE -->
+    <main id="view-practice" class="workspace-grid">
+      <section class="panel" aria-label="학습 문제 풀이">
+        <div class="filter-bar">
+          <div class="field-group">
+            <label class="field-label" for="filter-chapter">단원 선택</label>
+            <select class="select-input" id="filter-chapter" onchange="applyPracticeFilters()">
+              <option value="all">전체 단원 (14~22장)</option>
+              <option value="14">14장. 생산비용</option>
+              <option value="15">15장. 경쟁시장에서의 기업</option>
+              <option value="16">16장. 독점</option>
+              <option value="17">17장. 독점적 경쟁</option>
+              <option value="18">18장. 과점과 게임이론</option>
+              <option value="22">22장. 소비자 선택 이론</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="filter-type">문항 유형</label>
+            <select class="select-input" id="filter-type" onchange="applyPracticeFilters()">
+              <option value="all">전체 유형</option>
+              <option value="mc">객관식 (말장난·계산 포함)</option>
+              <option value="tf">진위형 (O / X)</option>
+              <option value="essay">서술형·단답형 (비계산)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="filter-status">풀이 상태</label>
+            <select class="select-input" id="filter-status" onchange="applyPracticeFilters()">
+              <option value="all">모든 문제</option>
+              <option value="unsolved">아직 안 푼 문제만</option>
+              <option value="wrong">틀린 문제(오답)만</option>
+              <option value="bookmarked">중요 표시한 문제만</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-secondary" onclick="shufflePracticeOrder()">순서 섞기</button>
+        </div>
+
+        <div id="practice-empty" class="feedback-box is-info hidden">
+          <div class="feedback-title">조건에 맞는 문제가 아직 없어요</div>
+          <div class="feedback-body">필터 조건을 '모든 문제'로 바꾸시면 전체 문제를 다시 풀 수 있어요.</div>
+          <div><button type="button" class="btn btn-primary" onclick="resetPracticeFilters()">전체 문제 보기</button></div>
+        </div>
+
+        <div id="practice-card">
+          <div class="question-meta">
+            <div class="chip-row">
+              <span class="question-number" id="p-qnum">#1 / 100</span>
+              <span class="badge badge-blue" id="p-chapter-badge">14장. 생산비용</span>
+              <span class="badge" id="p-type-badge">객관식</span>
+              <span class="badge badge-amber hidden" id="p-trap-badge">말장난 주의</span>
+            </div>
+            <button type="button" class="btn btn-secondary" style="min-height: 36px; padding: 0 12px; font-size: 0.8125rem;" id="p-bookmark-btn" onclick="toggleBookmarkCurrent()">☆ 중요 표시</button>
+          </div>
+
+          <h2 class="question-stem" id="p-stem">문제를 불러오는 중이에요…</h2>
+          <div class="question-context-box hidden" id="p-context"></div>
+
+          <div id="p-input-area"></div>
+
+          <div id="p-feedback" class="feedback-box hidden"></div>
+
+          <div class="action-footer">
+            <div style="display: flex; gap: var(--space-sm);">
+              <button type="button" class="btn btn-secondary" id="p-prev-btn" onclick="prevPracticeQuestion()">← 이전 문제</button>
+              <button type="button" class="btn btn-secondary" id="p-next-btn" onclick="nextPracticeQuestion()">다음 문제 →</button>
+            </div>
+            <button type="button" class="btn btn-primary" id="p-check-btn" onclick="checkPracticeAnswer()">정답 확인하기</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel side-panel" aria-label="문항 빠른 이동">
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-sm);">
+            <strong style="font-size: 0.9375rem;">문항 빠른 이동</strong>
+            <span class="tabular" style="font-size: 0.8125rem; color: var(--on-surface-muted);" id="p-filtered-count">100문항</span>
+          </div>
+          <div class="nav-grid" id="p-nav-grid"></div>
+        </div>
+        <div style="border-top: var(--hairline); padding-top: var(--space-md); display: grid; gap: 6px; font-size: 0.8125rem; color: var(--on-surface-variant);">
+          <div style="display: flex; align-items: center; gap: 8px;"><span style="width: 12px; height: 12px; border-radius: 3px; background: var(--positive); display: inline-block;"></span> 맞힌 문제</div>
+          <div style="display: flex; align-items: center; gap: 8px;"><span style="width: 12px; height: 12px; border-radius: 3px; background: var(--error); display: inline-block;"></span> 틀린 문제 (오답 노트 자동 저장)</div>
+          <div style="display: flex; align-items: center; gap: 8px;"><span style="width: 12px; height: 12px; border-radius: 3px; background: var(--primary-container); box-shadow: 0 0 0 1px var(--primary); display: inline-block;"></span> 현재 보고 있는 문제</div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- MODE 2: EXAM MODE -->
+    <main id="view-exam" class="workspace-grid hidden">
+      <section class="panel" aria-label="실전 모의고사">
+        <div class="exam-banner">
+          <div>
+            <strong style="font-size: 1.0625rem;">실전 기말 모의고사 (총 100점)</strong>
+            <div style="font-size: 0.875rem; color: var(--on-surface-variant); margin-top: 2px;">객관식 10문항(50점) + 진위형 10문항(30점) + 서술형 2문항(20점) 구성이에요.</div>
+          </div>
+          <div style="display: flex; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+            <span class="exam-timer" id="exam-timer">00:00</span>
+            <button type="button" class="btn btn-secondary" onclick="generateNewExam()">새 시험지 뽑기</button>
+          </div>
+        </div>
+
+        <!-- Exam Score Report (Visible after submit) -->
+        <div id="exam-result-panel" class="hidden" style="margin-bottom: var(--space-lg);">
+          <div class="score-hero">
+            <div class="score-box">
+              <span class="kpi-label">총점 (100점 만점)</span>
+              <span class="score-big" id="ex-total-score">0점</span>
+            </div>
+            <div class="score-box">
+              <span class="kpi-label">객관식 (50점)</span>
+              <span class="score-big" style="font-size: 1.5rem; color: var(--on-surface);" id="ex-mc-score">0 / 50</span>
+            </div>
+            <div class="score-box">
+              <span class="kpi-label">진위형 O/X (30점)</span>
+              <span class="score-big" style="font-size: 1.5rem; color: var(--on-surface);" id="ex-tf-score">0 / 30</span>
+            </div>
+            <div class="score-box">
+              <span class="kpi-label">서술형 자가채점 (20점)</span>
+              <span class="score-big" style="font-size: 1.5rem; color: var(--positive);" id="ex-essay-score">0 / 20</span>
+            </div>
+          </div>
+          <div id="ex-chapter-breakdown" class="question-context-box"></div>
+        </div>
+
+        <div id="exam-questions-container"></div>
+
+        <div class="action-footer" style="margin-top: var(--space-lg);">
+          <span style="font-size: 0.875rem; color: var(--on-surface-variant);" id="exam-progress-text">응답 완료: 0 / 22문항</span>
+          <button type="button" class="btn btn-primary" id="btn-submit-exam" onclick="submitExam()">시험 제출하고 채점하기</button>
+        </div>
+      </section>
+
+      <aside class="panel side-panel" aria-label="시험 문항 답안지">
+        <div>
+          <strong style="font-size: 0.9375rem; display: block; margin-bottom: var(--space-sm);">OMR 답안 현황 (22문항)</strong>
+          <div class="nav-grid" id="exam-nav-grid"></div>
+        </div>
+        <div style="border-top: var(--hairline); padding-top: var(--space-md); font-size: 0.8125rem; color: var(--on-surface-variant); display: grid; gap: 6px;">
+          <div><strong>1~10번</strong>: 객관식 (각 5점)</div>
+          <div><strong>11~20번</strong>: 진위형 O/X (각 3점)</div>
+          <div><strong>21~22번</strong>: 서술형 비계산 (각 10점)</div>
+          <p style="margin: 4px 0 0; color: var(--on-surface-muted);">제출 후 서술형 문항의 핵심 키워드를 직접 체크하면 최종 총점이 즉시 반영돼요.</p>
+        </div>
+      </aside>
+    </main>
+
+    <!-- MODE 3: CONCEPTS & GRAPH LAB -->
+    <main id="view-concepts" class="hidden" style="display: grid; gap: var(--space-lg);">
+      <section class="sim-card">
+        <div>
+          <span class="badge badge-blue">인터랙티브 시뮬레이터</span>
+          <h2 style="margin: var(--space-xs) 0 4px; font-size: var(--headline-size);">독점 vs 완전경쟁 균형 &amp; MR=MC 미분 계산기</h2>
+          <p style="margin: 0; color: var(--on-surface-variant);">수요곡선(P = a − bQ)과 한계비용(MC = cQ)을 바꾸면 총수입 미분(MR = dTR/dQ), 독점 균형, 완전경쟁 균형, 사장된 손실(DWL)이 어떻게 변하는지 바로 확인해 보세요.</p>
+        </div>
+
+        <div class="sim-layout">
+          <div style="display: grid; gap: var(--space-md);">
+            <div class="slider-group">
+              <div class="slider-row">
+                <label class="field-label" for="sim-a">수요 절편 (a): <span class="tabular" id="sim-a-val">120</span></label>
+              </div>
+              <input type="range" class="slider-input" id="sim-a" min="60" max="200" step="10" value="120" oninput="updateMonopolySim()">
+            </div>
+            <div class="slider-group">
+              <div class="slider-row">
+                <label class="field-label" for="sim-b">수요 기울기 (b): <span class="tabular" id="sim-b-val">1</span></label>
+              </div>
+              <input type="range" class="slider-input" id="sim-b" min="0.5" max="3" step="0.5" value="1" oninput="updateMonopolySim()">
+            </div>
+            <div class="slider-group">
+              <div class="slider-row">
+                <label class="field-label" for="sim-c">한계비용 계수 (c, MC = cQ): <span class="tabular" id="sim-c-val">2</span></label>
+              </div>
+              <input type="range" class="slider-input" id="sim-c" min="1" max="4" step="0.5" value="2" oninput="updateMonopolySim()">
+            </div>
+
+            <div class="question-context-box" style="margin: 0;">
+              <div style="font-weight: 700; margin-bottom: 6px;">실시간 유도식 (총수입 미분)</div>
+              <div class="formula-pill" id="sim-eq-p">P = 120 - 1Q</div><br>
+              <div class="formula-pill" id="sim-eq-tr">TR = P·Q = 120Q - 1Q²</div><br>
+              <div class="formula-pill" id="sim-eq-mr">MR = dTR/dQ = 120 - 2Q</div><br>
+              <div class="formula-pill" id="sim-eq-mc">MC = 2Q</div>
+            </div>
+
+            <div class="kpi-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
+              <div class="kpi-card">
+                <span class="kpi-label">완전경쟁 (P=MC)</span>
+                <span class="kpi-value positive tabular" id="sim-comp-res">Q=40, P=80</span>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">독점 균형 (MR=MC)</span>
+                <span class="kpi-value accent tabular" id="sim-mono-res">Q=30, P=90</span>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">독점 잉여 (CS / PS)</span>
+                <span class="kpi-value tabular" id="sim-surplus-res">450 / 1800</span>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">사장된 손실 (DWL)</span>
+                <span class="kpi-value error tabular" id="sim-dwl-res">150</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="chart-box" id="sim-chart-container">
+            <svg id="sim-svg" viewBox="0 0 520 320" width="100%" height="100%" role="img" aria-label="독점과 완전경쟁 균형 그래프"></svg>
+          </div>
+        </div>
+      </section>
+
+      <section class="concept-grid" id="concept-cards-container"></section>
+    </main>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // 1. 100-QUESTION MICROECONOMICS BANK (Grounded in 기말대비.pdf)
+    //    - 60 MC (mc), 30 TF (tf), 10 Essay (essay, zero calculation)
+    // =========================================================================
+    const CHAPTER_NAMES = {
+      14: `14장. 생산비용`,
+      15: `15장. 경쟁시장에서의 기업`,
+      16: `16장. 독점`,
+      17: `17장. 독점적 경쟁`,
+      18: `18장. 과점과 게임이론`,
+      22: `22장. 소비자 선택 이론`
+    };
+
+    const QUESTION_BANK = [
+      // ---------------- CHAPTER 14: 생산비용 (20문항: 객관식 12, 진위형 6, 서술형 2) ----------------
+      {
+        id: 1, chapter: 14, type: `mc`, trap: true,
+        stem: `광재는 2시간 동안 가판대에서 레모네이드를 판매했다. 재료를 구입하는 데 10달러를 지출했고, 60달러 상당의 레모네이드를 판매했다. 똑같은 2시간 동안 그는 40달러를 받고 이웃의 잔디밭을 깎을 수도 있었다. 광재의 회계학적 이윤과 경제학적 이윤은 각각 얼마인가?`,
+        options: [
+          `회계학적 이윤 50달러, 경제학적 이윤 10달러`,
+          `회계학적 이윤 10달러, 경제학적 이윤 50달러`,
+          `회계학적 이윤 50달러, 경제학적 이윤 40달러`,
+          `회계학적 이윤 60달러, 경제학적 이윤 10달러`
+        ],
+        answer: 0,
+        explain: `총수입은 60달러, 명시적 비용(재료비)은 10달러, 묵시적 비용(포기한 잔디깎기 수입)은 40달러예요. 따라서 회계학적 이윤 = 60 - 10 = 50달러, 경제학적 이윤 = 60 - (10 + 40) = 10달러가 돼요.`,
+        trapNote: `두 이윤의 순서를 뒤바꿔 놓은 2번 선지나, 묵시적 비용 자체(40달러)를 경제학적 이윤으로 착각하게 만든 3번 선지를 주의하세요.`
+      },
+      {
+        id: 2, chapter: 14, type: `mc`, trap: true,
+        stem: `경제학자와 회계사가 기업의 이윤을 바라보는 관점 차이에 대한 설명으로 가장 옳은 것은?`,
+        options: [
+          `회계사는 총수입에서 명시적 비용과 암묵적 비용을 모두 차감해 이윤을 계산한다.`,
+          `경제학자는 금전적 지출이 발생하지 않는 자기자본의 이자소득을 비용에 포함하지 않는다.`,
+          `명시적 비용과 암묵적 비용이 모두 양(+)인 경우, 경제학적 이윤은 항상 회계학적 이윤보다 작다.`,
+          `자영업자의 자가노력비는 회계학적 이윤 계산 시 인건비 항목으로 반드시 차감된다.`
+        ],
+        answer: 2,
+        explain: `회계학적 이윤은 '총수입 - 명시적 비용'이고, 경제학적 이윤은 '총수입 - (명시적 비용 + 암묵적 비용)'이에요. 암묵적 비용이 양(+)이라면 경제학적 이윤이 회계학적 이윤보다 항상 작아요.`,
+        trapNote: `자가노력비와 자기자본의 이자소득은 금전 지출이 없는 '묵시비용(암묵적 비용)'이라 회계사는 비용으로 치지 않아요.`
+      },
+      {
+        id: 3, chapter: 14, type: `mc`, trap: false,
+        stem: `농부 수진이는 한계생산물 체감 현상을 경험하고 있다. 씨앗을 심지 않으면 수확이 0이고, 씨앗 1자루를 심으면 밀 3부셸, 2자루를 심으면 밀 5부셸을 수확한다. 씨앗 3자루를 심었을 때 가능한 수확량은?`,
+        options: [`6부셸`, `7부셸`, `8부셸`, `9부셸`],
+        answer: 0,
+        explain: `1자루 투입 시 한계생산물은 3부셸(3-0), 2자루 투입 시 한계생산물은 2부셸(5-3)이에요. 한계생산물 체감이 발생하므로 3번째 자루의 한계생산물은 2부셸보다 작아야(1부셸 이하) 하므로 5 + 1 = 6부셸이 정답이에요.`
+      },
+      {
+        id: 4, chapter: 14, type: `mc`, trap: true,
+        stem: `한계생산물 체감 현상이 나타날 때, 생산함수와 총비용곡선의 기울기 변화에 대한 설명으로 옳은 것은?`,
+        options: [
+          `생산요소 투입량이 증가할수록 생산함수의 기울기는 점점 가팔라지고, 총비용곡선의 기울기는 점점 완만해진다.`,
+          `생산요소 투입량이 증가할수록 생산함수의 기울기는 점점 완만해지고, 총비용곡선의 기울기는 점점 가팔라진다.`,
+          `생산요소 투입량이 증가할수록 생산함수와 총비용곡선의 기울기 모두 일정하게 유지된다.`,
+          `산출량이 증가할수록 총비용곡선은 우하향하며 한계비용은 감소한다.`
+        ],
+        answer: 1,
+        explain: `한계생산물이 체감하면 투입이 늘수록 추가 산출량(생산함수의 기울기)이 줄어들어 생산함수가 평탄해져요. 반면 산출량 1단위를 더 늘리는 데 더 많은 요소가 필요하므로 총비용곡선의 기울기(MC)는 점점 가팔라져요.`,
+        trapNote: `'기울기가 가팔라진다 vs 완만해진다'를 서로 바꿔 적는 대표적인 말장난 선지예요.`
+      },
+      {
+        id: 5, chapter: 14, type: `mc`, trap: true,
+        stem: `어떤 기업이 20개를 평균총비용 25달러와 한계비용 15달러에 생산하고 있다. 생산량을 21개로 1단위 증가시킬 경우 반드시 발생해야 하는 현상은?`,
+        options: [
+          `한계비용이 감소할 것이다.`,
+          `한계비용이 증가할 것이다.`,
+          `평균총비용이 감소할 것이다.`,
+          `평균총비용이 증가할 것이다.`
+        ],
+        answer: 2,
+        explain: `현재 한계비용(15달러)이 평균총비용(25달러)보다 작으므로, 21번째 단위를 추가로 생산하면 전체 평균(ATC)을 끌어내려 평균총비용이 감소해요. 실제로 (20×25 + 15) / 21 = 515 / 21 ≈ 24.52달러로 줄어들어요.`,
+        trapNote: `한계비용 자체가 앞으로 오를지 내릴지는 이 정보만으로 알 수 없지만, MC < ATC 구간에서는 무조건 ATC가 하락해요.`
+      },
+      {
+        id: 6, chapter: 14, type: `mc`, trap: true,
+        stem: `단기와 장기의 비용 구분에 관한 설명 중 옳지 않은 것은?`,
+        options: [
+          `단기에는 생산량과 무관하게 지출되는 고정비용이 존재한다.`,
+          `장기에는 공장 규모 등 모든 생산요소를 조절할 수 있으므로 고정비용이 존재하지 않는다.`,
+          `장기 평균총비용곡선은 단기 평균총비용곡선보다 더 가파른 U자 모양을 띤다.`,
+          `평균고정비용(AFC)은 생산량이 증가함에 따라 지속적으로 하락한다.`
+        ],
+        answer: 2,
+        explain: `장기에는 단기의 고정비용마저 가변비용으로 바뀌어 기업이 최적 공장 규모를 유연하게 선택할 수 있어요. 따라서 장기 평균총비용곡선은 단기 평균총비용곡선보다 더 '완만한' U자 모양이에요.`,
+        trapNote: `'더 완만한'을 '더 가파른'으로 살짝 바꾼 함정 선지예요.`
+      },
+      {
+        id: 7, chapter: 14, type: `mc`, trap: false,
+        stem: `보잉사가 월간 9대의 제트기를 생산할 때 장기 총비용은 900만 달러이고, 월간 10대를 생산할 때 장기 총비용은 1,100만 달러이다. 이 구간에서 보잉사의 장기 비용 특성은?`,
+        options: [
+          `한계비용이 하락한다.`,
+          `규모의 경제를 보여준다.`,
+          `규모의 비경제(불경제)를 보여준다.`,
+          `규모에 대한 수확불변을 보여준다.`
+        ],
+        answer: 2,
+        explain: `9대 생산 시 장기 평균총비용(LATC)은 900/9 = 100만 달러이고, 10대 생산 시에는 1,100/10 = 110만 달러예요. 생산량이 늘어나면서 장기 평균총비용이 상승했으므로 '규모의 비경제(불경제)' 구간이에요.`
+      },
+      {
+        id: 8, chapter: 14, type: `mc`, trap: true,
+        stem: `전형적인 기업의 비용곡선에서 '효율 규모(efficient scale)'에 대한 설명으로 가장 정확한 것은?`,
+        options: [
+          `한계비용(MC)을 최소화하는 생산량 수준이다.`,
+          `평균가변비용(AVC)을 최소화하는 생산량 수준이다.`,
+          `평균총비용(ATC)을 최소화하는 생산량으로, MC곡선과 ATC곡선이 교차하는 지점이다.`,
+          `총비용(TC)과 총수입(TR)이 일치하는 손익분기점 생산량이다.`
+        ],
+        answer: 2,
+        explain: `효율 규모는 평균총비용(ATC)을 가장 낮게 만드는 생산량이에요. 한계비용곡선(MC)은 항상 평균총비용곡선(ATC)의 최저점을 아래에서 위로 관통해 지나가요.`,
+        trapNote: `MC의 최저점이나 AVC의 최저점과 헷갈리지 않도록 꼭 구분해 두세요.`
+      },
+      {
+        id: 9, chapter: 14, type: `mc`, trap: false,
+        stem: `생산수준이 높아짐에 따라 노동자들이 특정 작업에 전문화할 수 있게 되면, 기업은 어떤 현상을 보이며 평균총비용은 어떻게 변하는가?`,
+        options: [
+          `규모의 경제 — 하락할 것이다.`,
+          `규모의 경제 — 상승할 것이다.`,
+          `규모의 비경제 — 하락할 것이다.`,
+          `규모의 비경제 — 상승할 것이다.`
+        ],
+        answer: 0,
+        explain: `작업의 전문화와 분업이 가능해지면 생산량이 늘수록 1단위당 장기 평균총비용이 낮아지는 '규모의 경제'가 나타나요.`
+      },
+      {
+        id: 10, chapter: 14, type: `mc`, trap: true,
+        stem: `총비용함수 TC(Q) = 100 + 4Q + Q²일 때, 산출량 Q = 5에서 평균총비용(ATC)과 한계비용(MC)의 값은 각각 얼마인가?`,
+        options: [
+          `ATC = 29, MC = 14`,
+          `ATC = 25, MC = 14`,
+          `ATC = 29, MC = 10`,
+          `ATC = 14, MC = 29`
+        ],
+        answer: 0,
+        explain: `Q = 5일 때 TC = 100 + 20 + 25 = 145이므로 ATC = TC / Q = 145 / 5 = 29예요. 한계비용은 TC를 Q로 미분한 MC = dTC/dQ = 4 + 2Q이므로 Q = 5를 대입하면 MC = 4 + 10 = 14가 돼요.`
+      },
+      {
+        id: 11, chapter: 14, type: `mc`, trap: true,
+        stem: `단기 비용곡선에 대한 설명으로 옳은 것은?`,
+        options: [
+          `생산량이 0일 때 총비용(TC)은 항상 0이다.`,
+          `한계비용(MC)은 고정비용의 변화에 직접적인 영향을 받아 위로 이동한다.`,
+          `고정비용(FC)이 증가하면 평균총비용(ATC)은 상승하지만 한계비용(MC)은 변하지 않는다.`,
+          `생산량이 증가할수록 평균고정비용(AFC)과 평균가변비용(AVC)의 차이는 점점 커진다.`
+        ],
+        answer: 2,
+        explain: `고정비용(FC)은 생산량 Q와 무관한 상수이므로 미분(dTC/dQ)하면 사라져 한계비용(MC)에는 영향을 주지 않아요. 반면 ATC = AFC + AVC이므로 ATC는 상승해요. 또한 AFC = FC/Q는 Q가 늘수록 작아지므로 ATC와 AVC의 차이(=AFC)는 점점 줄어들어요.`
+      },
+      {
+        id: 12, chapter: 14, type: `mc`, trap: true,
+        stem: `전형적인 기업의 비용곡선에서 생산 초기 구간에 한계비용(MC)이 하락했다가 일정 산출량 이후 다시 상승하는 주된 이유는?`,
+        options: [
+          `초기에는 고정비용이 감소하다가 나중에 증가하기 때문이다.`,
+          `초기에는 전문화 등으로 한계생산물이 증가하다가 일정 수준 이후 한계생산물 체감이 나타나기 때문이다.`,
+          `초기에는 기업이 가격설정자였다가 나중에 가격추종자로 바뀌기 때문이다.`,
+          `생산량이 늘수록 평균고정비용이 증가하기 때문이다.`
+        ],
+        answer: 1,
+        explain: `실제 기업에서는 소량 생산 시 노동자 협업·전문화로 한계생산물이 증가(MC 하락)하다가, 일정 산출량을 넘어서면 설비 혼잡 등으로 한계생산물 체감이 발생해 MC가 상승하는 U자형 흐름이 나타나요.`
+      },
+      {
+        id: 13, chapter: 14, type: `tf`, trap: true,
+        stem: `진위형(O/X): 한계비용(MC)이 상승하고 있는 구간에서는 평균총비용(ATC)도 반드시 상승해야 한다.`,
+        answer: false,
+        explain: `X예요. 한계비용이 상승하고 있더라도 아직 평균총비용보다 아래에(MC < ATC) 있다면 평균총비용은 여전히 하락해요. ATC는 MC와 교차한 이후(MC > ATC)부터 비로소 상승해요.`
+      },
+      {
+        id: 14, chapter: 14, type: `tf`, trap: false,
+        stem: `진위형(O/X): 단기에는 고정비용이 존재하지만, 장기에는 모든 투입 요소를 조정할 수 있으므로 단기의 고정비용이 장기에는 가변비용이 된다.`,
+        answer: true,
+        explain: `O예요. 장기는 공장 규모나 임대 계약까지 모두 바꿀 수 있는 기간이므로 고정비용이 0이 돼요.`
+      },
+      {
+        id: 15, chapter: 14, type: `tf`, trap: true,
+        stem: `진위형(O/X): 회계학적 이윤이 양(+)의 값을 기록하고 있다면, 해당 기업의 경제학적 이윤 역시 반드시 양(+)의 값을 가진다.`,
+        answer: false,
+        explain: `X예요. 회계학적 이윤이 양(+)이라도 그보다 더 큰 암묵적 비용(기회비용)이 존재한다면 경제학적 이윤은 0이거나 음(-)일 수 있어요.`
+      },
+      {
+        id: 16, chapter: 14, type: `tf`, trap: false,
+        stem: `진위형(O/X): 장기 평균총비용곡선이 생산량과 관계없이 일정한 수평 구간을 보인다면 이를 '규모에 대한 수확불변'이라고 한다.`,
+        answer: true,
+        explain: `O예요. 생산량이 늘 때 장기 평균총비용이 내려가면 규모의 경제, 올라가면 규모의 불경제, 일정하면 규모에 대한 수확불변이에요.`
+      },
+      {
+        id: 17, chapter: 14, type: `tf`, trap: true,
+        stem: `진위형(O/X): 총비용(TC)을 생산량(Q)으로 나눈 값은 한계비용(MC)이고, 총비용을 생산량으로 미분한 값은 평균총비용(ATC)이다.`,
+        answer: false,
+        explain: `X예요. 서로 바뀌었어요! 총비용을 생산량으로 나눈 값(TC/Q)이 평균총비용(ATC)이고, 총비용을 생산량으로 미분한 값(dTC/dQ)이 한계비용(MC)이에요.`
+      },
+      {
+        id: 18, chapter: 14, type: `tf`, trap: false,
+        stem: `진위형(O/X): 규모의 불경제는 주로 기업 규모가 지나치게 커지면서 발생하는 의사소통 및 조정·관리의 비효율 때문에 나타난다.`,
+        answer: true,
+        explain: `O예요. 조직이 비대해질수록 경영진의 조정 문제가 커져 장기 평균총비용이 상승하는 규모의 불경제가 발생해요.`
+      },
+      {
+        id: 19, chapter: 14, type: `essay`, trap: false,
+        stem: `[서술형] 한계비용(MC) 곡선과 평균총비용(ATC) 곡선이 만나는 교차점이 갖는 의미를 설명하고, MC의 크기에 따라 ATC가 어떻게 변하는지 '평균평점' 비유를 들어 서술하시오. (계산 없음)`,
+        modelAnswer: `한계비용이 평균총비용보다 작을 때(MC < ATC)는 추가 1단위 생산이 평균을 끌어내려 평균총비용이 하락하고, 한계비용이 평균총비용보다 클 때(MC > ATC)는 평균을 끌어올려 평균총비용이 상승합니다. 이는 학기 중 새로 받은 과목 점수(한계평점)가 기존 평균평점보다 낮으면 평균평점이 내려가고, 높으면 올라가는 것과 같습니다. 따라서 한계비용곡선은 반드시 평균총비용곡선의 최저점과 교차하며, 이 교차점의 생산량이 평균총비용을 최소화하는 '효율 규모'가 됩니다.`,
+        keywords: [`MC < ATC이면 평균총비용 하락`, `MC > ATC이면 평균총비용 상승`, `평균평점 비유 (한계점수와 누적평균)`, `교차점은 ATC의 최저점(효율 규모)`]
+      },
+      {
+        id: 20, chapter: 14, type: `essay`, trap: false,
+        stem: `[서술형] 장기 평균총비용곡선이 단기 평균총비용곡선보다 더 완만한 U자 모양을 띠는 이유와, 장기 평균총비용곡선의 구간별 형태(규모의 경제·수확불변·규모의 불경제)를 설명하시오. (계산 없음)`,
+        modelAnswer: `단기에는 공장 규모 등 고정비용이 존재하여 생산량 변동에 따른 유연한 대응이 어렵지만, 장기에는 단기의 고정비용마저 가변비용으로 전환되어 기업이 각 산출량에 가장 적합한 공장 규모를 자유롭게 선택할 수 있기 때문에 장기 평균총비용곡선이 더 완만한 U자 형태가 됩니다. 생산량이 증가함에 따라 장기 평균총비용이 하락하는 구간은 '규모의 경제'(전문화 효과), 일정한 구간은 '규모에 대한 수확불변', 다시 상승하는 구간은 '규모의 불경제'(조정·관리 문제)라고 합니다.`,
+        keywords: [`단기 고정비용이 장기에는 가변비용화`, `최적 공장 규모 선택의 유연성`, `규모의 경제(하락) · 수확불변(일정) · 불경제(상승)`]
+      },
+
+      // ---------------- CHAPTER 15: 경쟁시장에서의 기업 (12문항: 객관식 7, 진위형 4, 서술형 1) ----------------
+      {
+        id: 21, chapter: 15, type: `mc`, trap: true,
+        stem: `완전경쟁시장에서 개별 기업이 직면하는 수요곡선과 한계수입(MR)에 대한 설명으로 가장 옳은 것은?`,
+        options: [
+          `우하향하는 시장 수요곡선을 그대로 직면하므로 MR < P이다.`,
+          `시장 가격에서 수평선(완전탄력적)인 수요곡선을 직면하며, 모든 판매량에서 P = AR = MR이다.`,
+          `수직선(완전비탄력적)인 수요곡선을 직면하며, 판매량이 늘수록 MR은 감소한다.`,
+          `개별 기업은 가격설정자이므로 시장 가격보다 높게 가격을 책정할 수 있다.`
+        ],
+        answer: 1,
+        explain: `완전경쟁기업은 수많은 판매자 중 하나인 '가격 추종자(price taker)'예요. 시장 가격 P가 상수로 주어지므로 수요곡선은 수평선이고, 추가로 1단위를 팔 때마다 항상 가격 P만큼 수입이 늘어 P = AR = MR이 성립해요.`,
+        trapNote: `완전경쟁 '시장 전체'의 수요곡선은 우하향하지만, '개별 기업'이 마주하는 수요곡선은 수평선이에요!`
+      },
+      {
+        id: 22, chapter: 15, type: `mc`, trap: false,
+        stem: `완전경쟁시장의 핵심 특징과 현실적 산업 예시로 가장 적절한 짝은?`,
+        options: [
+          `소수의 대기업이 시장을 지배 — 이동통신 시장`,
+          `단일 공급자가 대체재 없이 시장을 지배 — 지역 전력 송배전업`,
+          `수많은 판매자와 구매자가 동질적 제품을 거래하며 진입·퇴출이 자유로움 — 외환시장(원/달러 등)`,
+          `많은 기업이 브랜드와 디자인으로 제품을 차별화 — 카페/커피 전문점`
+        ],
+        answer: 2,
+        explain: `제시된 표에 따르면 외환시장은 완전경쟁시장, 전력 송배전업·철도 선로 운영업은 독점시장, 카페·의류 브랜드는 독점적 경쟁시장, 이동통신·자동차는 과점시장의 대표 예시예요.`
+      },
+      {
+        id: 23, chapter: 15, type: `mc`, trap: true,
+        stem: `완전경쟁기업이 이윤극대화를 달성하기 위해 생산량을 결정할 때 적용하는 조건과 그 결과로 옳은 것은?`,
+        options: [
+          `P = MR > MC인 지점에서 생산량을 늘려야 이윤이 증가한다.`,
+          `MR = MC(즉, P = MC)인 지점에서 생산하며, 이때 평균총비용의 최저점과 일치할 때 장기균형에 도달한다.`,
+          `완전경쟁기업은 가격이 항상 평균총비용보다 높아 장기에도 양(+)의 경제적 이윤을 유지한다.`,
+          `완전경쟁기업의 한계비용곡선은 공급곡선이 아니다.`
+        ],
+        answer: 1,
+        explain: `완전경쟁기업은 MR = P = MC에서 이윤을 극대화해요. 또한 자유로운 진입·퇴출 덕분에 장기균형에서는 P = ATC(최저점) = MC가 되어 경제적 이윤이 0이 되고, 효율 규모 생산을 실현해요.`,
+        trapNote: `단기와 장기를 혼동하지 마세요. 단기에는 P > ATC(이윤)나 P < ATC(손실)가 가능하지만 장기에는 이윤이 0으로 수렴해요.`
+      },
+      {
+        id: 24, chapter: 15, type: `mc`, trap: true,
+        stem: `완전경쟁시장의 장기균형에 대한 설명으로 옳지 않은 것은?`,
+        options: [
+          `개별 기업의 경제적 이윤은 0이 되지만 회계학적 이윤은 양(+)일 수 있다.`,
+          `가격이 한계비용과 일치(P = MC)하여 사회적 총잉여가 극대화된다.`,
+          `기업들은 평균총비용이 최소가 되는 효율 규모에서 생산한다.`,
+          `진입과 퇴출이 자유롭기 때문에 장기적으로 모든 기업의 한계수입이 가격보다 작아진다.`
+        ],
+        answer: 3,
+        explain: `완전경쟁시장에서는 가격 추종자 성질이 유지되므로 장기에도 여전히 P = MR = MC가 성립해요. MR < P는 독점이나 독점적 경쟁처럼 우하향 수요곡선을 갖는 기업에서 나타나요.`
+      },
+      {
+        id: 25, chapter: 15, type: `mc`, trap: false,
+        stem: `어떤 경쟁시장에서 시장 수요곡선이 P = 120 - Q이고, 시장 공급(한계비용)곡선이 MC = 2Q로 주어져 있다. 완전경쟁시장의 균형 가격(Pc)과 균형 생산량(Qc)은?`,
+        options: [
+          `Pc = 60, Qc = 60`,
+          `Pc = 80, Qc = 40`,
+          `Pc = 90, Qc = 30`,
+          `Pc = 40, Qc = 80`
+        ],
+        answer: 1,
+        explain: `완전경쟁 균형은 P = MC에서 결정돼요. 120 - Q = 2Q → 3Q = 120 → Qc = 40이고, 이를 수요식에 대입하면 Pc = 120 - 40 = 80이에요.`
+      },
+      {
+        id: 26, chapter: 15, type: `mc`, trap: false,
+        stem: `앞 문제(시장수요 P = 120 - Q, 한계비용 MC = 2Q)에서 완전경쟁시장 균형(Qc = 40, Pc = 80)의 소비자잉여(CSc), 생산자잉여(PSc), 총잉여(TSc)는 각각 얼마인가?`,
+        options: [
+          `CSc = 800, PSc = 1,600, TSc = 2,400`,
+          `CSc = 1,600, PSc = 800, TSc = 2,400`,
+          `CSc = 450, PSc = 1,800, TSc = 2,250`,
+          `CSc = 1,200, PSc = 1,200, TSc = 2,400`
+        ],
+        answer: 0,
+        explain: `수요 절편 120, 균형가격 80, 균형수량 40이므로 소비자잉여 CSc = ½ × (120 - 80) × 40 = 800이에요. 공급(MC) 절편은 0이므로 생산자잉여 PSc = ½ × 80 × 40 = 1,600이고, 총잉여 TSc = 800 + 1,600 = 2,400이에요.`
+      },
+      {
+        id: 27, chapter: 15, type: `mc`, trap: true,
+        stem: `완전경쟁기업이 현재 생산량에서 한계수입이 20원, 한계비용이 15원, 평균총비용이 18원이라면 이윤 극대화를 위해 기업이 취해야 할 행동은?`,
+        options: [
+          `이미 평균총비용보다 가격이 높으므로 현재 생산량을 그대로 유지한다.`,
+          `추가 생산 시 이윤이 5원씩 증가하므로 MR = MC가 될 때까지 생산량을 늘린다.`,
+          `한계비용이 평균총비용보다 작으므로 생산량을 줄인다.`,
+          `가격을 25원으로 인상하여 이윤을 높인다.`
+        ],
+        answer: 1,
+        explain: `MR(20) > MC(15)이므로 1단위 더 생산하면 수입이 20원 늘고 비용은 15원 늘어 순이윤이 5원 증가해요. 따라서 MR = MC가 될 때까지 생산량을 늘려야 해요. 또한 가격추종자이므로 가격을 임의로 올릴 수 없어요.`
+      },
+      {
+        id: 28, chapter: 15, type: `tf`, trap: true,
+        stem: `진위형(O/X): 완전경쟁기업이 직면하는 수요곡선은 우하향하지만, 시장 전체의 수요곡선은 수평선이다.`,
+        answer: false,
+        explain: `X예요. 정반대예요! 시장 전체의 수요곡선은 우하향하고, 가격 추종자인 개별 경쟁기업이 마주하는 수요곡선이 수평선(완전탄력적)이에요.`
+      },
+      {
+        id: 29, chapter: 15, type: `tf`, trap: false,
+        stem: `진위형(O/X): 모든 형태의 기업에서 평균수입(AR = TR/Q)은 항상 해당 재화의 가격(P)과 같다.`,
+        answer: true,
+        explain: `O예요. 총수입 TR = P × Q이므로, 이를 판매량 Q로 나눈 평균수입 AR = (P × Q)/Q = P가 돼요. 이는 경쟁기업이든 독점기업이든 동일하게 성립해요.`
+      },
+      {
+        id: 30, chapter: 15, type: `tf`, trap: true,
+        stem: `진위형(O/X): 완전경쟁시장의 장기균형에서는 경제적 이윤이 0이므로 모든 기업이 시장에서 퇴출해야 한다.`,
+        answer: false,
+        explain: `X예요. 경제적 이윤이 0이라는 것은 총수입이 명시적 비용과 암묵적 비용(기회비용)을 모두 정확히 보상한다는 뜻이므로, 회계학적 이윤은 양(+)이며 기업은 정상적인 보상을 받으며 계속 영업해요.`
+      },
+      {
+        id: 31, chapter: 15, type: `tf`, trap: false,
+        stem: `진위형(O/X): 완전경쟁시장은 가격과 한계비용이 일치(P = MC)하고 효율 규모 생산을 달성하므로 사회적 총잉여가 극대화된다.`,
+        answer: true,
+        explain: `O예요. P = MC에서 매수인의 가치와 기업의 한계비용이 일치하여 사장된 손실이 발생하지 않아요.`
+      },
+      {
+        id: 32, chapter: 15, type: `essay`, trap: false,
+        stem: `[서술형] 완전경쟁시장의 장기균형에서 개별 기업의 경제적 이윤이 '0'이 되는 조정 과정을 진입과 퇴출을 중심으로 설명하시오. (계산 없음)`,
+        modelAnswer: `완전경쟁시장은 진입과 퇴출이 자유롭습니다. 단기에 기존 기업이 양(+)의 경제적 이윤(P > ATC)을 얻으면 새로운 기업들이 시장에 진입하여 시장 공급이 늘고 가격이 하락합니다. 반대로 단기에 손실(P < ATC)이 발생하면 일부 기업이 시장에서 퇴출되어 시장 공급이 줄고 가격이 상승합니다. 이러한 조정 과정은 경제적 이윤이 0이 되는 지점(P = ATC의 최저점)에 도달할 때까지 계속되어 장기균형에 이릅니다.`,
+        keywords: [`자유로운 진입과 퇴출`, `P > ATC 시 신규 진입 → 공급 증가 · 가격 하락`, `P < ATC 시 퇴출 → 공급 감소 · 가격 상승`, `장기균형 P = ATC 최저점(이윤 0)`]
+      },
+
+      // ---------------- CHAPTER 16: 독점 (20문항: 객관식 12, 진위형 6, 서술형 2) ----------------
+      {
+        id: 33, chapter: 16, type: `mc`, trap: true,
+        stem: `독점시장에 대한 설명으로 가장 옳은 것은?`,
+        options: [
+          `독점시장에서는 진입장벽이 존재하지 않는다.`,
+          `독점기업이 마주하는 수요곡선은 수평선이다.`,
+          `독점시장에서는 완전한 대체재가 존재한다.`,
+          `독점기업은 생산량을 조절해 가격에 영향을 미치는 가격설정자이다.`
+        ],
+        answer: 3,
+        explain: `독점시장은 단일 공급자가 시장을 지배하고 밀접한 대체재가 없으며 높은 진입장벽이 존재해요. 독점기업은 우하향하는 시장 수요곡선을 그대로 마주하므로 생산량을 조절해 가격을 정하는 '가격설정자(price maker)'예요.`
+      },
+      {
+        id: 34, chapter: 16, type: `mc`, trap: true,
+        stem: `독점기업의 한계수입(MR)에 대한 설명으로 옳은 것은?`,
+        options: [
+          `독점기업의 한계수입은 항상 평균수입과 같다.`,
+          `독점기업의 한계수입은 총수입을 공급량으로 나눈 값이다.`,
+          `독점기업의 한계수입 곡선은 수요곡선 아래에 형성된다.`,
+          `독점기업의 한계수입은 가격보다 크다.`
+        ],
+        answer: 2,
+        explain: `독점기업이 1단위를 더 판매하려면 우하향하는 수요곡선 때문에 기존 판매량까지 포함해 전체 가격을 낮추어야 해요. 따라서 추가 판매에 따른 한계수입은 가격보다 작으며(MR < P), MR곡선은 수요곡선 아래쪽에 위치해요.`,
+        trapNote: `총수입을 공급량으로 나눈 값은 '평균수입(AR = P)'이에요. 한계수입(MR = ΔTR/ΔQ)과 혼동하지 마세요.`
+      },
+      {
+        id: 35, chapter: 16, type: `mc`, trap: false,
+        stem: `어떤 독점기업이 빵을 1개 팔 때 가격을 10원으로 정하면 총수입이 10원이고, 2개 팔기 위해 가격을 9원으로 낮추면 총수입이 18원이 된다. 2번째 빵을 추가로 팔 때의 한계수입(MR)과 가격(P)의 관계는?`,
+        options: [
+          `MR = 9원, P = 9원으로 일치한다.`,
+          `MR = 8원, P = 9원으로 MR < P이다.`,
+          `MR = 18원, P = 9원으로 MR > P이다.`,
+          `MR = 10원, P = 9원으로 MR > P이다.`
+        ],
+        answer: 1,
+        explain: `총수입이 10원에서 18원으로 8원 늘었으므로 2번째 빵의 한계수입(MR)은 8원이고, 그때의 가격(P)은 9원이에요. 즉, 한계수입(8원)이 가격(9원)보다 작아요.`
+      },
+      {
+        id: 36, chapter: 16, type: `mc`, trap: true,
+        stem: `경쟁시장과 독점시장에 대한 설명 중 옳은 것은?`,
+        options: [
+          `경쟁기업과 독점기업의 공급 가격은 각 기업의 한계비용과 같다.`,
+          `경쟁시장과 독점시장은 모두 장기적으로 기업의 진입과 퇴출이 자유롭다.`,
+          `경쟁기업과 독점기업은 모두 한계수입과 한계비용이 일치(MR = MC)할 때 이윤을 극대화한다.`,
+          `독점기업의 한계비용곡선은 곧 독점기업의 공급곡선이다.`
+        ],
+        answer: 2,
+        explain: `이윤극대화 수량의 원칙은 시장 형태와 무관하게 항상 MR = MC예요! 다만 경쟁기업은 P = MR이므로 P = MC가 되고, 독점기업은 MR < P이므로 P > MC가 되어 가격을 한계비용보다 높게 책정해요.`,
+        trapNote: `독점기업은 가격을 시장에서 주어지는 것으로 받지 않고 수요곡선과 MR=MC에 의해 수량과 가격을 동시에 정하므로 '공급곡선이 존재하지 않아요'.`
+      },
+      {
+        id: 37, chapter: 16, type: `mc`, trap: true,
+        stem: `어떤 독점기업의 역수요곡선이 P = 100 - 2Q일 때, 총수입함수 TR(Q)을 미분하여 구한 한계수입함수 MR(Q)은?`,
+        options: [
+          `MR = 100 - 2Q`,
+          `MR = 100 - 4Q`,
+          `MR = 100Q - 2Q²`,
+          `MR = 50 - Q`
+        ],
+        answer: 1,
+        explain: `총수입 TR = P × Q = (100 - 2Q)Q = 100Q - 2Q²이에요. 이를 Q에 대해 미분하면 MR = dTR/dQ = 100 - 4Q가 돼요. 선형 수요곡선에서 MR곡선은 세로절편은 같고 기울기가 정확히 2배 가파라요!`
+      },
+      {
+        id: 38, chapter: 16, type: `mc`, trap: false,
+        stem: `시장 수요곡선이 P = 120 - Q이고 한계비용이 MC = 2Q일 때, 이 시장이 단일 독점기업에 의해 운영된다면 이윤극대화 생산량(Qm)과 가격(Pm)은?`,
+        options: [
+          `Qm = 40, Pm = 80`,
+          `Qm = 30, Pm = 60`,
+          `Qm = 30, Pm = 90`,
+          `Qm = 20, Pm = 100`
+        ],
+        answer: 2,
+        explain: `TR = (120 - Q)Q = 120Q - Q²을 미분하면 MR = 120 - 2Q예요. 이윤극대화 조건 MR = MC에 대입하면 120 - 2Q = 2Q → 4Q = 120 → Qm = 30이에요. 가격은 반드시 '수요곡선'에 대입해야 하므로 Pm = 120 - 30 = 90이에요.`,
+        trapNote: `가장 흔한 실수가 Qm = 30을 MR이나 MC식(2×30 = 60)에 대입해 가격을 60으로 구하는 거예요! 가격은 꼭 수요곡선에서 읽어야 해요.`
+      },
+      {
+        id: 39, chapter: 16, type: `mc`, trap: false,
+        stem: `앞 문제(P = 120 - Q, MC = 2Q)의 독점시장(Qm = 30, Pm = 90)에서 소비자잉여(CSm), 생산자잉여(PSm), 그리고 독점으로 인한 사장된 손실(DWL)은 각각 얼마인가?`,
+        options: [
+          `CSm = 450, PSm = 1,800, DWL = 150`,
+          `CSm = 450, PSm = 1,350, DWL = 300`,
+          `CSm = 800, PSm = 1,600, DWL = 0`,
+          `CSm = 900, PSm = 900, DWL = 150`
+        ],
+        answer: 0,
+        explain: `CSm = ½ × (120 - 90) × 30 = 450이에요. Q=30에서 MC = 2×30 = 60이므로, PSm은 사다리꼴 면적 ½ × (90 + (90 - 60)) × 30 = 1,800이에요. 총잉여 TSm = 2,250이고, 완전경쟁 총잉여(2,400)와의 차이인 DWL = ½ × (90 - 60) × (40 - 30) = 150이에요.`
+      },
+      {
+        id: 40, chapter: 16, type: `mc`, trap: true,
+        stem: `독점의 후생비용(사장된 손실, DWL)이 발생하는 근본적인 이유에 대한 설명으로 가장 옳은 것은?`,
+        options: [
+          `독점기업이 너무 많은 양을 생산해 한계비용이 소비자의 지불용의를 초과하기 때문이다.`,
+          `독점기업이 사회적 효율 생산량(수요 = 한계비용)보다 적게 생산하고 한계비용보다 높은 가격을 부과하기 때문이다.`,
+          `독점기업의 이윤 자체가 사회 전체에서 사라지는 손실이기 때문이다.`,
+          `독점기업이 생산량의 모든 단위에서 가격보다 높은 한계수입을 얻기 때문이다.`
+        ],
+        answer: 1,
+        explain: `독점이윤 자체는 소비자에서 기업으로의 소득 이전일 뿐 사장된 손실이 아니에요. 진짜 문제는 P > MC인 구간에서 매수인이 갖는 가치(수요)가 독점기업의 비용(MC)보다 큼에도 불구하고 생산되지 않는 과소생산 때문에 사회적 총잉여가 감소한다는 점이에요.`,
+        trapNote: `3번 선지처럼 '독점 이윤 = 사장된 손실'이라는 오개념은 시험에 단골로 출제되는 함정이에요.`
+      },
+      {
+        id: 41, chapter: 16, type: `mc`, trap: true,
+        stem: `독점기업이 MR = MC 지점(수량 Qm)을 찾았을 때, 그 지점의 MR(=MC) 값이 40이고 수요곡선상의 가격이 70, 평균총비용(ATC)이 50이라면 이 독점기업의 총이윤은 Qm에 무엇을 곱한 값인가?`,
+        options: [
+          `70 - 40 = 30`,
+          `70 - 50 = 20`,
+          `50 - 40 = 10`,
+          `70`
+        ],
+        answer: 1,
+        explain: `독점기업의 총이윤은 (P - ATC) × Qm이에요. P = 70이고 ATC = 50이므로 단위당 이윤은 70 - 50 = 20이에요. (P - MC)를 곱하지 않도록 조심하세요!`
+      },
+      {
+        id: 42, chapter: 16, type: `mc`, trap: false,
+        stem: `수요곡선 P = 80 - Q, 총비용함수 TC = 20Q + 100인 독점기업의 이윤극대화 생산량(Q*)과 가격(P*)은?`,
+        options: [
+          `Q* = 30, P* = 50`,
+          `Q* = 60, P* = 20`,
+          `Q* = 40, P* = 40`,
+          `Q* = 20, P* = 60`
+        ],
+        answer: 0,
+        explain: `TR = 80Q - Q² → MR = 80 - 2Q이고, MC = dTC/dQ = 20이에요. MR = MC에서 80 - 2Q = 20 → 2Q = 60 → Q* = 30, P* = 80 - 30 = 50이에요.`
+      },
+      {
+        id: 43, chapter: 16, type: `mc`, trap: true,
+        stem: `독점기업이 현재 한계수입이 한계비용보다 작은(MR < MC) 생산량 수준에서 조업하고 있다면, 이윤 극대화를 위해 어떻게 해야 하는가?`,
+        options: [
+          `생산량을 늘려 가격을 낮추어야 한다.`,
+          `생산량을 줄여 이윤 감소를 막아야 한다.`,
+          `평균총비용을 낮추기 위해 생산량을 늘려야 한다.`,
+          `MR < MC는 이미 이윤극대화 상태이므로 유지한다.`
+        ],
+        answer: 1,
+        explain: `MR < MC 구간에서는 마지막 1단위를 생산할 때 들어온 수입보다 추가 비용이 더 크므로, 그 단위를 생산할수록 이윤이 줄어들어요. 따라서 MR = MC가 될 때까지 생산량을 줄여야 이윤이 커져요.`
+      },
+      {
+        id: 44, chapter: 16, type: `mc`, trap: true,
+        stem: `독점기업이 총수입을 극대화하는 생산량은 어떤 조건에서 달성되는가?`,
+        options: [
+          `MC = 0이 아니라 MR = 0이 되는 생산량에서 총수입이 극대화된다.`,
+          `P = MC가 되는 생산량에서 총수입이 극대화된다.`,
+          `MR = MC가 되는 생산량에서 총수입이 극대화된다.`,
+          `수요곡선과 평균총비용곡선이 접하는 점에서 총수입이 극대화된다.`
+        ],
+        answer: 0,
+        explain: `총수입(TR)이 최대가 되려면 TR을 Q로 미분한 dTR/dQ = MR = 0이어야 해요. 반면 '이윤(TR - TC)'이 최대가 되려면 MR = MC가 되어야 해요. 두 극대화를 헷갈리지 마세요!`
+      },
+      {
+        id: 45, chapter: 16, type: `tf`, trap: true,
+        stem: `진위형(O/X): 독점기업의 이윤극대화 생산량과 가격은 모두 한계수입(MR)과 한계비용(MC)이 일치하는 점의 좌표에서 결정된다.`,
+        answer: false,
+        explain: `X예요. 이윤극대화 '생산량'은 MR = MC 교차점에서 결정되지만, '가격'은 그 생산량 수직선 위의 '수요곡선'에서 결정돼요.`
+      },
+      {
+        id: 46, chapter: 16, type: `tf`, trap: false,
+        stem: `진위형(O/X): 독점으로 인한 사장된 손실(DWL)은 독점기업의 생산량이 사회적 최적 생산량보다 적기 때문에 발생한다.`,
+        answer: true,
+        explain: `O예요. 수요 = 한계비용(사회적 최적 수량)보다 적은 Qm만 생산하므로 수요곡선과 한계비용곡선 사이의 삼각형만큼 사회적 총잉여가 감소해요.`
+      },
+      {
+        id: 47, chapter: 16, type: `tf`, trap: true,
+        stem: `진위형(O/X): 독점기업의 한계비용곡선(MC)은 평균가변비용 이상의 구간에서 독점기업의 공급곡선 역할을 한다.`,
+        answer: false,
+        explain: `X예요. 독점기업은 가격을 받아들이는 가격추종자가 아니라 가격설정자이므로, 가격과 공급량 사이의 일대일 대응인 '공급곡선'을 갖고 있지 않아요.`
+      },
+      {
+        id: 48, chapter: 16, type: `tf`, trap: false,
+        stem: `진위형(O/X): 독점기업이 한 단위 더 생산하여 판매하려면 가격을 낮추어야 하므로, 모든 양(+)의 생산량에서 한계수입은 가격보다 작다(MR < P).`,
+        answer: true,
+        explain: `O예요. 기존 판매분에도 낮아진 가격이 적용(가격효과)되기 때문에 1단위 추가 판매 시 총수입 증가분은 판매가격보다 작아져요.`
+      },
+      {
+        id: 49, chapter: 16, type: `tf`, trap: true,
+        stem: `진위형(O/X): 독점기업은 언제나 양(+)의 경제적 이윤을 보장받으며, 손실을 볼 가능성은 없다.`,
+        answer: false,
+        explain: `X예요. 독점기업이라도 시장 수요가 너무 낮아 수요곡선 전체가 평균총비용곡선(ATC) 아래에 위치한다면(P < ATC) 손실을 입을 수 있어요.`
+      },
+      {
+        id: 50, chapter: 16, type: `tf`, trap: false,
+        stem: `진위형(O/X): 수요가 한계비용과 일치하는 수량이 사회적으로 총잉여가 극대화되는 효율적인 수량이다.`,
+        answer: true,
+        explain: `O예요. 매수인의 가치(수요)와 독점기업의 한계비용이 같아지는 지점까지는 생산하는 것이 사회 전체 잉여를 키우기 때문이에요.`
+      },
+      {
+        id: 51, chapter: 16, type: `essay`, trap: false,
+        stem: `[서술형] 독점기업에서 한계수입(MR)이 가격(P)보다 작아지는 이유와, 독점기업이 '공급곡선'을 갖지 않는 이유를 설명하시오. (계산 없음)`,
+        modelAnswer: `독점기업은 우하향하는 시장 수요곡선을 마주하기 때문에 1단위를 더 판매하려면 가격을 낮추어야 하며, 이 낮아진 가격이 기존에 팔리던 모든 단위에도 적용되므로(가격효과) 한계수입은 가격보다 작아집니다(MR < P). 또한 공급곡선은 '주어진 가격에 대해 기업이 얼마나 공급할지'를 나타내는 관계인데, 독점기업은 가격을 외부에서 주어지는 것으로 받아들이는 가격추종자가 아니라 수요곡선과 한계비용을 고려해 수량과 가격을 동시에 결정하는 가격설정자이므로 공급곡선을 갖지 않습니다.`,
+        keywords: [`우하향 수요곡선과 가격 인하 효과(MR < P)`, `공급곡선은 가격추종자 전제 개념`, `독점기업은 가격·수량을 동시 결정하는 가격설정자`]
+      },
+      {
+        id: 52, chapter: 16, type: `essay`, trap: false,
+        stem: `[서술형] 독점시장이 완전경쟁시장에 비해 비효율적인 이유를 '사장된 손실(Deadweight Loss)'의 관점에서 설명하시오. (계산 없음)`,
+        modelAnswer: `사회적 총잉여가 극대화되는 효율적 생산량은 소비자의 한계편익(수요곡선)과 기업의 한계비용(MC)이 일치하는 수준입니다. 그러나 독점기업은 이윤극대화를 위해 한계수입과 한계비용이 일치하는(MR = MC) 적은 수량만 생산하고, 한계비용보다 높은 독점가격을 부과합니다. 그 결과 소비자가 부여하는 가치가 생산의 한계비용보다 큼에도 거래가 이루어지지 않는 과소생산 구간이 발생하며, 수요곡선과 한계비용곡선 사이의 삼각형 면적만큼 사회적 총잉여가 감소하는 '사장된 손실'이 나타납니다.`,
+        keywords: [`사회적 최적 생산량(P = MC)`, `독점의 과소생산(MR = MC)과 높은 가격(P > MC)`, `거래 불발로 인한 사회적 총잉여 감소(사장된 손실)`]
+      },
+
+      // ---------------- CHAPTER 17: 독점적 경쟁 (14문항: 객관식 8, 진위형 4, 서술형 2) ----------------
+      {
+        id: 53, chapter: 17, type: `mc`, trap: true,
+        stem: `독점적 경쟁시장의 단기 균형에서 경제적 이윤을 얻고 있던 한 기업이 장기 균형에 도달하는 조정 과정에 대한 설명으로 가장 옳은 것은?`,
+        options: [
+          `신규 기업의 시장 진입이 늘어나면서 해당 기업의 수요곡선이 더 가파르게 변하고 우측으로 이동한다.`,
+          `기존 기업들의 경제적 이윤이 사라지는 과정에서 해당 기업의 수요곡선과 한계수입 곡선이 모두 좌측으로 이동한다.`,
+          `진입장벽이 점차 높아지면서 시장 전체의 가격이 상승하고, 기존 기업의 평균총비용 최소점이 하락한다.`,
+          `장기 균형에 이르더라도 차별화된 제품에 따른 시장지배력 때문에 가격은 평균총비용보다 계속 높게 유지된다.`
+        ],
+        answer: 1,
+        explain: `단기에 P > ATC로 경제적 이윤이 발생하면 자유로운 진입에 따라 신규 기업이 들어와요. 기존 기업 입장에서는 고객이 분산되어 마주하는 수요가 줄어들므로 수요곡선(D)과 한계수입(MR) 곡선이 모두 왼쪽(좌측)으로 이동해 결국 P = ATC가 돼요.`,
+        trapNote: `자유로운 진입이 허용되므로 장기에는 P = ATC(이윤 0)가 돼요. P > MC인 것과 P > ATC인 것을 헷갈리지 마세요!`
+      },
+      {
+        id: 54, chapter: 17, type: `mc`, trap: true,
+        stem: `독점적 경쟁시장의 장기 균형에 대한 설명으로 가장 옳은 것은?`,
+        options: [
+          `개별 기업의 경제적 이윤은 양(+)의 값을 유지한다.`,
+          `가격은 한계비용(MC)과 같아져 사회적 최적 생산량이 달성된다.`,
+          `생산량은 평균총비용을 최소화하는 수준보다 적은 지점에서 결정된다.`,
+          `개별 기업이 직면하는 수요곡선은 수평선 형태가 된다.`
+        ],
+        answer: 2,
+        explain: `독점적 경쟁기업은 우하향 수요곡선과 U자형 ATC곡선이 '접하는(P = ATC)' 지점에서 장기균형을 이뤄요. 접점은 항상 ATC곡선의 하향 구간에 위치하므로 생산량이 효율 규모(ATC 최저점)보다 적게 결정돼요.`,
+        trapNote: `장기균형에서도 제품 차별화 때문에 수요곡선은 여전히 우하향하며 P > MC가 유지돼요.`
+      },
+      {
+        id: 55, chapter: 17, type: `mc`, trap: false,
+        stem: `독점적 경쟁시장에서 개별 기업이 장기균형 상태에 있을 때 나타나는 '과잉시설(excess capacity)'에 대한 설명으로 가장 옳은 것은?`,
+        options: [
+          `장기 균형에서 시장 전체의 공급량이 수요량을 초과하여 재고가 누적되는 현상을 뜻한다.`,
+          `개별 기업이 평균총비용을 최소화하는 생산량(효율 규모)보다 더 적은 양을 생산하는 상태를 의미한다.`,
+          `진입장벽이 높아 장기에도 경제적 이윤이 양(+)의 값으로 유지되면서 발생하는 현상이다.`,
+          `가격이 한계비용보다 낮게 책정되어 기업이 조업을 중단해야 하는 상태를 가리킨다.`
+        ],
+        answer: 1,
+        explain: `독점적 경쟁기업은 평균총비용을 최소화하는 효율 규모보다 적은 양을 생산하므로, 생산량을 더 늘리면 단위당 비용을 낮출 수 있는 여유(과잉시설)가 존재해요.`
+      },
+      {
+        id: 56, chapter: 17, type: `mc`, trap: true,
+        stem: `불완전경쟁에 속하는 두 시장구조(독점적 경쟁과 과점)를 구분하는 가장 핵심적인 기준은?`,
+        options: [
+          `독점적 경쟁은 진입장벽이 높고, 과점은 진입과 퇴출이 자유롭다.`,
+          `독점적 경쟁은 많은 기업이 차별화된 제품을 판매하고, 과점은 소수의 매도인이 유사하거나 동일한 제품을 판매한다.`,
+          `독점적 경쟁은 가격추종자이고, 과점은 가격설정자이다.`,
+          `독점적 경쟁은 담합이 쉽고, 과점은 담합이 불가능하다.`
+        ],
+        answer: 1,
+        explain: `독점적 경쟁은 '많은 기업 + 제품 차별화 + 자유로운 진입·퇴출', 과점은 '소수의 매도인 + 유사하거나 동일한 제품 + 높은 상호의존성'이 핵심 특징이에요.`
+      },
+      {
+        id: 57, chapter: 17, type: `mc`, trap: true,
+        stem: `완전경쟁, 독점적 경쟁, 독점의 장기균형을 비교한 설명 중 옳지 않은 것은?`,
+        options: [
+          `완전경쟁과 독점적 경쟁은 모두 장기균형에서 경제적 이윤이 0(P = ATC)이다.`,
+          `독점적 경쟁과 독점은 모두 장기균형에서 가격이 한계비용보다 높다(P > MC).`,
+          `완전경쟁만 효율 규모(ATC 최저점)에서 생산하고, 독점적 경쟁과 독점은 그렇지 않다.`,
+          `독점적 경쟁은 장기에도 사장된 손실이 전혀 발생하지 않는다.`
+        ],
+        answer: 3,
+        explain: `독점적 경쟁에서도 장기균형에서 P > MC이므로(마크업 존재), 독점과 마찬가지로 소비자의 가치가 한계비용보다 큰 추가 거래가 이루어지지 않아 사장된 손실이 발생해요.`
+      },
+      {
+        id: 58, chapter: 17, type: `mc`, trap: false,
+        stem: `독점적 경쟁기업의 단기 손실(P < ATC) 상태에서 장기균형으로 이행할 때 나타나는 변화는?`,
+        options: [
+          `신규 기업이 진입하여 기존 기업의 수요곡선이 왼쪽으로 이동한다.`,
+          `일부 기업이 퇴출하여 나머지 기업의 수요곡선이 오른쪽으로 이동한다.`,
+          `모든 기업의 한계비용곡선이 아래로 이동하여 이윤이 발생한다.`,
+          `제품 차별화가 사라져 수요곡선이 수평선으로 바뀐다.`
+        ],
+        answer: 1,
+        explain: `손실(P < ATC)을 입은 기업들이 시장에서 퇴출하면, 남아 있는 기업들로 수요가 몰려 나머지 기업의 수요곡선이 오른쪽으로 이동하고 결국 P = ATC(이윤 0)에 도달해요.`
+      },
+      {
+        id: 59, chapter: 17, type: `mc`, trap: true,
+        stem: `독점적 경쟁기업이 장기균형에서 '가격은 한계비용보다 높지만(P > MC) 경제적 이윤은 0'인 상태를 동시에 만족할 수 있는 이유는?`,
+        options: [
+          `평균총비용이 한계비용보다 높고(ATC > MC), 장기균형에서 P = ATC가 성립하기 때문이다.`,
+          `한계수입이 가격보다 높기(MR > P) 때문이다.`,
+          `고정비용이 0이라 평균총비용과 한계비용이 같기 때문이다.`,
+          `장기에는 수요곡선과 한계비용곡선이 접하기 때문이다.`
+        ],
+        answer: 0,
+        explain: `우하향 수요곡선과 U자형 ATC곡선이 접하는 지점은 ATC가 하락하는 구간(MC < ATC)이에요. 따라서 접점에서 P = ATC > MC가 동시에 성립해요!`
+      },
+      {
+        id: 60, chapter: 17, type: `mc`, trap: false,
+        stem: `다음 중 독점적 경쟁시장의 3대 특징으로 묶인 것은?`,
+        options: [
+          `단일 매도인, 대체재 없음, 높은 진입장벽`,
+          `많은 매도인, 제품 차별화, 자유로운 진입과 퇴출`,
+          `소수의 매도인, 전략적 상호의존성, 담합 유인`,
+          `많은 매도인, 동질적 재화, 가격 추종자`
+        ],
+        answer: 1,
+        explain: `독점적 경쟁시장의 3가지 핵심 특징은 ① 많은 수의 매도인, ② 제품 차별화(우하향 수요곡선), ③ 자유로운 진입 및 퇴출이에요.`
+      },
+      {
+        id: 61, chapter: 17, type: `tf`, trap: true,
+        stem: `진위형(O/X): 독점적 경쟁시장의 장기균형에서는 경제적 이윤이 0이 되므로 가격(P)과 한계비용(MC)이 일치한다.`,
+        answer: false,
+        explain: `X예요. 경제적 이윤이 0이라는 것은 P = ATC임을 뜻하며, 수요곡선이 우하향하므로 여전히 P > MC(한계비용을 초과하는 가격 설정)가 성립해요.`
+      },
+      {
+        id: 62, chapter: 17, type: `tf`, trap: false,
+        stem: `진위형(O/X): 독점적 경쟁기업은 단기에는 양(+)의 이윤을 얻거나 손실을 입을 수 있지만, 장기균형에서는 0의 경제적 이윤을 얻는다.`,
+        answer: true,
+        explain: `O예요. 진입·퇴출의 자유 덕분에 단기의 이윤이나 손실이 장기에는 0으로 조정돼요.`
+      },
+      {
+        id: 63, chapter: 17, type: `tf`, trap: true,
+        stem: `진위형(O/X): 독점적 경쟁기업은 장기균형에서 평균총비용(ATC)이 최저점이 되는 효율 규모에서 생산한다.`,
+        answer: false,
+        explain: `X예요. 효율 규모보다 적은 양을 생산하는 '과잉시설' 상태에 머물러요.`
+      },
+      {
+        id: 64, chapter: 17, type: `tf`, trap: false,
+        stem: `진위형(O/X): 독점적 경쟁기업이 이윤극대화를 달성할 때 생산량은 MR = MC에서 결정되고, 가격은 수요곡선상에서 결정된다.`,
+        answer: true,
+        explain: `O예요. 우하향하는 수요곡선을 마주한다는 점에서 이윤극대화 수량·가격 결정 메커니즘은 독점과 동일해요.`
+      },
+      {
+        id: 65, chapter: 17, type: `essay`, trap: false,
+        stem: `[서술형] 독점적 경쟁시장과 완전경쟁시장의 장기균형을 '생산량(효율 규모)'과 '가격과 한계비용의 관계(마크업)' 두 가지 측면에서 비교 설명하시오. (계산 없음)`,
+        modelAnswer: `첫째, 생산량 측면에서 완전경쟁기업은 장기균형에서 평균총비용이 최소가 되는 효율 규모에서 생산하지만, 독점적 경쟁기업은 수요곡선이 우하향하여 ATC곡선의 하락 구간과 접하므로 효율 규모보다 적게 생산하는 '과잉시설'이 나타납니다. 둘째, 가격과 한계비용의 관계에서 완전경쟁기업은 가격이 한계비용과 일치(P = MC)하지만, 독점적 경쟁기업은 제품 차별화에 따른 시장지배력 때문에 가격이 한계비용보다 높게(P > MC) 책정됩니다.`,
+        keywords: [`완전경쟁: 효율 규모 생산, P = MC`, `독점적 경쟁: 효율 규모보다 과소생산(과잉시설), P > MC`, `공통점: 자유로운 진입·퇴출로 장기 이윤 0(P = ATC)`]
+      },
+      {
+        id: 66, chapter: 17, type: `essay`, trap: false,
+        stem: `[서술형] 독점적 경쟁시장의 단기 균형에서 기존 기업이 경제적 이윤(P > ATC)을 누릴 때 장기 균형으로 이동하는 과정을 수요곡선과 한계수입곡선의 변화를 포함해 서술하시오. (계산 없음)`,
+        modelAnswer: `단기에서 P > ATC로 양(+)의 경제적 이윤이 발생하면 진입장벽이 없는 시장 특성상 새로운 기업들이 시장에 진입합니다. 신규 기업이 늘어나면 기존 기업이 마주하는 고객 수요가 분산되어 감소하므로 기존 기업의 수요곡선과 한계수입곡선이 모두 좌측으로 이동합니다. 이 이동은 가격이 평균총비용과 같아져(P = ATC) 경제적 이윤이 0이 될 때까지 지속되어 장기균형에 도달합니다.`,
+        keywords: [`단기 이윤(P > ATC) → 신규 기업 진입`, `기존 기업 수요 감소 → 수요곡선·MR곡선 좌측 이동`, `장기균형 P = ATC (경제적 이윤 0)`]
+      },
+
+      // ---------------- CHAPTER 18: 과점과 게임이론 (14문항: 객관식 8, 진위형 4, 서술형 2) ----------------
+      {
+        id: 67, chapter: 18, type: `mc`, trap: true,
+        stem: `과점시장의 특징에 대한 설명으로 가장 적절하지 않은 것은?`,
+        options: [
+          `소수의 공급자가 시장 전체 공급량의 상당 부분을 차지한다.`,
+          `각 기업은 다른 경쟁 기업의 가격이나 생산량 결정에 상호 의존적이다.`,
+          `진입장벽이 존재하여 장기에도 양(+)의 경제적 이윤이 유지될 수 있다.`,
+          `장기 균형에서 항상 가격과 한계비용이 일치하여 사회적으로 최적의 생산량이 달성된다.`
+        ],
+        answer: 3,
+        explain: `과점시장은 과점가격이 독점가격보다는 낮지만 경쟁가격(한계비용)보다는 높게 형성돼요(독점가격 > 과점가격 > 경쟁가격 = MC). 따라서 항상 P = MC가 일치해 사회적 최적 생산량이 달성된다는 4번은 틀렸어요.`
+      },
+      {
+        id: 68, chapter: 18, type: `mc`, trap: true,
+        stem: `과점 기업들의 담합(카르텔)이 '용의자의 딜레마' 상황과 유사한 구조를 가지는 이유로 가장 적절한 것은?`,
+        options: [
+          `각 기업이 상대방의 행동을 관찰할 수 없어 항상 무작위로 전략을 선택하기 때문이다.`,
+          `담합을 유지하는 것이 개별 기업의 우월전략이지만, 정부가 이를 법적으로 금지하기 때문이다.`,
+          `공동의 이익을 극대화하는 협조 전략보다, 각자의 이익을 추구하는 배신(증산) 전략이 개별 기업의 우월전략이 되기 때문이다.`,
+          `시장에 진입하는 기업 수가 무한히 많아져 장기적으로 초과이윤이 0으로 수렴하기 때문이다.`
+        ],
+        answer: 2,
+        explain: `두 기업이 함께 감산(담합)하면 독점이윤을 나눠 가져 공동의 이익이 극대화되지만, 상대가 무엇을 선택하든 각 기업 입장에서는 합의를 어기고 증산(배신)하는 것이 자신의 이윤을 높이는 '우월전략'이 되어 결국 비협조적 내쉬균형에 빠지게 돼요.`,
+        trapNote: `담합 유지가 우월전략이라고 꼬아 놓은 2번 선지에 속지 마세요!`
+      },
+      {
+        id: 69, chapter: 18, type: `mc`, trap: false,
+        stem: `두 물 생산자 철수와 영희가 독점이윤을 위해 각각 30갤런만 생산하기로 합의했다. 둘 다 지키면 각 1,800달러, 한 명만 어기고 40갤런을 생산하면 어긴 쪽이 2,000달러·지킨 쪽이 1,500달러, 둘 다 어기면 각 1,600달러의 이윤을 얻는다. 이 게임의 우월전략과 내쉬균형은?`,
+        options: [
+          `우월전략: 30갤런(준수), 내쉬균형: (30갤런, 30갤런)`,
+          `우월전략: 40갤런(위반), 내쉬균형: (40갤런, 40갤런)`,
+          `우월전략: 없음, 내쉬균형: (30갤런, 40갤런)`,
+          `우월전략: 40갤런(위반), 내쉬균형: (30갤런, 30갤런)`
+        ],
+        answer: 1,
+        explain: `상대가 30갤런을 지키면 내가 40갤런을 생산할 때 2,000 > 1,800이고, 상대가 40갤런을 생산해도 내가 40갤런을 생산할 때 1,600 > 1,500이에요. 따라서 상대 선택과 무관하게 '40갤런 생산'이 각자의 우월전략이며, 내쉬균형은 (40갤런, 40갤런)이 돼요.`
+      },
+      {
+        id: 70, chapter: 18, type: `mc`, trap: false,
+        stem: `보니와 클라이드의 용의자의 딜레마에서, 둘 다 침묵하면 각 1년형, 둘 다 자백하면 각 8년형, 한 명만 자백하면 자백한 사람은 석방되고 침묵한 공범은 20년형을 선고받는다. 각각의 우월전략과 내쉬균형은?`,
+        options: [
+          `우월전략: 침묵, 내쉬균형: (침묵, 침묵)`,
+          `우월전략: 자백, 내쉬균형: (자백, 자백)`,
+          `우월전략: 자백, 내쉬균형: (석방, 20년형)`,
+          `우월전략: 없음, 내쉬균형: (침묵, 침묵)`
+        ],
+        answer: 1,
+        explain: `상대가 침묵하면 자백 시 석방(0년 < 1년)이 유리하고, 상대가 자백해도 자백 시 8년(< 20년)이 유리해요. 따라서 두 용의자 모두 '자백'이 우월전략이며 내쉬균형은 (자백, 자백)이에요.`
+      },
+      {
+        id: 71, chapter: 18, type: `mc`, trap: false,
+        stem: `원유 생산국 A와 B의 보수행렬이 아래 표와 같을 때, A국과 B국의 우월전략과 내쉬균형은?`,
+        contextHtml: `<table class="data-table"><thead><tr><th>A국 \\ B국</th><th>B국: 합의 준수(감산)</th><th>B국: 합의 위반(증산)</th></tr></thead><tbody><tr><td><strong>A국: 합의 준수(감산)</strong></td><td>(50, 50)</td><td>(20, 65)</td></tr><tr><td><strong>A국: 합의 위반(증산)</strong></td><td>(65, 20)</td><td>(30, 30)</td></tr></tbody></table>`,
+        options: [
+          `양국 모두 합의 준수가 우월전략이며, 내쉬균형은 (50, 50)이다.`,
+          `양국 모두 합의 위반(증산)이 우월전략이며, 내쉬균형은 (합의 위반, 합의 위반) = (30, 30)이다.`,
+          `A국은 합의 위반, B국은 합의 준수가 우월전략이다.`,
+          `우월전략은 존재하지 않으며 내쉬균형이 두 개 존재한다.`
+        ],
+        answer: 1,
+        explain: `A국 입장에서 B가 준수 시 65 > 50(위반 유리), B가 위반 시 30 > 20(위반 유리)이므로 '합의 위반'이 우월전략이에요. B국도 대칭이므로 '합의 위반'이 우월전략이고, 내쉬균형은 (위반, 위반)으로 각각 30억 달러를 얻어요.`
+      },
+      {
+        id: 72, chapter: 18, type: `mc`, trap: true,
+        stem: `과점시장에서 경쟁하는 기업의 수가 점차 증가할 때 나타나는 시장 결과의 변화로 가장 옳은 것은?`,
+        options: [
+          `과점가격은 독점가격에 더 가까워지고 생산량은 감소한다.`,
+          `기업 간 담합 유지가 더욱 쉬워져 총이윤이 증가한다.`,
+          `가격이 한계비용에 근접하게 하락하고 생산량은 사회적 효율 수준에 가까워진다.`,
+          `개별 기업의 시장지배력이 커져 사장된 손실이 확대된다.`
+        ],
+        answer: 2,
+        explain: `과점에 속한 매도인의 수가 증가할수록 카르텔 결성·유지가 어려워지고 가격인하 경쟁이 심화되어, 과점시장은 점점 완전경쟁시장과 유사해지며 가격 → MC, 생산량 → 사회적 효율 수준으로 이동해요.`
+      },
+      {
+        id: 73, chapter: 18, type: `mc`, trap: true,
+        stem: `게임이론 용어의 정의로 옳지 않은 것은?`,
+        options: [
+          `담합: 생산량 또는 가격에 대해 시장 내 기업들 사이에 이루어지는 합의`,
+          `카르텔: 일치하여 행동하는 기업들의 집단`,
+          `우월전략: 상대방이 특정 전략을 선택했을 때만 최선이 되고, 다른 전략을 쓰면 불리해지는 전략`,
+          `내쉬균형: 상대방이 선택한 전략을 주어진 것으로 보고 각자가 자신에게 최선의 전략을 선택하는 상황`
+        ],
+        answer: 2,
+        explain: `우월전략(dominant strategy)은 다른 참가자가 '어떤 전략을 선택하든 관계없이' 항상 나에게 최선인 전략을 말해요.`
+      },
+      {
+        id: 74, chapter: 18, type: `mc`, trap: true,
+        stem: `과점의 균형 생산량과 균형 가격을 독점 및 완전경쟁과 올바르게 비교한 것은?`,
+        options: [
+          `생산량: 독점 < 과점 < 완전경쟁 / 가격: 독점가격 < 과점가격 < 경쟁가격`,
+          `생산량: 완전경쟁 < 과점 < 독점 / 가격: 경쟁가격 < 과점가격 < 독점가격`,
+          `생산량: 독점 < 과점 < 완전경쟁 / 가격: 경쟁가격 < 과점가격 < 독점가격`,
+          `생산량: 과점 < 독점 < 완전경쟁 / 가격: 과점가격 < 독점가격 < 경쟁가격`
+        ],
+        answer: 2,
+        explain: `과점시장의 생산량은 독점보다 많고 완전경쟁보다 적으며(독점 < 과점 < 완전경쟁), 가격은 독점가격보다 낮고 경쟁가격(MC)보다 높아요(경쟁가격 < 과점가격 < 독점가격).`
+      },
+      {
+        id: 75, chapter: 18, type: `tf`, trap: true,
+        stem: `진위형(O/X): 용의자의 딜레마 구조에서 각 참가자가 우월전략을 따라 도달한 내쉬균형은 항상 참가자 공동의 이익을 극대화하는 결과이다.`,
+        answer: false,
+        explain: `X예요. 각자의 이기적 우월전략(자백 또는 증산)을 따른 결과인 내쉬균형은 둘 다 침묵·감산했을 때보다 각 참가자에게 오히려 더 불리한 결과(비협조적 균형)를 낳는 것이 딜레마의 핵심이에요.`
+      },
+      {
+        id: 76, chapter: 18, type: `tf`, trap: false,
+        stem: `진위형(O/X): 과점시장에 참여하는 기업의 수가 많아질수록 시장은 점점 더 완전경쟁시장과 유사해진다.`,
+        answer: true,
+        explain: `O예요. 기업 수가 늘면 가격효과보다 생산량 효과가 커져 가격이 한계비용에 수렴하게 돼요.`
+      },
+      {
+        id: 77, chapter: 18, type: `tf`, trap: true,
+        stem: `진위형(O/X): 카르텔이 붕괴되어 과점기업들이 내쉬균형(증산)에 빠지면, 기업 관점에서는 이윤이 줄어들지만 소비자 관점에서는 가격이 내려가고 공급량이 늘어 후생이 개선된다.`,
+        answer: true,
+        explain: `O예요. 기업들 입장에서는 독점이윤을 놓쳐 비효율적이지만, 사회 전체와 소비자 입장에서는 가격이 경쟁 수준에 가까워지고 사장된 손실이 줄어 유리해져요.`
+      },
+      {
+        id: 78, chapter: 18, type: `tf`, trap: false,
+        stem: `진위형(O/X): 내쉬균형 상태에서는 어느 참가자도 상대방의 전략이 변하지 않는 한 자신의 전략을 일방적으로 바꿀 유인이 없다.`,
+        answer: true,
+        explain: `O예요. 상호 최선 대응의 짝이 내쉬균형의 정의예요.`
+      },
+      {
+        id: 79, chapter: 18, type: `essay`, trap: false,
+        stem: `[서술형] 과점기업들의 담합(카르텔)이 유지되기 어려운 이유를 '우월전략'과 '내쉬균형' 개념을 사용해 설명하시오. (계산 없음)`,
+        modelAnswer: `과점기업들이 함께 생산량을 제한하는 담합에 합의하면 독점이윤을 나누어 공동 이익이 극대화됩니다. 그러나 각 기업은 공동의 이익보다 자신의 이익을 우선시하므로, 상대방이 합의를 지키든 어기든 관계없이 자신은 몰래 생산량을 늘리는 배신(증산) 전략이 항상 더 높은 이윤을 주는 '우월전략'이 됩니다. 결과적으로 모든 기업이 우월전략인 배신을 선택하여 협조적 독점 이윤보다 낮은 이윤을 얻는 비협조적 '내쉬균형'에 도달하게 되므로 담합 유지가 어렵습니다.`,
+        keywords: [`담합 시 독점이윤(공동이익 극대화)`, `각 기업의 이기적 배신(증산)이 우월전략`, `상호 배신하는 내쉬균형 도달`]
+      },
+      {
+        id: 80, chapter: 18, type: `essay`, trap: false,
+        stem: `[서술형] 카르텔 합의 준수 상태와 비교해 과점 내쉬균형(증산) 상태에서 발생하는 경제적 결과를 '기업 관점'과 '소비자 관점'으로 나누어 설명하시오. (계산 없음)`,
+        modelAnswer: `기업 관점에서는 담합을 지켜 독점 가격을 유지할 때 얻을 수 있었던 공동 이윤보다 내쉬균형 상태의 이윤이 크게 감소하므로 비효율적입니다. 반면 소비자(사회) 관점에서는 과점기업들이 서로 증산 경쟁을 하면서 시장 공급량이 늘어나고 가격이 한계비용 수준에 가깝게 하락하므로, 독점적 담합 상태보다 소비자잉여가 커지고 사장된 손실이 줄어들어 사회적 효율성이 개선됩니다.`,
+        keywords: [`기업 관점: 독점이윤 상실, 공동 이윤 감소`, `소비자 관점: 생산량 증가 · 가격 하락`, `사회적 관점: 사장된 손실 감소 및 총잉여 증가`]
+      },
+
+      // ---------------- CHAPTER 22: 소비자 선택 이론 (20문항: 객관식 12, 진위형 6, 서술형 2) ----------------
+      {
+        id: 81, chapter: 22, type: `mc`, trap: true,
+        stem: `주혜의 소득은 1,000달러이고 피자(가로축 X) 가격은 10달러, 펩시(세로축 Y) 가격은 2달러이다. 예산제약선의 변화에 대한 설명으로 가장 옳은 것은?`,
+        options: [
+          `소득이 증가하면 두 재화의 상대가격이 변하여 예산제약선의 기울기가 가팔라진다.`,
+          `펩시 가격이 하락하면 예산제약선이 바깥쪽으로 이동하며, 기울기(절댓값)가 커진다.`,
+          `피자 가격이 하락하면 예산제약선이 바깥쪽으로 평행 이동한다.`,
+          `소득과 두 재화의 가격이 모두 2배로 오르면 예산제약선은 바깥쪽으로 2배 이동한다.`
+        ],
+        answer: 1,
+        explain: `소득 증가는 상대가격(기울기) 변화 없이 예산제약선을 바깥쪽으로 '평행 이동'시켜요. 세로축 재화인 펩시 가격이 하락하면 세로절편(M/P_pepsi)이 커져 기울기(P_pizza/P_pepsi)가 증가해요. 피자 가격 하락 시에는 가로절편이 커져 기울기가 완만해지며, 소득과 가격이 모두 2배가 되면 예산제약선은 변하지 않아요.`,
+        trapNote: `가로축과 세로축 재화가 무엇인지에 따라 기울기 증가·감소 방향이 달라지니 꼭 확인하세요.`
+      },
+      {
+        id: 82, chapter: 22, type: `mc`, trap: false,
+        stem: `소비자 소득 M = 120만 원, Px = 2만 원, Py = 3만 원이고, 무차별곡선상 임의의 점 (x, y)에서 한계대체율 MRSxy = y / (2x)로 주어진다. 이 소비자의 최적 소비묶음 (x*, y*)는?`,
+        options: [
+          `x* = 20, y* = 80/3`,
+          `x* = 30, y* = 20`,
+          `x* = 40, y* = 40/3`,
+          `x* = 24, y* = 24`
+        ],
+        answer: 0,
+        explain: `최적 선택 조건 MRSxy = Px / Py에서 y / (2x) = 2 / 3 → 3y = 4x → y = (4/3)x예요. 이를 예산제약식 2x + 3y = 120에 대입하면 2x + 3(4/3)x = 6x = 120이므로 x* = 20, y* = 80/3이 돼요.`
+      },
+      {
+        id: 83, chapter: 22, type: `mc`, trap: true,
+        stem: `무차별곡선의 네 가지 기본 특성에 대한 설명 중 옳지 않은 것은?`,
+        options: [
+          `높은 곳에 위치한 무차별곡선은 낮은 곳에 위치한 무차별곡선보다 선호된다.`,
+          `무차별곡선의 기울기는 우하향한다(한 재화 소비를 늘리면 다른 재화 소비는 줄여야 동일 만족 유지).`,
+          `두 무차별곡선이 한 점에서 교차하면 합리적 소비자의 선호체계(이행성 등)와 모순된다.`,
+          `무차별곡선은 원점에 대해 바깥쪽으로 볼록(오목 형태)하게 구부러져 있다.`
+        ],
+        answer: 3,
+        explain: `무차별곡선은 원점을 향해 '안쪽으로 구부러진(원점에 대해 볼록한, convex)' 모양이에요. 사람들은 풍부한 재화를 희소한 재화와 더 기꺼이 교환하려는 경향(한계대체율 체감)이 있기 때문이에요.`,
+        trapNote: `'안쪽으로 구부러진' vs '바깥쪽으로 구부러진'이라는 표현의 말장난에 주의하세요!`
+      },
+      {
+        id: 84, chapter: 22, type: `mc`, trap: true,
+        stem: `승규는 랍스터와 닭고기만을 구입한다. 랍스터는 정상재인 반면에 닭고기는 열등재이다. 랍스터의 가격이 상승할 경우 승규의 소비 변화로 가장 정확한 것은?`,
+        options: [
+          `두 재화를 모두 더 적게 구입한다.`,
+          `랍스터를 더 많이, 닭고기를 더 적게 구입한다.`,
+          `랍스터를 더 적게, 닭고기를 더 많이 구입한다.`,
+          `랍스터를 더 적게 구입하지만 닭고기에 미치는 영향은 모호하다.`
+        ],
+        answer: 2,
+        explain: `랍스터 가격 상승 시, ① 대체효과: 상대적으로 비싸진 랍스터↓, 싸진 닭고기↑. ② 소득효과(실질소득 감소): 정상재인 랍스터↓, 열등재인 닭고기↑! 두 효과가 모두 '랍스터 감소, 닭고기 증가'로 일치해 모호하지 않고 확정적이에요.`,
+        trapNote: `보통 4번 '모호하다'를 매력적 오답으로 많이 골라요. 실질소득이 '감소'할 때 열등재 소비는 '증가'한다는 점을 꼭 체크하세요!`
+      },
+      {
+        id: 85, chapter: 22, type: `mc`, trap: true,
+        stem: `소득이 증가할 때 두 재화 중 피자는 정상재이고 펩시는 열등재라면, 예산제약선과 새로운 최적 소비점은 어떻게 변하는가?`,
+        options: [
+          `예산제약선이 바깥쪽으로 평행 이동하고, 피자와 펩시 소비량이 모두 증가한다.`,
+          `예산제약선이 바깥쪽으로 평행 이동하고, 피자 소비량은 증가하며 펩시 소비량은 감소한다.`,
+          `예산제약선의 기울기가 가팔라지며, 피자 소비량은 감소하고 펩시 소비량은 증가한다.`,
+          `예산제약선이 안쪽으로 이동하고, 펩시 소비량이 증가한다.`
+        ],
+        answer: 1,
+        explain: `소득 증가는 예산제약선을 바깥쪽으로 평행 이동시켜요. 이때 정상재인 피자는 수요가 늘고, 열등재인 펩시는 소득 증가로 수요가 줄어드는 새 접점이 형성돼요.`
+      },
+      {
+        id: 86, chapter: 22, type: `mc`, trap: true,
+        stem: `펩시 가격이 하락할 때 발생하는 '대체효과'와 '소득효과'의 구분에 대한 설명으로 가장 옳은 것은?`,
+        options: [
+          `대체효과는 더 높은 무차별곡선으로 이동해 발생하는 소비 변화이고, 소득효과는 같은 무차별곡선상의 이동이다.`,
+          `대체효과는 동일한 무차별곡선(I₁)을 따라 새로운 한계대체율을 갖는 점(A→B)으로 이동하는 것이고, 소득효과는 더 높은 무차별곡선(I₂)의 점(B→C)으로 이동하는 것이다.`,
+          `대체효과는 후생과 한계대체율이 모두 변하며, 소득효과는 둘 다 변하지 않는다.`,
+          `소득효과가 발생하는 C점의 한계대체율은 B점의 한계대체율과 전혀 다르다.`
+        ],
+        answer: 1,
+        explain: `가격 하락 시 ① 대체효과(A→B)는 후생(같은 무차별곡선 I₁)은 그대로 둔 채 바뀐 상대가격에 맞춰 한계대체율만 변하는 이동이고, ② 소득효과(B→C)는 같은 상대가격(기울기 동일) 하에서 높아진 구매력으로 상위 무차별곡선 I₂로 이동해 후생이 커지는 변화예요.`
+      },
+      {
+        id: 87, chapter: 22, type: `mc`, trap: false,
+        stem: `소비자의 최적 선택점(내부해)에서 반드시 성립하는 조건은?`,
+        options: [
+          `예산제약선의 기울기가 무차별곡선의 기울기보다 크다.`,
+          `두 재화의 상대가격(Px/Py)과 한계대체율(MRSxy)이 일치한다.`,
+          `가장 높은 무차별곡선과 예산제약선이 두 점에서 교차한다.`,
+          `두 재화의 소비량이 항상 같아진다.`
+        ],
+        answer: 1,
+        explain: `소비자는 예산제약 범위 내에서 도달 가능한 가장 높은 무차별곡선과 예산제약선이 '접하는' 점을 선택해요. 접점에서는 예산제약선의 기울기(상대가격 Px/Py)와 무차별곡선의 기울기(한계대체율 MRS)가 일치해요.`
+      },
+      {
+        id: 88, chapter: 22, type: `mc`, trap: true,
+        stem: `완전대체재(예: 1,000원짜리 지폐 X와 500원짜리 동전 2개 묶음 Y, 혹은 무차별곡선이 직선 U = 2X + Y)에서 두 재화의 가격이 Px = 3, Py = 1이라면, 예산 M = 30을 가진 소비자의 코너해(모서리해) 최적 선택은?`,
+        options: [
+          `X = 10, Y = 0`,
+          `X = 0, Y = 30`,
+          `X = 5, Y = 15`,
+          `X = 6, Y = 12`
+        ],
+        answer: 1,
+        explain: `효용함수 U = 2X + Y에서 한계대체율 MRSxy = MUx/MUy = 2/1 = 2예요. 반면 상대가격은 Px/Py = 3/1 = 3이에요. 1원당 한계효용을 비교하면 MUx/Px = 2/3 < MUy/Py = 1/1이므로 Y를 사는 것이 무조건 유리해요! 따라서 예산 전액을 Y에 쓰는 코너해 (X=0, Y=30)가 최적이에요.`
+      },
+      {
+        id: 89, chapter: 22, type: `mc`, trap: true,
+        stem: `일반적인 볼록한 무차별곡선 대신 '코너해(모서리해)'가 발생하는 조건으로 가장 적절한 설명은?`,
+        options: [
+          `예산선상의 모든 점에서 한계대체율(MRS)이 상대가격(Px/Py)과 항상 같을 때 발생한다.`,
+          `가능한 모든 소비 구간에서 한 재화의 상대적 주관적 가치(MRS)가 시장 상대가격(Px/Py)보다 항상 크거나 항상 작을 때 한 재화만 소비하는 모서리에서 최적이 형성된다.`,
+          `두 재화가 완전보완재일 때 항상 한 재화만 소비하는 코너해가 발생한다.`,
+          `소득이 0보다 클 때는 코너해가 절대로 발생할 수 없다.`
+        ],
+        answer: 1,
+        explain: `완전대체재처럼 직선형 무차별곡선을 갖거나 경계에서도 MRS ≠ Px/Py인 경우, 접점이 예산선 내부에 생기지 않고 한쪽 축의 끝점(한 재화만 소비)에서 가장 높은 무차별곡선에 도달하는 코너해가 발생해요.`
+      },
+      {
+        id: 90, chapter: 22, type: `mc`, trap: false,
+        stem: `완전보완재(예: 왼쪽 신발 X와 오른쪽 신발 Y, 효용함수 U = min(X, Y))를 소비하는 소비자의 소득이 M = 100이고 가격이 Px = 2, Py = 3일 때 최적 소비묶음은?`,
+        options: [
+          `X = 50, Y = 0`,
+          `X = 0, Y = 33.3`,
+          `X = 20, Y = 20`,
+          `X = 25, Y = 16.7`
+        ],
+        answer: 2,
+        explain: `완전보완재는 1:1 비율(X = Y)로 소비할 때 효용이 낭비 없이 극대화돼요. 예산제약식 2X + 3Y = 100에 X = Y를 대입하면 5X = 100 → X = 20, Y = 20이 최적이에요.`
+      },
+      {
+        id: 91, chapter: 22, type: `mc`, trap: true,
+        stem: `수요곡선이 도출되는 원리에 대한 설명으로 가장 옳은 것은?`,
+        options: [
+          `기업의 생산함수와 총비용곡선으로부터 도출된다.`,
+          `한 재화의 가격이 변할 때 대체효과와 소득효과를 통해 형성되는 소비자의 최적 소비량 변화를 가격과 연결해 도출한다.`,
+          `무차별곡선 하나만을 따라가며 가격과 수량의 관계를 연결한 것이다.`,
+          `소득이 변할 때 두 재화의 소비량 변화를 연결하면 우하향하는 수요곡선이 된다.`
+        ],
+        answer: 1,
+        explain: `수요곡선은 본질적으로 소비자의 예산 제약과 선호(무차별곡선)로부터 도출된 최적 결정의 요약이에요. 예를 들어 펩시 가격이 2달러에서 1달러로 내릴 때 최적 소비량이 250리터에서 750리터로 늘어난 점들을 연결하면 수요곡선이 그려져요.`
+      },
+      {
+        id: 92, chapter: 22, type: `mc`, trap: false,
+        stem: `한계대체율(MRS)의 의미로 가장 정확한 것은?`,
+        options: [
+          `두 재화의 시장 가격 비율을 말한다.`,
+          `소비자가 동일한 만족 수준을 유지하면서 어떤 재화를 다른 재화와 교환하려는 주관적 비율(무차별곡선의 기울기)이다.`,
+          `소득이 1원 늘 때 소비가 늘어나는 비율이다.`,
+          `생산요소 1단위를 추가로 투입할 때 늘어나는 산출량이다.`
+        ],
+        answer: 1,
+        explain: `한계대체율(MRS)은 무차별곡선의 기울기(절댓값)로, 소비자가 동일한 효용을 유지하기 위해 피자 1판과 기꺼이 교환하려는 펩시의 수량을 뜻해요.`
+      },
+      {
+        id: 93, chapter: 22, type: `tf`, trap: true,
+        stem: `진위형(O/X): 정상재인 소고기의 가격이 하락하면, 대체효과는 소고기 소비를 늘리고 소득효과는 소고기 소비를 줄인다.`,
+        answer: false,
+        explain: `X예요. 소고기 가격 하락으로 실질소득이 늘어나면 정상재인 소고기의 소비도 늘어나요! 따라서 대체효과와 소득효과가 모두 소고기 소비를 '늘리는' 방향으로 작용해요.`
+      },
+      {
+        id: 94, chapter: 22, type: `tf`, trap: true,
+        stem: `진위형(O/X): 어떤 재화의 가격이 하락할 때, 그 재화가 정상재든 열등재든 상관없이 대체효과는 항상 그 재화의 소비량을 늘리는 방향으로 작용한다.`,
+        answer: true,
+        explain: `O예요. 대체효과는 순수하게 상대가격 변화에 따른 반응이므로, 가격이 내린 재화는 언제나 상대적으로 싸져 소비량이 증가(+)하는 방향으로 작용해요.`
+      },
+      {
+        id: 95, chapter: 22, type: `tf`, trap: false,
+        stem: `진위형(O/X): 무차별곡선은 서로 교차할 수 없으며, 원점에서 멀리 떨어진 무차별곡선일수록 더 높은 만족 수준을 나타낸다.`,
+        answer: true,
+        explain: `O예요. 무차별곡선이 교차하면 '더 많은 소비를 선호한다'는 가정과 이행성에 모순이 생겨요.`
+      },
+      {
+        id: 96, chapter: 22, type: `tf`, trap: true,
+        stem: `진위형(O/X): 소득이 증가하면 예산제약선이 바깥쪽으로 이동하면서 두 재화의 상대가격 비율도 반드시 변한다.`,
+        answer: false,
+        explain: `X예요. 소득만 변하고 두 재화의 가격은 변하지 않으면 예산제약선의 기울기(상대가격 Px/Py)는 그대로 유지된 채 바깥쪽으로 평행 이동해요.`
+      },
+      {
+        id: 97, chapter: 22, type: `tf`, trap: false,
+        stem: `진위형(O/X): 소비자 최적점에서는 예산제약선의 기울기와 무차별곡선의 기울기가 일치하며, 이는 두 재화의 상대가격과 한계대체율이 같음을 의미한다.`,
+        answer: true,
+        explain: `O예요. 내부해 최적점에서는 Px/Py = MRSxy가 성립해요.`
+      },
+      {
+        id: 98, chapter: 22, type: `tf`, trap: true,
+        stem: `진위형(O/X): 열등재의 가격이 하락하면 소득효과는 그 재화의 소비량을 증가시킨다.`,
+        answer: false,
+        explain: `X예요. 가격이 하락하면 소비자의 실질소득(구매력)이 증가하므로, 열등재의 소득효과는 오히려 그 재화의 소비량을 '감소'시키는 방향으로 작용해요.`
+      },
+      {
+        id: 99, chapter: 22, type: `essay`, trap: false,
+        stem: `[서술형] 무차별곡선이 서로 교차할 수 없는 이유와, 원점에 대해 안쪽으로 구부러진(볼록한) 모양을 띠는 경제학적 이유를 설명하시오. (계산 없음)`,
+        modelAnswer: `첫째, 두 무차별곡선이 교차하면 같은 만족을 주는 점과 더 많은 재화를 포함한 점의 선호 순서가 꼬여 합리적 소비자의 선호체계(이행성 및 다다익선 가정)에 모순이 발생하므로 교차할 수 없습니다. 둘째, 무차별곡선이 안쪽으로 구부러진 이유는 소비자가 이미 풍부하게 보유한 재화는 다른 희소한 재화와 기꺼이 많이 교환하려 하지만, 적게 보유한 재화는 덜 내어주려 하는 한계대체율(MRS) 체감의 법칙 때문입니다.`,
+        keywords: [`교차 시 다다익선·이행성 가정과 모순`, `안쪽으로 구부러진(볼록한) 형태`, `풍부한 재화와 희소한 재화의 교환 의지 차이(한계대체율 체감)`]
+      },
+      {
+        id: 100, chapter: 22, type: `essay`, trap: false,
+        stem: `[서술형] 어떤 정상재(예: 펩시)의 가격이 하락했을 때 총소비량 변화를 '대체효과'와 '소득효과'의 2단계로 나누어 무차별곡선 그래프상의 이동으로 설명하시오. (계산 없음)`,
+        modelAnswer: `가격 하락에 따른 최적점 이동(A→C)은 두 단계로 분해할 수 있습니다. 1단계 '대체효과(A→B)'는 기존 무차별곡선(후생 고정)을 따라 상대적으로 싸진 재화의 소비를 늘리고 비싸진 재화를 줄여 새로운 상대가격에 접하는 점으로 이동해 한계대체율만 변하는 과정입니다. 2단계 '소득효과(B→C)'는 가격 하락으로 높아진 실질 구매력 덕분에 동일한 새로운 상대가격 기울기 아래 더 높은 무차별곡선으로 이동해 후생이 증가하고 정상재 소비를 추가로 늘리는 과정입니다.`,
+        keywords: [`1단계 대체효과(A→B): 동일 무차별곡선상 이동, 후생 불변 · MRS 변화`, `2단계 소득효과(B→C): 실질구매력 증가로 상위 무차별곡선 이동, 후생 증가 · MRS 유지`, `정상재는 두 효과 모두 소비량 증가 방향`]
+      }
+    ];
+
+    // =========================================================================
+    // 2. CONCEPT CARDS DATA
+    // =========================================================================
+    const CONCEPT_SUMMARIES = [
+      {
+        chapter: `14장. 생산비용`,
+        bullets: [
+          `<strong>경제학적 이윤</strong> = 총수입 − (명시적 비용 + 암묵적 비용) / <strong>회계학적 이윤</strong> = 총수입 − 명시적 비용`,
+          `<strong>한계생산물 체감</strong> → 투입이 늘수록 생산함수 기울기 완만, 산출이 늘수록 총비용곡선 기울기(MC) 가팔라짐`,
+          `<strong>MC와 ATC의 관계</strong>: MC < ATC면 ATC 하락, MC > ATC면 ATC 상승 → MC는 <strong>ATC 최저점(효율 규모)</strong> 통과`,
+          `<strong>단기 vs 장기</strong>: 장기에는 고정비용이 없어(가변비용화) 장기 ATC가 단기 ATC보다 더 완만한 U자형`
+        ]
+      },
+      {
+        chapter: `15~16장. 경쟁시장 vs 독점`,
+        bullets: [
+          `<strong>완전경쟁</strong>: 가격 추종자(수평 수요곡선) → <strong>P = AR = MR = MC</strong>, 장기 이윤 0, 효율 규모 생산`,
+          `<strong>독점의 수입</strong>: 우하향 수요곡선 때문에 1단위 더 팔려면 가격 인하 필요 → <strong>MR < P</strong>`,
+          `<strong>총수입 미분 공식</strong>: P = a - bQ 이면 TR = aQ - bQ² 이므로 <strong>MR = dTR/dQ = a - 2bQ</strong>`,
+          `<strong>독점의 비효율</strong>: MR = MC에서 과소생산(Qm < Qc), P > MC 책정 → <strong>사장된 손실(DWL)</strong> 발생, 공급곡선 없음`
+        ]
+      },
+      {
+        chapter: `17장. 독점적 경쟁`,
+        bullets: [
+          `<strong>특징</strong>: 많은 수의 매도인 + 제품 차별화(우하향 수요) + 자유로운 진입·퇴출`,
+          `<strong>장기균형 조정</strong>: 단기 이윤(P > ATC) → 진입 → 수요·MR 좌측 이동 → <strong>P = ATC(이윤 0)</strong>`,
+          `<strong>완전경쟁과의 차이</strong>: ① 효율 규모보다 적게 생산(<strong>과잉시설</strong>), ② <strong>P > MC</strong> (마크업 존재)`
+        ]
+      },
+      {
+        chapter: `18장. 과점과 게임이론`,
+        bullets: [
+          `<strong>용의자의 딜레마</strong>: 담합(협조)이 공동 이익을 극대화하지만, 각자의 이기적 배신(증산)이 <strong>우월전략</strong>이 됨`,
+          `<strong>균형 비교</strong>: 생산량은 독점 < 과점 < 완전경쟁, 가격은 경쟁가격(MC) < 과점가격 < 독점가격`,
+          `<strong>기업 수 증가 효과</strong>: 과점 내 매도인이 늘수록 가격 → MC, 생산량 → 사회적 효율 수준으로 접근`
+        ]
+      },
+      {
+        chapter: `22장. 소비자 선택 이론`,
+        bullets: [
+          `<strong>예산제약</strong>: 소득 변화 → 평행 이동(상대가격 불변) / 가격 변화 → 축 절편 회전 이동`,
+          `<strong>최적 선택</strong>: 내부해에서는 <strong>MRSxy = Px / Py</strong>, 직선형(완전대체재)에서는 <strong>코너해</strong> 가능`,
+          `<strong>가격 하락 분해</strong>: 대체효과(같은 I₁, A→B)는 항상 소비 증가(+), 소득효과(상위 I₂, B→C)는 정상재(+), 열등재(-)`
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 3. APPLICATION STATE & PERSISTENCE
+    // =========================================================================
+    let appState = {
+      mode: 'practice',
+      practiceAnswers: {},   // { qId: { selected: any, checked: bool, isCorrect: bool, text: '' } }
+      bookmarks: [],         // [qId]
+      wrongIds: [],          // [qId]
+      practiceOrder: QUESTION_BANK.map(q => q.id),
+      practiceIdx: 0,
+      filters: { chapter: 'all', type: 'all', status: 'all' },
+      exam: null,            // { ids: [...], answers: {}, submitted: false, rubric: {}, elapsedSec: 0 }
+      lastExamScore: null
+    };
+
+    let examTimerInterval = null;
+
+    function saveState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        window.notebookAppApi.setAppState(appState).catch(() => {});
+      }
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = Object.assign({}, appState, saved);
+            if (!Array.isArray(appState.practiceOrder) || appState.practiceOrder.length !== QUESTION_BANK.length) {
+              appState.practiceOrder = QUESTION_BANK.map(q => q.id);
+            }
+          }
+        }
+      } catch (e) {
+        // Fallback cleanly to default state
+      }
+
+      // Restore filter dropdowns
+      const fChap = document.getElementById('filter-chapter');
+      const fType = document.getElementById('filter-type');
+      const fStat = document.getElementById('filter-status');
+      if (fChap) fChap.value = appState.filters.chapter || 'all';
+      if (fType) fType.value = appState.filters.type || 'all';
+      if (fStat) fStat.value = appState.filters.status || 'all';
+
+      if (!appState.exam) {
+        buildExamSet(false);
+      }
+
+      renderConceptCards();
+      updateMonopolySim();
+      updateKpis();
+      switchMode(appState.mode || 'practice', false);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    // =========================================================================
+    // 4. HEADER KPI & MODE SWITCHING
+    // =========================================================================
+    function switchMode(mode, persist = true) {
+      appState.mode = mode;
+      const views = ['practice', 'exam', 'concepts'];
+      views.forEach(v => {
+        const viewEl = document.getElementById('view-' + v);
+        const tabEl = document.getElementById('tab-' + v);
+        if (viewEl) viewEl.classList.toggle('hidden', v !== mode);
+        if (tabEl) tabEl.classList.toggle('active', v === mode);
+      });
+
+      if (mode === 'practice') {
+        renderPracticeView();
+        stopExamTimer();
+      } else if (mode === 'exam') {
+        renderExamView();
+        if (appState.exam && !appState.exam.submitted) startExamTimer();
+      } else {
+        stopExamTimer();
+      }
+
+      if (persist) saveState();
+    }
+
+    function updateKpis() {
+      const checkedEntries = Object.values(appState.practiceAnswers).filter(a => a && a.checked);
+      const solvedCount = checkedEntries.length;
+      const scorable = checkedEntries.filter(a => typeof a.isCorrect === 'boolean');
+      const correctCount = scorable.filter(a => a.isCorrect).length;
+      const acc = scorable.length > 0 ? Math.round((correctCount / scorable.length) * 100) : 0;
+
+      const elProg = document.getElementById('kpi-progress');
+      const elAcc = document.getElementById('kpi-accuracy');
+      const elWrong = document.getElementById('kpi-wrong');
+      const elExam = document.getElementById('kpi-last-exam');
+
+      if (elProg) elProg.textContent = `${solvedCount} / ${QUESTION_BANK.length}`;
+      if (elAcc) elAcc.textContent = `${acc}%`;
+      if (elWrong) elWrong.textContent = `${appState.wrongIds.length}문항`;
+      if (elExam) elExam.textContent = appState.lastExamScore !== null ? `${appState.lastExamScore}점` : `미응시`;
+    }
+
+    function handleResetAll(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = '한 번 더 누르면 초기화해요';
+        setTimeout(() => {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = '학습 기록 초기화';
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = '학습 기록 초기화';
+      appState.practiceAnswers = {};
+      appState.bookmarks = [];
+      appState.wrongIds = [];
+      appState.practiceIdx = 0;
+      appState.lastExamScore = null;
+      buildExamSet(false);
+      updateKpis();
+      renderPracticeView();
+      if (appState.mode === 'exam') renderExamView();
+      saveState();
+    }
+
+    function exportWrongNotes() {
+      const wrongQuestions = QUESTION_BANK.filter(q => appState.wrongIds.includes(q.id));
+      let content = `=== 경제학원론 기말 문제은행 오답 노트 ===\n\n`;
+      if (wrongQuestions.length === 0) {
+        content += `현재 저장된 오답이 없어요! 학습 모드나 모의고사에서 틀린 문제가 생기면 자동으로 여기에 모여요.\n`;
+      } else {
+        wrongQuestions.forEach((q, idx) => {
+          content += `[${idx + 1}] (${CHAPTER_NAMES[q.chapter]}) ${q.stem}\n`;
+          if (q.type === 'mc') {
+            content += `정답: ${q.answer + 1}번 (${q.options[q.answer]})\n`;
+          } else if (q.type === 'tf') {
+            content += `정답: ${q.answer ? 'O (참)' : 'X (거짓)'}\n`;
+          }
+          content += `해설: ${q.explain || q.modelAnswer}\n\n`;
+        });
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'economics_wrong_notes.txt'
+        });
+      }
+    }
+
+    // =========================================================================
+    // 5. PRACTICE MODE LOGIC
+    // =========================================================================
+    function getFilteredQuestions() {
+      const f = appState.filters;
+      const byId = new Map(QUESTION_BANK.map(q => [q.id, q]));
+      return appState.practiceOrder
+        .map(id => byId.get(id))
+        .filter(q => {
+          if (!q) return false;
+          if (f.chapter !== 'all' && String(q.chapter) !== String(f.chapter)) return false;
+          if (f.type !== 'all' && q.type !== f.type) return false;
+          if (f.status === 'unsolved') {
+            const ans = appState.practiceAnswers[q.id];
+            if (ans && ans.checked) return false;
+          } else if (f.status === 'wrong') {
+            if (!appState.wrongIds.includes(q.id)) return false;
+          } else if (f.status === 'bookmarked') {
+            if (!appState.bookmarks.includes(q.id)) return false;
+          }
+          return true;
+        });
+    }
+
+    function applyPracticeFilters() {
+      const fChap = document.getElementById('filter-chapter');
+      const fType = document.getElementById('filter-type');
+      const fStat = document.getElementById('filter-status');
+      appState.filters = {
+        chapter: fChap ? fChap.value : 'all',
+        type: fType ? fType.value : 'all',
+        status: fStat ? fStat.value : 'all'
+      };
+      appState.practiceIdx = 0;
+      renderPracticeView();
+      saveState();
+    }
+
+    function resetPracticeFilters() {
+      appState.filters = { chapter: 'all', type: 'all', status: 'all' };
+      const fChap = document.getElementById('filter-chapter');
+      const fType = document.getElementById('filter-type');
+      const fStat = document.getElementById('filter-status');
+      if (fChap) fChap.value = 'all';
+      if (fType) fType.value = 'all';
+      if (fStat) fStat.value = 'all';
+      appState.practiceIdx = 0;
+      renderPracticeView();
+      saveState();
+    }
+
+    function shufflePracticeOrder() {
+      const arr = [...appState.practiceOrder];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      appState.practiceOrder = arr;
+      appState.practiceIdx = 0;
+      renderPracticeView();
+      saveState();
+    }
+
+    function renderPracticeView() {
+      const list = getFilteredQuestions();
+      const emptyEl = document.getElementById('practice-empty');
+      const cardEl = document.getElementById('practice-card');
+      const navGrid = document.getElementById('p-nav-grid');
+      const countEl = document.getElementById('p-filtered-count');
+
+      if (countEl) countEl.textContent = `${list.length}문항`;
+
+      if (list.length === 0) {
+        if (emptyEl) emptyEl.classList.remove('hidden');
+        if (cardEl) cardEl.classList.add('hidden');
+        if (navGrid) navGrid.innerHTML = '';
+        return;
+      }
+
+      if (emptyEl) emptyEl.classList.add('hidden');
+      if (cardEl) cardEl.classList.remove('hidden');
+
+      if (appState.practiceIdx >= list.length) appState.practiceIdx = 0;
+      if (appState.practiceIdx < 0) appState.practiceIdx = 0;
+
+      const q = list[appState.practiceIdx];
+      const rec = appState.practiceAnswers[q.id] || {};
+
+      // Render nav grid
+      if (navGrid) {
+        navGrid.innerHTML = list.map((item, i) => {
+          const r = appState.practiceAnswers[item.id];
+          let cls = 'nav-dot';
+          if (i === appState.practiceIdx) cls += ' current';
+          else if (r && r.checked) {
+            if (r.isCorrect === true) cls += ' correct';
+            else if (r.isCorrect === false) cls += ' wrong';
+            else cls += ' answered';
+          }
+          return `<button type="button" class="${cls}" onclick="jumpPractice(${i})" aria-label="${i + 1}번 문제로 이동">${i + 1}</button>`;
+        }).join('');
+      }
+
+      // Render question metadata
+      const qNumEl = document.getElementById('p-qnum');
+      const chapEl = document.getElementById('p-chapter-badge');
+      const typeEl = document.getElementById('p-type-badge');
+      const trapEl = document.getElementById('p-trap-badge');
+      const bmBtn = document.getElementById('p-bookmark-btn');
+      const stemEl = document.getElementById('p-stem');
+      const ctxEl = document.getElementById('p-context');
+      const inputArea = document.getElementById('p-input-area');
+      const fbEl = document.getElementById('p-feedback');
+      const checkBtn = document.getElementById('p-check-btn');
+      const prevBtn = document.getElementById('p-prev-btn');
+      const nextBtn = document.getElementById('p-next-btn');
+
+      if (qNumEl) qNumEl.textContent = `#${appState.practiceIdx + 1} / ${list.length} (전체 #${q.id})`;
+      if (chapEl) chapEl.textContent = CHAPTER_NAMES[q.chapter];
+      if (typeEl) {
+        typeEl.textContent = q.type === 'mc' ? '객관식' : (q.type === 'tf' ? '진위형 O/X' : '서술형(비계산)');
+      }
+      if (trapEl) trapEl.classList.toggle('hidden', !q.trap);
+      if (bmBtn) {
+        const isBm = appState.bookmarks.includes(q.id);
+        bmBtn.textContent = isBm ? '★ 중요 표시됨' : '☆ 중요 표시';
+        bmBtn.classList.toggle('btn-weak', isBm);
+        bmBtn.classList.toggle('btn-secondary', !isBm);
+      }
+      if (stemEl) stemEl.textContent = q.stem;
+
+      if (ctxEl) {
+        if (q.contextHtml) {
+          ctxEl.innerHTML = q.contextHtml;
+          ctxEl.classList.remove('hidden');
+        } else {
+          ctxEl.innerHTML = '';
+          ctxEl.classList.add('hidden');
+        }
+      }
+
+      // Render options / inputs
+      if (inputArea) {
+        if (q.type === 'mc') {
+          inputArea.innerHTML = `<div class="options-list">${q.options.map((opt, idx) => {
+            let cls = 'option-btn';
+            if (rec.checked) {
+              if (idx === q.answer) cls += ' correct';
+              else if (rec.selected === idx) cls += ' wrong';
+            } else if (rec.selected === idx) {
+              cls += ' selected';
+            }
+            return `<button type="button" class="${cls}" ${rec.checked ? 'disabled' : ''} onclick="selectPracticeOption(${q.id}, ${idx})">
+              <span class="option-index">${idx + 1}</span>
+              <span>${opt}</span>
+            </button>`;
+          }).join('')}</div>`;
+        } else if (q.type === 'tf') {
+          const choices = [
+            { val: true, label: 'O (그렇다 / 참)' },
+            { val: false, label: 'X (아니다 / 거짓)' }
+          ];
+          inputArea.innerHTML = `<div class="tf-grid">${choices.map(c => {
+            let cls = 'option-btn tf-btn';
+            if (rec.checked) {
+              if (c.val === q.answer) cls += ' correct';
+              else if (rec.selected === c.val) cls += ' wrong';
+            } else if (rec.selected === c.val) {
+              cls += ' selected';
+            }
+            return `<button type="button" class="${cls}" ${rec.checked ? 'disabled' : ''} onclick="selectPracticeOption(${q.id}, ${c.val})">${c.label}</button>`;
+          }).join('')}</div>`;
+        } else {
+          inputArea.innerHTML = `<div class="essay-box">
+            <label class="field-label" for="p-essay-input">직접 핵심 논리를 작성해 본 뒤 정답을 확인해 보세요</label>
+            <textarea class="essay-textarea" id="p-essay-input" placeholder="핵심 개념과 인과관계를 자유롭게 적어보세요…" oninput="savePracticeEssay(${q.id}, this.value)">${rec.text || ''}</textarea>
+          </div>`;
+        }
+      }
+
+      // Render immediate feedback if checked
+      if (fbEl) {
+        if (rec.checked) {
+          fbEl.classList.remove('hidden', 'is-correct', 'is-wrong', 'is-info');
+          if (q.type === 'essay') {
+            fbEl.classList.add('is-info');
+            fbEl.innerHTML = `
+              <div class="feedback-title">모범 답안과 채점 키워드를 확인해 보세요</div>
+              <div class="feedback-body">${q.modelAnswer}</div>
+              <div style="margin-top: 6px;">
+                <strong style="font-size: 0.875rem;">필수 포함 키워드:</strong>
+                <div class="chip-row" style="margin-top: 4px;">
+                  ${q.keywords.map(k => `<span class="badge badge-blue">✓ ${k}</span>`).join('')}
+                </div>
+              </div>`;
+          } else {
+            const ok = rec.isCorrect;
+            fbEl.classList.add(ok ? 'is-correct' : 'is-wrong');
+            const ansText = q.type === 'mc' ? `${q.answer + 1}번` : (q.answer ? 'O (참)' : 'X (거짓)');
+            fbEl.innerHTML = `
+              <div class="feedback-title">${ok ? '정답이에요! 정확하게 이해하고 계시네요.' : `아쉬워요, 정답은 ${ansText}이에요.`}</div>
+              <div class="feedback-body">${q.explain}</div>
+              ${q.trapNote ? `<div class="trap-note"><strong>말장난·함정 포인트:</strong> ${q.trapNote}</div>` : ''}`;
+          }
+        } else {
+          fbEl.classList.add('hidden');
+          fbEl.innerHTML = '';
+        }
+      }
+
+      if (checkBtn) {
+        if (rec.checked) {
+          checkBtn.textContent = '다시 풀어보기';
+          checkBtn.className = 'btn btn-secondary';
+        } else {
+          checkBtn.textContent = '정답 확인하기';
+          checkBtn.className = 'btn btn-primary';
+        }
+      }
+
+      if (prevBtn) prevBtn.disabled = appState.practiceIdx <= 0;
+      if (nextBtn) nextBtn.disabled = appState.practiceIdx >= list.length - 1;
+    }
+
+    function selectPracticeOption(qId, val) {
+      const prev = appState.practiceAnswers[qId] || {};
+      if (prev.checked) return;
+      appState.practiceAnswers[qId] = Object.assign({}, prev, { selected: val });
+      renderPracticeView();
+      saveState();
+    }
+
+    function savePracticeEssay(qId, text) {
+      const prev = appState.practiceAnswers[qId] || {};
+      appState.practiceAnswers[qId] = Object.assign({}, prev, { text });
+      saveState();
+    }
+
+    function checkPracticeAnswer() {
+      const list = getFilteredQuestions();
+      const q = list[appState.practiceIdx];
+      if (!q) return;
+
+      const prev = appState.practiceAnswers[q.id] || {};
+      if (prev.checked) {
+        // Reset this single question to retry
+        delete appState.practiceAnswers[q.id];
+        renderPracticeView();
+        updateKpis();
+        saveState();
+        return;
+      }
+
+      if (q.type !== 'essay' && prev.selected === undefined) {
+        const fbEl = document.getElementById('p-feedback');
+        if (fbEl) {
+          fbEl.className = 'feedback-box is-info';
+          fbEl.innerHTML = `<div class="feedback-title">먼저 보기를 하나 선택해 주세요</div><div class="feedback-body">선택지를 고른 뒤 '정답 확인하기' 버튼을 누르면 바로 해설을 보여드릴게요.</div>`;
+        }
+        return;
+      }
+
+      let isCorrect = null;
+      if (q.type !== 'essay') {
+        isCorrect = (prev.selected === q.answer);
+        if (!isCorrect && !appState.wrongIds.includes(q.id)) {
+          appState.wrongIds.push(q.id);
+        } else if (isCorrect) {
+          appState.wrongIds = appState.wrongIds.filter(id => id !== q.id);
+        }
+      }
+
+      appState.practiceAnswers[q.id] = Object.assign({}, prev, {
+        checked: true,
+        isCorrect
+      });
+
+      updateKpis();
+      renderPracticeView();
+      saveState();
+    }
+
+    function jumpPractice(idx) {
+      appState.practiceIdx = idx;
+      renderPracticeView();
+      saveState();
+    }
+
+    function prevPracticeQuestion() {
+      if (appState.practiceIdx > 0) {
+        appState.practiceIdx--;
+        renderPracticeView();
+        saveState();
+      }
+    }
+
+    function nextPracticeQuestion() {
+      const list = getFilteredQuestions();
+      if (appState.practiceIdx < list.length - 1) {
+        appState.practiceIdx++;
+        renderPracticeView();
+        saveState();
+      }
+    }
+
+    function toggleBookmarkCurrent() {
+      const list = getFilteredQuestions();
+      const q = list[appState.practiceIdx];
+      if (!q) return;
+      if (appState.bookmarks.includes(q.id)) {
+        appState.bookmarks = appState.bookmarks.filter(id => id !== q.id);
+      } else {
+        appState.bookmarks.push(q.id);
+      }
+      renderPracticeView();
+      saveState();
+    }
+
+    // =========================================================================
+    // 6. EXAM MODE LOGIC (10 MC * 5pt + 10 TF * 3pt + 2 Essay * 10pt = 100pt)
+    // =========================================================================
+    function pickRandom(arr, count) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy.slice(0, count);
+    }
+
+    function buildExamSet(render = true) {
+      const mcPool = QUESTION_BANK.filter(q => q.type === 'mc');
+      const tfPool = QUESTION_BANK.filter(q => q.type === 'tf');
+      const essayPool = QUESTION_BANK.filter(q => q.type === 'essay');
+
+      const pickedMc = pickRandom(mcPool, 10).map(q => q.id);
+      const pickedTf = pickRandom(tfPool, 10).map(q => q.id);
+      const pickedEssay = pickRandom(essayPool, 2).map(q => q.id);
+
+      appState.exam = {
+        ids: [...pickedMc, ...pickedTf, ...pickedEssay],
+        answers: {},
+        rubric: {},
+        submitted: false,
+        elapsedSec: 0
+      };
+
+      if (render) {
+        renderExamView();
+        startExamTimer();
+        saveState();
+      }
+    }
+
+    function generateNewExam() {
+      buildExamSet(true);
+    }
+
+    function startExamTimer() {
+      stopExamTimer();
+      examTimerInterval = setInterval(() => {
+        if (!appState.exam || appState.exam.submitted) return;
+        appState.exam.elapsedSec = (appState.exam.elapsedSec || 0) + 1;
+        updateExamTimerDisplay();
+      }, 1000);
+      updateExamTimerDisplay();
+    }
+
+    function stopExamTimer() {
+      if (examTimerInterval) {
+        clearInterval(examTimerInterval);
+        examTimerInterval = null;
+      }
+    }
+
+    function updateExamTimerDisplay() {
+      const el = document.getElementById('exam-timer');
+      if (!el || !appState.exam) return;
+      const sec = appState.exam.elapsedSec || 0;
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      el.textContent = `${m}:${s}`;
+    }
+
+    function renderExamView() {
+      if (!appState.exam) buildExamSet(false);
+      const ex = appState.exam;
+      const byId = new Map(QUESTION_BANK.map(q => [q.id, q]));
+      const questions = ex.ids.map(id => byId.get(id)).filter(Boolean);
+
+      const container = document.getElementById('exam-questions-container');
+      const navGrid = document.getElementById('exam-nav-grid');
+      const progText = document.getElementById('exam-progress-text');
+      const submitBtn = document.getElementById('btn-submit-exam');
+      const resultPanel = document.getElementById('exam-result-panel');
+
+      if (!container) return;
+
+      // Count answered
+      let answeredCount = 0;
+      questions.forEach(q => {
+        const a = ex.answers[q.id];
+        if (q.type === 'essay') {
+          if (typeof a === 'string' && a.trim().length > 0) answeredCount++;
+        } else if (a !== undefined) {
+          answeredCount++;
+        }
+      });
+
+      if (progText) progText.textContent = `응답 완료: ${answeredCount} / ${questions.length}문항`;
+      if (submitBtn) {
+        submitBtn.classList.toggle('hidden', ex.submitted);
+      }
+
+      // Render OMR Nav Grid
+      if (navGrid) {
+        navGrid.innerHTML = questions.map((q, idx) => {
+          const a = ex.answers[q.id];
+          let cls = 'nav-dot';
+          if (ex.submitted) {
+            if (q.type !== 'essay') {
+              cls += (a === q.answer) ? ' correct' : ' wrong';
+            } else {
+              cls += ' answered';
+            }
+          } else {
+            const hasAns = q.type === 'essay' ? (typeof a === 'string' && a.trim().length > 0) : (a !== undefined);
+            if (hasAns) cls += ' answered';
+          }
+          return `<button type="button" class="${cls}" onclick="scrollToExamQ(${idx})">${idx + 1}</button>`;
+        }).join('');
+      }
+
+      // Render Questions
+      container.innerHTML = questions.map((q, idx) => {
+        const pts = q.type === 'mc' ? 5 : (q.type === 'tf' ? 3 : 10);
+        const typeLabel = q.type === 'mc' ? '객관식 (5점)' : (q.type === 'tf' ? '진위형 O/X (3점)' : '서술형 비계산 (10점)');
+        const userAns = ex.answers[q.id];
+
+        let bodyHtml = '';
+        if (q.type === 'mc') {
+          bodyHtml = `<div class="options-list">${q.options.map((opt, oIdx) => {
+            let cls = 'option-btn';
+            if (ex.submitted) {
+              if (oIdx === q.answer) cls += ' correct';
+              else if (userAns === oIdx) cls += ' wrong';
+            } else if (userAns === oIdx) {
+              cls += ' selected';
+            }
+            return `<button type="button" class="${cls}" ${ex.submitted ? 'disabled' : ''} onclick="setExamAnswer(${q.id}, ${oIdx})">
+              <span class="option-index">${oIdx + 1}</span>
+              <span>${opt}</span>
+            </button>`;
+          }).join('')}</div>`;
+        } else if (q.type === 'tf') {
+          const choices = [{ val: true, label: 'O (참)' }, { val: false, label: 'X (거짓)' }];
+          bodyHtml = `<div class="tf-grid">${choices.map(c => {
+            let cls = 'option-btn tf-btn';
+            if (ex.submitted) {
+              if (c.val === q.answer) cls += ' correct';
+              else if (userAns === c.val) cls += ' wrong';
+            } else if (userAns === c.val) {
+              cls += ' selected';
+            }
+            return `<button type="button" class="${cls}" ${ex.submitted ? 'disabled' : ''} onclick="setExamAnswer(${q.id}, ${c.val})">${c.label}</button>`;
+          }).join('')}</div>`;
+        } else {
+          bodyHtml = `<div class="essay-box">
+            <label class="field-label" for="ex-essay-${q.id}">서술형 답안 작성 (계산 없이 논리 중심으로 적어보세요)</label>
+            <textarea class="essay-textarea" id="ex-essay-${q.id}" ${ex.submitted ? 'readonly' : ''} placeholder="핵심 개념과 인과관계를 서술해 주세요…" oninput="setExamAnswer(${q.id}, this.value)">${typeof userAns === 'string' ? userAns : ''}</textarea>
+          </div>`;
+        }
+
+        let feedbackHtml = '';
+        if (ex.submitted) {
+          if (q.type === 'essay') {
+            const checks = ex.rubric[q.id] || [];
+            feedbackHtml = `<div class="feedback-box is-info">
+              <div class="feedback-title">모범 답안 및 자가 채점 체크리스트 (10점 만점)</div>
+              <div class="feedback-body">${q.modelAnswer}</div>
+              <div class="rubric-list">
+                ${q.keywords.map((kw, kIdx) => {
+                  const checked = checks.includes(kIdx);
+                  return `<label class="rubric-item">
+                    <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleExamRubric(${q.id}, ${kIdx}, this.checked)">
+                    <span>내 답안에 포함됨: <strong>${kw}</strong></span>
+                  </label>`;
+                }).join('')}
+              </div>
+            </div>`;
+          } else {
+            const ok = userAns === q.answer;
+            const ansText = q.type === 'mc' ? `${q.answer + 1}번` : (q.answer ? 'O (참)' : 'X (거짓)');
+            feedbackHtml = `<div class="feedback-box ${ok ? 'is-correct' : 'is-wrong'}">
+              <div class="feedback-title">${ok ? `정답 (+${pts}점)` : `오답 (0점 · 정답: ${ansText})`}</div>
+              <div class="feedback-body">${q.explain}</div>
+            </div>`;
+          }
+        }
+
+        return `<article class="exam-section-card" id="exam-q-${idx}">
+          <div class="question-meta">
+            <div class="chip-row">
+              <span class="question-number">${idx + 1}번</span>
+              <span class="badge badge-blue">${CHAPTER_NAMES[q.chapter]}</span>
+              <span class="badge">${typeLabel}</span>
+            </div>
+          </div>
+          <h3 class="question-stem">${q.stem}</h3>
+          ${q.contextHtml ? `<div class="question-context-box">${q.contextHtml}</div>` : ''}
+          ${bodyHtml}
+          ${feedbackHtml}
+        </article>`;
+      }).join('');
+
+      if (ex.submitted && resultPanel) {
+        resultPanel.classList.remove('hidden');
+        updateExamScoreBreakdown(questions);
+      } else if (resultPanel) {
+        resultPanel.classList.add('hidden');
+      }
+
+      updateExamTimerDisplay();
+    }
+
+    function setExamAnswer(qId, val) {
+      if (!appState.exam || appState.exam.submitted) return;
+      appState.exam.answers[qId] = val;
+
+      // For essay textarea, don't re-render whole DOM on every keystroke so focus stays intact
+      const q = QUESTION_BANK.find(item => item.id === qId);
+      if (q && q.type === 'essay') {
+        saveState();
+        return;
+      }
+      renderExamView();
+      saveState();
+    }
+
+    function toggleExamRubric(qId, kIdx, isChecked) {
+      if (!appState.exam) return;
+      const list = appState.exam.rubric[qId] || [];
+      if (isChecked && !list.includes(kIdx)) list.push(kIdx);
+      else if (!isChecked) {
+        appState.exam.rubric[qId] = list.filter(i => i !== kIdx);
+      }
+      if (isChecked) appState.exam.rubric[qId] = list;
+
+      const byId = new Map(QUESTION_BANK.map(q => [q.id, q]));
+      const questions = appState.exam.ids.map(id => byId.get(id)).filter(Boolean);
+      updateExamScoreBreakdown(questions);
+      saveState();
+    }
+
+    function submitExam() {
+      if (!appState.exam) return;
+      appState.exam.submitted = true;
+      stopExamTimer();
+
+      const byId = new Map(QUESTION_BANK.map(q => [q.id, q]));
+      const questions = appState.exam.ids.map(id => byId.get(id)).filter(Boolean);
+
+      // Save wrong answers to wrongIds automatically
+      questions.forEach(q => {
+        if (q.type !== 'essay') {
+          const ok = appState.exam.answers[q.id] === q.answer;
+          if (!ok && !appState.wrongIds.includes(q.id)) {
+            appState.wrongIds.push(q.id);
+          }
+        }
+      });
+
+      renderExamView();
+      updateKpis();
+      saveState();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateExamScoreBreakdown(questions) {
+      const ex = appState.exam;
+      let mcScore = 0;
+      let tfScore = 0;
+      let essayScore = 0;
+      const chapStats = {};
+
+      questions.forEach(q => {
+        if (!chapStats[q.chapter]) chapStats[q.chapter] = { earned: 0, max: 0 };
+        if (q.type === 'mc') {
+          chapStats[q.chapter].max += 5;
+          if (ex.answers[q.id] === q.answer) {
+            mcScore += 5;
+            chapStats[q.chapter].earned += 5;
+          }
+        } else if (q.type === 'tf') {
+          chapStats[q.chapter].max += 3;
+          if (ex.answers[q.id] === q.answer) {
+            tfScore += 3;
+            chapStats[q.chapter].earned += 3;
+          }
+        } else {
+          chapStats[q.chapter].max += 10;
+          const checkedCount = (ex.rubric[q.id] || []).length;
+          const totalKw = q.keywords.length || 1;
+          const pts = Math.round((checkedCount / totalKw) * 10);
+          essayScore += pts;
+          chapStats[q.chapter].earned += pts;
+        }
+      });
+
+      const total = mcScore + tfScore + essayScore;
+      appState.lastExamScore = total;
+
+      const elTot = document.getElementById('ex-total-score');
+      const elMc = document.getElementById('ex-mc-score');
+      const elTf = document.getElementById('ex-tf-score');
+      const elEs = document.getElementById('ex-essay-score');
+      const elBd = document.getElementById('ex-chapter-breakdown');
+
+      if (elTot) elTot.textContent = `${total}점`;
+      if (elMc) elMc.textContent = `${mcScore} / 50`;
+      if (elTf) elTf.textContent = `${tfScore} / 30`;
+      if (elEs) elEs.textContent = `${essayScore} / 20`;
+
+      if (elBd) {
+        const rows = Object.keys(chapStats).sort((a, b) => Number(a) - Number(b)).map(ch => {
+          const st = chapStats[ch];
+          const pct = st.max > 0 ? Math.round((st.earned / st.max) * 100) : 0;
+          return `<tr><td><strong>${CHAPTER_NAMES[ch]}</strong></td><td>${st.earned} / ${st.max}점</td><td>${pct}%</td></tr>`;
+        }).join('');
+        elBd.innerHTML = `<div style="font-weight: 700; margin-bottom: 8px;">단원별 성적 분석</div>
+          <table class="data-table"><thead><tr><th>단원</th><th>획득 점수</th><th>성취율</th></tr></thead><tbody>${rows}</tbody></table>`;
+      }
+
+      updateKpis();
+    }
+
+    function scrollToExamQ(idx) {
+      const target = document.getElementById(`exam-q-${idx}`);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // =========================================================================
+    // 7. CONCEPTS & MONOPOLY MR=MC INTERACTIVE SVG SIMULATOR
+    // =========================================================================
+    function renderConceptCards() {
+      const container = document.getElementById('concept-cards-container');
+      if (!container) return;
+      container.innerHTML = CONCEPT_SUMMARIES.map(c => `
+        <article class="sim-card">
+          <h3 style="margin: 0; font-size: var(--subhead-size); color: var(--primary);">${c.chapter}</h3>
+          <ul style="margin: 0; padding-left: 1.15rem; display: grid; gap: 8px; color: var(--on-surface-variant);">
+            ${c.bullets.map(b => `<li>${b}</li>`).join('')}
+          </ul>
+        </article>
+      `).join('');
+    }
+
+    function updateMonopolySim() {
+      const aEl = document.getElementById('sim-a');
+      const bEl = document.getElementById('sim-b');
+      const cEl = document.getElementById('sim-c');
+      if (!aEl || !bEl || !cEl) return;
+
+      const a = parseFloat(aEl.value);
+      const b = parseFloat(bEl.value);
+      const c = parseFloat(cEl.value);
+
+      const aVal = document.getElementById('sim-a-val');
+      const bVal = document.getElementById('sim-b-val');
+      const cVal = document.getElementById('sim-c-val');
+      if (aVal) aVal.textContent = a;
+      if (bVal) bVal.textContent = b;
+      if (cVal) cVal.textContent = c;
+
+      // Formulas: P = a - bQ, TR = aQ - bQ^2, MR = a - 2bQ, MC = cQ
+      const qc = a / (b + c);
+      const pc = a - b * qc;
+      const qm = a / (2 * b + c);
+      const pm = a - b * qm;
+      const mcm = c * qm;
+
+      const csMono = 0.5 * (a - pm) * qm;
+      const psMono = 0.5 * ((pm - mcm) + pm) * qm;
+      const dwl = 0.5 * (pm - mcm) * (qc - qm);
+
+      const eqP = document.getElementById('sim-eq-p');
+      const eqTr = document.getElementById('sim-eq-tr');
+      const eqMr = document.getElementById('sim-eq-mr');
+      const eqMc = document.getElementById('sim-eq-mc');
+      if (eqP) eqP.textContent = `P = ${a} - ${b}Q`;
+      if (eqTr) eqTr.textContent = `TR = P·Q = ${a}Q - ${b}Q²`;
+      if (eqMr) eqMr.textContent = `MR = dTR/dQ = ${a} - ${2 * b}Q`;
+      if (eqMc) eqMc.textContent = `MC = ${c}Q`;
+
+      const compRes = document.getElementById('sim-comp-res');
+      const monoRes = document.getElementById('sim-mono-res');
+      const surpRes = document.getElementById('sim-surplus-res');
+      const dwlRes = document.getElementById('sim-dwl-res');
+      if (compRes) compRes.textContent = `Q=${qc.toFixed(1)}, P=${pc.toFixed(1)}`;
+      if (monoRes) monoRes.textContent = `Q=${qm.toFixed(1)}, P=${pm.toFixed(1)}`;
+      if (surpRes) surpRes.textContent = `${Math.round(csMono)} / ${Math.round(psMono)}`;
+      if (dwlRes) dwlRes.textContent = `${Math.round(dwl)}`;
+
+      drawMonopolySvg(a, b, c, qc, pc, qm, pm, mcm);
+    }
+
+    function drawMonopolySvg(a, b, c, qc, pc, qm, pm, mcm) {
+      const svg = document.getElementById('sim-svg');
+      if (!svg) return;
+
+      const padL = 48, padR = 24, padT = 20, padB = 38;
+      const W = 520, H = 320;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const qMax = Math.max(a / b, qc * 1.25);
+      const pMax = a * 1.08;
+
+      const sx = q => padL + (q / qMax) * plotW;
+      const sy = p => padT + plotH - (p / pMax) * plotH;
+
+      const qDemandEnd = a / b;
+      const qMrEnd = a / (2 * b);
+      const qMcEnd = Math.min(qMax, pMax / c);
+
+      // DWL polygon: (qm, pm), (qc, pc), (qm, mcm)
+      const dwlPts = `${sx(qm)},${sy(pm)} ${sx(qc)},${sy(pc)} ${sx(qm)},${sy(mcm)}`;
+      // CS polygon: (0, a), (qm, pm), (0, pm)
+      const csPts = `${sx(0)},${sy(a)} ${sx(qm)},${sy(pm)} ${sx(0)},${sy(pm)}`;
+
+      svg.innerHTML = `
+        <polygon points="${csPts}" fill="var(--primary-container)" opacity="0.85"></polygon>
+        <polygon points="${dwlPts}" fill="var(--error-bg)" stroke="var(--error)" stroke-width="1.2" opacity="0.9"></polygon>
+
+        <!-- Axes -->
+        <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H - padB}" stroke="var(--on-surface-muted)" stroke-width="1.5"></line>
+        <line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" stroke="var(--on-surface-muted)" stroke-width="1.5"></line>
+
+        <!-- Demand, MR, MC -->
+        <line x1="${sx(0)}" y1="${sy(a)}" x2="${sx(qDemandEnd)}" y2="${sy(0)}" stroke="var(--data-1)" stroke-width="2.5"></line>
+        <line x1="${sx(0)}" y1="${sy(a)}" x2="${sx(qMrEnd)}" y2="${sy(0)}" stroke="var(--data-4)" stroke-width="2" stroke-dasharray="5 4"></line>
+        <line x1="${sx(0)}" y1="${sy(0)}" x2="${sx(qMcEnd)}" y2="${sy(c * qMcEnd)}" stroke="var(--data-2)" stroke-width="2.5"></line>
+
+        <!-- Guide lines for Monopoly & Competitive -->
+        <line x1="${sx(qm)}" y1="${sy(0)}" x2="${sx(qm)}" y2="${sy(pm)}" stroke="var(--on-surface-muted)" stroke-width="1" stroke-dasharray="3 3"></line>
+        <line x1="${sx(0)}" y1="${sy(pm)}" x2="${sx(qm)}" y2="${sy(pm)}" stroke="var(--on-surface-muted)" stroke-width="1" stroke-dasharray="3 3"></line>
+        <line x1="${sx(qc)}" y1="${sy(0)}" x2="${sx(qc)}" y2="${sy(pc)}" stroke="var(--data-2)" stroke-width="1" stroke-dasharray="3 3"></line>
+
+        <!-- Equilibrium dots -->
+        <circle cx="${sx(qm)}" cy="${sy(mcm)}" r="4.5" fill="var(--data-4)"></circle>
+        <circle cx="${sx(qm)}" cy="${sy(pm)}" r="5" fill="var(--primary)"></circle>
+        <circle cx="${sx(qc)}" cy="${sy(pc)}" r="5" fill="var(--data-2)"></circle>
+
+        <!-- Labels -->
+        <text x="${padL - 8}" y="${sy(a) + 4}" text-anchor="end" font-size="11" fill="var(--on-surface-variant)">${a}</text>
+        <text x="${padL - 8}" y="${sy(pm) + 4}" text-anchor="end" font-size="11" font-weight="700" fill="var(--primary)">Pm=${pm.toFixed(0)}</text>
+        <text x="${sx(qm)}" y="${H - padB + 15}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--primary)">Qm=${qm.toFixed(1)}</text>
+        <text x="${sx(qc)}" y="${H - padB + 28}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--positive)">Qc=${qc.toFixed(1)}</text>
+        <text x="${W - padR}" y="${H - padB + 15}" text-anchor="end" font-size="11" fill="var(--on-surface-muted)">수량(Q)</text>
+        <text x="${padL + 6}" y="${padT + 10}" font-size="11" fill="var(--on-surface-muted)">가격(P)</text>
+
+        <text x="${sx(qDemandEnd) - 8}" y="${sy(0) - 8}" font-size="11" font-weight="700" fill="var(--data-1)">수요(D)</text>
+        <text x="${sx(qMrEnd) - 8}" y="${sy(0) - 8}" font-size="11" font-weight="700" fill="var(--data-4)">MR</text>
+        <text x="${sx(qMcEnd) - 24}" y="${sy(c * qMcEnd) + 14}" font-size="11" font-weight="700" fill="var(--data-2)">MC</text>
+        <text x="${sx((qm + qc) / 2) + 6}" y="${sy((pm + mcm) / 2)}" font-size="11" font-weight="700" fill="var(--error)">DWL</text>
+      `;
+    }
+
+    // Boot
+    initApp();
+  </script>
+</body>
+</html>
